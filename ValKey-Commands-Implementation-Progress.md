@@ -53,8 +53,8 @@
 | lrange                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | unlink                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | ttl                      | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| publish                  | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| subscribe                | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| publish                  | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
+| subscribe                | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | eval                     | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | evalsha                  | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | script API (load + eval) | Done             | Done             | Done             | Not started      | Not started      | Not started      |
@@ -70,8 +70,8 @@
 | zadd                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrem                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrange                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| unsubscribe              | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| psubscribe               | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| unsubscribe              | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
+| psubscribe               | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | zcard                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | type                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | echo                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -101,7 +101,7 @@
 | append                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | rename                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | lindex                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| punsubscribe             | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| punsubscribe             | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | persist                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | strlen                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zincrby                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -131,14 +131,14 @@
 | object freq              | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | object idletime          | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | object refcount          | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| spublish                 | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| ssubscribe               | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| spublish                 | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
+| ssubscribe               | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | zrevrank                 | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
-| pubsub channels          | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| pubsub numpat            | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| pubsub numsub            | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| pubsub shardchannels     | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| pubsub shardnumsub       | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| pubsub channels          | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
+| pubsub numpat            | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
+| pubsub numsub            | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
+| pubsub shardchannels     | Done             | Done             | Done             | Not started      | In Progress     | Not started      |
+| pubsub shardnumsub       | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | sunion                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zunionstore              | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | lset                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -164,7 +164,7 @@
 | bzpopmin                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | rpushx                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | sort                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| geoadd                   | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| geoadd                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrangebylex              | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | getbit                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | msetnx                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
