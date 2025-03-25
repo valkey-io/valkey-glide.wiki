@@ -16,8 +16,8 @@ The schedule will be updated and can be followed here:
 - Ruby POC: Aron
 - Logo and Mascot revealing: Adar
 - CPP Demo, async architecture: Mort
-- Golang GA updates: Vikas
 - Glide 1.4 updates: Asaf
+- Time left based, how to increase exposure: everyone.
 
 ## Past meetings:
 ### 04-02-2025
