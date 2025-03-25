@@ -2,13 +2,28 @@
 ## Schedule
 Since the community is largely distributed, each round will take a different time to fit better to the different time-zones.
 The schedule will be updated and can be followed here:
-- Tuesday 04-02-2025 (17:00 UTC).
+- Tuesday 25-03-2025 (11:00 UTC).
+- Tuesday 08-04-2025 (05:00 UTC).
 
 ## Next Agenda
-* Asaf - benchmarking using CPP client demo.
-* Yi-Pin - 1.3 updates
+- C# Demo: Joe
+- Golang GA updates: Vikas
+- Glide 1.4 updates: Asaf
+- Base on time left: The community, your experience, and how to get better: Everyone
+
+### Next Agenda's
+#### 08-04-2025
+- Ruby POC: Aron
+- Logo and Mascot revealing: Adar
+- CPP Demo, async architecture: Mort
+- Golang GA updates: Vikas
+- Glide 1.4 updates: Asaf
 
 ## Past meetings:
+### 04-02-2025
+- Asaf - benchmarking using CPP client demo.
+- Yi-Pin - 1.3 updates
+
 ### 21-01-2025
 - Golang progress updates
 - Mort - CPP communication deep dive.
