@@ -9,6 +9,7 @@ The schedule will be updated and can be followed here:
 - Logo and Mascot revealing: Adar
 - .NET standard for dummies, and implications: Marco
 - CPP Demo, async architecture: Mort
+- Go profiling presentation: Ruei
 
 ## Past meetings:
 ### 25-03-2025
