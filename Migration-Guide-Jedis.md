@@ -122,7 +122,7 @@ For advanced configurations, refer to the **[Glide Wiki - Java](https://github.c
 
 <a id="standalone"></a>
 <details>
-<summary><b style="font-size:18px;">Standalone Mode</b></summary>
+<summary><b style="font-size:22px;">Standalone Mode</b></summary>
 
 **Jedis**  
 ```java
@@ -152,7 +152,7 @@ GlideClient glideClient = GlideClient.createClient(config).get();
 
 <a id="cluster"></a>
 <details>
-<summary><b style="font-size:18px;">Cluster Mode</b></summary>
+<summary><b style="font-size:22px;">Cluster Mode</b></summary>
 
 **Jedis**  
 ```java
@@ -191,7 +191,7 @@ GlideClusterClient glideClusterClient = GlideClusterClient.createClient(clusterC
 
 <a id="parameters"></a>
 <details>
-<summary><b style="font-size:18px;">Jedis vs. Glide Constructor Parameters</b></summary>
+<summary><b style="font-size:22px;">Jedis vs. Glide Constructor Parameters</b></summary>
 
 The table below compares **Jedis constructors** with **Glide configuration parameters**:
 
@@ -212,7 +212,7 @@ The table below compares **Jedis constructors** with **Glide configuration param
 | `int maxAttempts` | N/A |
 | `GenericObjectPoolConfig<Connection> poolConfig` | N/A |
 
-## Advanced configuration
+**Advanced configuration**
 
 - **Standalone Mode** `.advancedConfiguration(AdvancedGlideClientConfiguration.builder()`
 - **Cluster Mode** `.advancedConfiguration(AdvancedGlideClusterClientConfiguration.builder()`
@@ -326,7 +326,7 @@ The `EXISTS` command checks if a key exists in Valkey.
 - In Jedis, exists(String key) returns true if the key exists. If given multiple keys (String... keys), it returns the number of existing keys.
 - In **Glide**, `exists()` takes a **list of keys (`String[]`)** and returns a **Long** indicating how many of the provided keys exist.
 
-### Single key
+**Single key**
 
 **Jedis**
 ```java
@@ -351,7 +351,7 @@ Long res2 = glideClient.exists(new String[] { "new_key" }).get(); // 1
 ```
 ---
 
-### Multiple keys
+**Multiple keys**
 
 **Jedis**
 ```java
@@ -606,7 +606,7 @@ The `EXEC` command executes all queued commands in the transaction.
 - In **Jedis**, transactions are started using `jedis.multi()`.
 - In **Glide**, transactions are represented as a `Transaction` object.
 
-### Standalone Mode
+**Standalone Mode**
 
 **Jedis**
 ```java
@@ -642,7 +642,7 @@ System.out.println(Arrays.toString(result)); // Output: [OK, 2, 2]
 
 ---
 
-### Cluster Mode
+**Cluster Mode**
 
 **Jedis**
 
