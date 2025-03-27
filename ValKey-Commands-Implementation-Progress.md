@@ -185,12 +185,12 @@
 | copy                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | hrandfield               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | lpos                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| geopos                   | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| geopos                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xautoclaim               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zmscore                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | bitop                    | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | lastsave                 | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| geosearch                | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
+| geosearch                | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | function delete          | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | function dump            | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | function flush           | Done             | Done             | Done             | Not started      | Not started      | Not started      |
@@ -206,12 +206,12 @@
 | fcall                    | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | zdiffstore               | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | move                     | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| geohash                  | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| geohash                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | bitpos                   | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | substr                   | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
 | zdiff                    | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | zrangestore              | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| geodist                  | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| geodist                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | georadiusbymember        | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
 | bzpopmax                 | Done             | Done             | Done             | Not started      | In progress      | Not started      |
 | zinter                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -222,7 +222,7 @@
 | sort_ro                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | fcall_ro                 | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | lmpop                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| geosearchstore           | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
+| geosearchstore           | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zintercard               | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | zmpop                    | Done             | Done             | Done             | Not started      | In progress      | Not started      |
 | bzmpop                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
