@@ -1,5 +1,3 @@
-# **Migration Guide: Jedis → Glide**  
-
 This guide provides a **side-by-side comparison** of how to migrate common Valkey commands from **Jedis to Glide**.
 
 ---
