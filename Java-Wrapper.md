@@ -149,12 +149,12 @@ A rule about the API:
 
 Arguments for commands that require a `String` can also be substituted with `GlideString` in order to pass in or return a binary value.
 * `gs()` is a static constructor that can be called with a `byte[]` or `String` argument to convert to `GlideString`. For example,
-```
+```java
 byte[] byteKey = Base64.getDecoder().decode("byteKey");
 client.set(gs(byteKey), gs("GlideString value")).get();
 ```
 * A `GlideString byte[]` object can be converted to `UTF-8 String` by calling `.getString()` on the `GlideString` object. For example,
-```
+```java
 client.get(gs(byteKey)).get();              // "GlideString value" as a GlideString
 client.get(gs(byteKey)).get().getString();  // "GlideString value" as a String
 ```
