@@ -4,10 +4,15 @@ This guide provides a **side-by-side comparison** of how to migrate common Valke
 
 ---
 
-<details>
-<summary><b style="font-size:18px;">Dependencies</b></summary>
+## Dependencies  
 
-There are 4 types of classifiers for Valkey GLIDE which are
+To use Valkey Glide, you must include a classifier to specify your platform architecture.  
+This section includes setup instructions for Gradle, Maven, and SBT, with or without OS detection tools.
+
+<a id="dependencies"></a>
+<details>
+<summary><b style="font-size:22px;">Dependency Instructions</b></summary>
+
 ```
 osx-aarch_64
 linux-aarch_64
