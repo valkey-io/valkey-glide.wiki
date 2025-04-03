@@ -1,7 +1,5 @@
 This guide provides a **side-by-side comparison** of how to migrate common Valkey commands from **Jedis to Glide**.
 
----
-
 ## Dependencies  
 
 To use Valkey Glide, you must include a classifier to specify your platform architecture.  
@@ -228,11 +226,12 @@ The table below compares **Jedis constructors** with **Glide configuration param
 
 ---
 
+
 ## **Commands in Jedis → Glide**  
 
 Below is a list of the **most commonly used Valkey commands** in Glide clients and how they compare to Jedis.  
 
-**NOTE**: **Glide** uses asynchronous execution, so most commands return a `CompletableFuture<T>`. Use `.get()` to retrieve the result.
+**Note:** Jedis is synchronous, while Glide is asynchronous. Most Glide commands return a `CompletableFuture<T>`, so you'll need to call `.get()` and handle exceptions like `InterruptedException` or `ExecutionException`.
 
 <a id="commands-table"></a>
 
@@ -269,11 +268,9 @@ String value = jedis.get("key");  // value = "value"
 // Set a key-value pair
 glideClient.set("key", "value").get();
 
-// Retrieve the value
+// Glide uses async calls, so we call .get() to retrieve the result
 String value = glideClient.get("key").get();  // value = "value"
 ```
-
-**Note:** The `.get()` is required in **Glide** because `get()` returns a **`CompletableFuture<String>`**.
 
 <div style="font-size:14px; margin-top: 10px;">
   <a href="#commands-table">⬆ Back to commands table</a>
@@ -888,28 +885,70 @@ String res = glideClient.select(1).get(); // Output: OK
 
 </details>
 
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
+
+Here's a clearer and more polished version:
+
+---
+
+### Custom Command
+
+The `customCommand` function lets you execute any Valkey command as a raw list of arguments, **without input validation**. It's a flexible option when the standard Glide API doesn't cover a specific command.
+
+You can use it whenever you're unsure of the dedicated method or want to quickly run a command directly.
+
+**Example:**
+
+```java
+String[] command = { "SET", "key", "value" };
+glideClient.customCommand(command).get();
+```
+
+This sends the raw `SET key value` command to Valkey.
+
+---
+
+### Routing in Cluster Mode
+
+Routing allows you to manually control which node(s) in the cluster a command is sent to.
+**Note**: Routing key-based commands is generally not necessary or recommended, as Glide already routes them automatically based on the key’s hash slot.
+
+There are two types of routing:
+- Single-node routing: targets one specific node (e.g., a random node, replica, or node by address).
+- Multi-node routing: broadcasts the command to multiple nodes (e.g., all nodes or all primaries).
+
+**Available Routing Options**:
+
+```java
+// Multi-Node Routes
+import static glide.api.models.configuration.RequestRoutingConfiguration.SimpleMultiNodeRoute.ALL_NODES;
+import static glide.api.models.configuration.RequestRoutingConfiguration.SimpleMultiNodeRoute.ALL_PRIMARIES;
+
+// Single-Node Routes
+import static glide.api.models.configuration.RequestRoutingConfiguration.SimpleSingleNodeRoute.RANDOM;
+
+// Slot-based Routing
+import glide.api.models.configuration.RequestRoutingConfiguration.SlotIdRoute;    // by slot number + SlotType (PRIMARY / REPLICA)
+import glide.api.models.configuration.RequestRoutingConfiguration.SlotKeyRoute;   // by key + SlotType
+import glide.api.models.configuration.RequestRoutingConfiguration.ByAddressRoute; // by host + port
+
+// SlotType Enum
+import static glide.api.models.configuration.RequestRoutingConfiguration.SlotType.PRIMARY;
+import static glide.api.models.configuration.RequestRoutingConfiguration.SlotType.REPLICA;
+```
+
+**Reading Routing Results**
+
+The way you access the response depends on the routing type you used:
+
+```java
+String message = "GLIDE";
+
+// Route to a single random node
+String singlePayload = clusterClient.echo(message, RANDOM).get().getSingleValue();
+assertEquals(message, singlePayload);
+
+// Route to all nodes
+Map<String, String> multiPayload = clusterClient.echo(message, ALL_NODES).get().getMultiValue();
+multiPayload.forEach((key, value) -> assertEquals(message, value));
+
+```
