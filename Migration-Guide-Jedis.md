@@ -910,6 +910,7 @@ This sends the raw `SET key value` command to Valkey.
 ### Routing in Cluster Mode
 
 Routing allows you to manually control which node(s) in the cluster a command is sent to.
+
 **Note**: Routing key-based commands is generally not necessary or recommended, as Glide already routes them automatically based on the key’s hash slot.
 
 There are two types of routing:
