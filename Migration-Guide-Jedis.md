@@ -885,9 +885,6 @@ String res = glideClient.select(1).get(); // Output: OK
 
 </details>
 
-
-Here's a clearer and more polished version:
-
 ---
 
 ### Custom Command
