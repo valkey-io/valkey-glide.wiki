@@ -124,7 +124,7 @@
 | hvals                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | sinter                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xtrim                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zrank                    | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
+| zrank                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zinterstore              | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xack                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | object encoding          | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -137,7 +137,7 @@
 | pubsub channels          | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | pubsub numpat            | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | pubsub numsub            | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
-| pubsub shardchannels     | Done             | Done             | Done             | Not started      | In Progress     | Not started      |
+| pubsub shardchannels     | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | pubsub shardnumsub       | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | sunion                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zunionstore              | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
@@ -217,16 +217,16 @@
 | zinter                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | georadiusbymember_ro     | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
 | sunsubscribe             | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| zunion                   | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
+| zunion                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | sortstore                | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | sort_ro                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | fcall_ro                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | lmpop                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | geosearchstore           | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zintercard               | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
-| zmpop                    | Done             | Done             | Done             | Not started      | In progress      | Not started      |
+| zintercard               | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zmpop                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | bzmpop                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| lcs                      | Done             | Done             | Done             | Not started      | In progress      | Not started      |
+| lcs                      | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | lolwut                   | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | expiretime               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pexpiretime              | Done             | Done             | Done             | Not started      | Done             | Not started      |
