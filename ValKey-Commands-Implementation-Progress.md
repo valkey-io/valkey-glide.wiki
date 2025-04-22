@@ -191,19 +191,19 @@
 | bitop                    | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | lastsave                 | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | geosearch                | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| function delete          | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| function delete          | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | function dump            | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| function flush           | Done             | Done             | Done             | Not started      | In progress      | Not started      |
-| function kill            | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| function flush           | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| function kill            | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | function list            | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| function load            | Done             | Done             | Done             | Not started      | In progress      | Not started      |
+| function load            | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | function restore         | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| function stats           | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| function stats           | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zlexcount                | Done             | Done             | Done             | Not started      | In progress      | Not started      |
 | zrandmember              | Done             | Done             | Done             | Not started      | WIP              | Not started      |
 | replicaof                | API not required | API not required | API not required | API not required | API not required | API not required |
 | bitfield_ro              | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| fcall                    | Done             | Done             | Done             | Not started      | In progress      | Not started      |
+| fcall                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zdiffstore               | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | move                     | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | geohash                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -220,7 +220,7 @@
 | zunion                   | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | sortstore                | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | sort_ro                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| fcall_ro                 | Done             | Done             | Done             | Not started      | In progress      | Not started      |
+| fcall_ro                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | lmpop                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | geosearchstore           | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zintercard               | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
