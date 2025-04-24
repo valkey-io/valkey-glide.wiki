@@ -619,7 +619,7 @@ Connecting to an ElastiCache or MemoryDB cluster configured with IAM Authenticat
 2. Initializing the GLIDE client by passing the IAM token as part of the credentials configuration.
 3. Refreshing the token periodically with GLIDE’s Dynamic Password Update Feature.
 
-See how to generate the token and GLIDE user examples in Python, Java and Node.js. 
+See how to generate the token and GLIDE user examples in [Python](https://github.com/valkey-io/valkey-glide/wiki/Python-wrapper#example---using-iam-authentication-with-glide-for-elasticache-and-memorydb), [Java](https://github.com/valkey-io/valkey-glide/wiki/Java-Wrapper#example---using-iam-authentication-with-glide-for-elasticache-and-memorydb) and [Node.js](https://github.com/valkey-io/valkey-glide/wiki/NodeJS-wrapper#example---using-iam-authentication-with-glide-for-elasticache-and-memorydb). 
 
 ### Best Practices for Refreshing IAM Tokens and Re-authentication
 Glide supports dynamic updates to the password in the connection configuration at runtime (see [Dynamic Password Management](https://github.com/valkey-io/valkey-glide/wiki/General-Concepts#dynamic-password-management) for more details). This capability is required when using IAM authentication because: 
