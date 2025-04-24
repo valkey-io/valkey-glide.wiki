@@ -629,7 +629,7 @@ Glide supports dynamic updates to the password in the connection configuration a
 
 To efficiently manage this, GLIDE provides the ability to update short-lived tokens using `updateConnectionPassword` (or `update_connection_password`) to periodically refresh the token without immediately re-authenticating. It also offers the option for immediate re-authentication using `immediateAuth` (or `immediate_auth`), which forces re-authentication and extends the connection for another 12 hours.
 
-#### Recommended best practice - 
+**Recommended best practice -** 
 
 * Refresh the IAM token every 10 minutes using `updateConnectionPassword` without triggering immediate re-authentication.
 * Perform an immediate re-authentication every 10 hours to prolong the connection for another 12-hour window.
