@@ -345,6 +345,170 @@ GlideClientConfiguration config = GlideClientConfiguration.builder()
 GlideClient client = GlideClient.createClient(config).get();
 ```
 
+#### Example - Using IAM Authentication with GLIDE for ElastiCache and MemoryDB
+See the [General Concepts](https://github.com/valkey-io/valkey-glide/wiki/General-Concepts#using-iam-authentication-with-glide-for-elasticache-and-memorydb) section for a detailed explanation about using IAM authentication with GLIDE.
+
+The example below utilizes the AWS SDK for the IAM token generation. Please refer to the [AWS SDK docs](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth-iam.html) for a detailed explanation regarding generating the IAM token.
+
+**Token generation -**
+```java
+import com.amazonaws.auth.AWSCredentials;
+import com.amazonaws.auth.AWSCredentialsProvider;
+import com.amazonaws.auth.DefaultAWSCredentialsProviderChain;
+import com.amazonaws.http.HttpMethodName;
+import com.amazonaws.Request;
+import com.amazonaws.DefaultRequest;
+import com.amazonaws.auth.AWS4Signer;
+import org.apache.http.NameValuePair;
+import org.apache.http.message.BasicNameValuePair;
+import org.apache.http.client.utils.URIBuilder;
+import org.joda.time.DateTime;
+import org.joda.time.Duration;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+public class ElastiCacheIAMProvider {
+    private static final HttpMethodName REQUEST_METHOD = HttpMethodName.GET;
+    private static final String REQUEST_PROTOCOL = "http://";
+    private static final String PARAM_ACTION = "Action";
+    private static final String PARAM_USER = "User";
+    private static final String PARAM_RESOURCE_TYPE = "ResourceType";
+    private static final String RESOURCE_TYPE_SERVERLESS_CACHE = "ServerlessCache";
+    private static final String ACTION_NAME = "connect";
+    private static final String SERVICE_NAME = "elasticache";
+    private static final long TOKEN_EXPIRY_SECONDS = 900;
+
+    private final String userId;
+    private final String cacheName;
+    private final String region;
+    private final boolean isServerless;
+
+    public ElastiCacheIAMProvider(String userId, String cacheName, String region, boolean isServerless) {
+        this.userId = userId;
+        this.cacheName = cacheName;
+        this.region = region;
+        this.isServerless = isServerless;
+    }
+
+    public String toSignedRequestUri() throws URISyntaxException {
+        AWSCredentialsProvider credentialsProvider = new DefaultAWSCredentialsProviderChain();
+        AWSCredentials credentials = credentialsProvider.getCredentials();
+        Request<Void> request = getSignableRequest();
+        sign(request, credentials);
+        return new URIBuilder(request.getEndpoint())
+            .addParameters(toNamedValuePair(request.getParameters()))
+            .build()
+            .toString()
+            .replace(REQUEST_PROTOCOL, "");
+    }
+
+    private <T> Request<T> getSignableRequest() {
+        Request<T> request  = new DefaultRequest<>(SERVICE_NAME);
+        request.setHttpMethod(REQUEST_METHOD);
+        request.setEndpoint(getRequestUri());
+        request.addParameter(PARAM_ACTION, ACTION_NAME);
+        request.addParameter(PARAM_USER, userId);
+        if (isServerless) {
+            request.addParameter(PARAM_RESOURCE_TYPE, RESOURCE_TYPE_SERVERLESS_CACHE);
+        }
+        return request;
+    }
+
+    private URI getRequestUri() {
+        return URI.create(String.format("%s%s/", REQUEST_PROTOCOL, cacheName));
+    }
+
+    private <T> void sign(Request<T> request, AWSCredentials credentials) {
+        AWS4Signer signer = new AWS4Signer();
+        signer.setRegionName(region);
+        signer.setServiceName(SERVICE_NAME);
+
+        DateTime dateTime = DateTime.now();
+        dateTime = dateTime.plus(Duration.standardSeconds(TOKEN_EXPIRY_SECONDS));
+
+        signer.presignRequest(request, credentials, dateTime.toDate());
+    }
+
+    private static List<NameValuePair> toNamedValuePair(Map<String, List<String>> in) {
+        return in.entrySet().stream()
+            .map(e -> new BasicNameValuePair(e.getKey(), e.getValue().get(0)))
+            .collect(Collectors.toList());
+    }
+}
+```
+
+**Usage example -**
+```java
+import glide.api.GlideClusterClient;
+import glide.api.models.configuration.NodeAddress;
+import glide.api.models.configuration.GlideClusterClientConfiguration;
+import glide.api.models.configuration.ServerCredentials;
+import static glide.api.models.GlideString.gs;
+import java.util.concurrent.ExecutionException;
+
+
+public class Main {
+    public static void main(String[] args) {
+        runGlideExamples();
+    }
+    private static void runGlideExamples() {
+        try {
+            String host = "example-cluster-endpoint.use1.cache.amazonaws.com";
+            String cacheName = "your-cluster-name";
+            String username = "your-username";
+            String region = "us-east-1";
+            Integer port1 = 6379;
+            boolean useSsl = true;
+            boolean isServerless = true;
+    
+            ElastiCacheIAMProvider iamAuthTokenProvider = new ElastiCacheIAMProvider(username, cacheName, region, isServerless);
+            String iamAuthToken = iamAuthTokenProvider.toSignedRequestUri();
+            System.out.println(iamAuthToken);
+    
+            ServerCredentials my_credentials = ServerCredentials.builder()
+                .username(username)
+                .password(iamAuthToken)
+                .build();
+            
+            GlideClusterClientConfiguration config =
+                    GlideClusterClientConfiguration.builder()
+                            .address(NodeAddress.builder()
+                                    .host(host)
+                                    .port(port1)
+                                    .build())
+                            .useTLS(useSsl)
+                            .credentials(my_credentials)
+                            .build();
+            try {
+                GlideClusterClient client = GlideClusterClient.createClient(config).get();
+                System.out.println("PING: " + client.ping(gs("PING")).get());
+
+                // Update password dynamically
+                String newIAMAuthToken = iamAuthTokenProvider.toSignedRequestUri();
+                client.updateConnectionPassword(newIAMAuthToken, false);
+                
+                // To perform immediate re-authentication, set the second parameter to true
+                System.out.println("PING: " + client.ping(gs("PING")).get());
+
+                client.updateConnectionPassword(newIAMAuthToken, true);
+
+                System.out.println("PING: " + client.ping(gs("PING")).get());
+
+                }  catch (ExecutionException | InterruptedException e) {
+                System.out.println("Glide example failed with an exception: ");
+                e.printStackTrace();
+                }
+            } catch (java.net.URISyntaxException e) {
+                System.out.println("URI Syntax error: " + e.getMessage());
+                e.printStackTrace();
+            }
+        }
+    }
+```
+
 ### TLS
 
 Valkey GLIDE supports secure TLS connections to a data store.
