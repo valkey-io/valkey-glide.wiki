@@ -208,6 +208,98 @@ client_config = GlideClientConfiguration(addresses, credentials=credentials)
 
 client = await GlideClient.create(client_config)
 ```
+#### Example - Using IAM Authentication with GLIDE for ElastiCache and MemoryDB
+See the [General Concepts](https://github.com/valkey-io/valkey-glide/wiki/General-Concepts#using-iam-authentication-with-glide-for-elasticache-and-memorydb) section for a detailed explanation about using IAM authentication with GLIDE.
+
+The example below utilizes the AWS SDK for the IAM token generation. Please refer to the [AWS SDK docs](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth-iam.html) for a detailed explanation regarding generating the IAM token.
+
+**Token generation -**
+
+```python
+from typing import Tuple, Union
+from urllib.parse import ParseResult, urlencode, urlunparse
+import botocore.session
+from botocore.model import ServiceId
+from botocore.signers import RequestSigner
+from cachetools import TTLCache, cached
+import valkey
+
+
+class ElastiCacheIAMProvider(valkey.CredentialProvider):
+    def __init__(self, user, cluster_name, region="us-east-1"):
+        self.user = user
+        self.cluster_name = cluster_name
+        self.region = region
+
+        session = botocore.session.get_session()
+        self.request_signer = RequestSigner(
+            ServiceId("elasticache"),
+            self.region,
+            "elasticache",
+            "v4",
+            session.get_credentials(),
+            session.get_component("event_emitter"),
+        )
+
+    # Generated IAM tokens are valid for 15 minutes
+    @cached(cache=TTLCache(maxsize=128, ttl=900))
+    def get_credentials(self) -> Tuple[str, str]:
+        query_params = {"Action": "connect", "User": self.user}
+        url = urlunparse(
+            ParseResult(
+                scheme="https",
+                netloc=self.cluster_name,
+                path="/",
+                query=urlencode(query_params),
+                params="",
+                fragment="",
+            )
+        )
+        signed_url = self.request_signer.generate_presigned_url(
+            {"method": "GET", "url": url, "body": {}, "headers": {}, "context": {}},
+            operation_name="connect",
+            expires_in=900,
+            region_name=self.region,
+        )
+        # Elasticache expects to receive the URL without the protocol prefix
+        return (self.user, signed_url.removeprefix("https://"))
+```
+
+**Usage example -**
+```python
+from typing import Tuple, Union
+import asyncio
+from glide import (
+    GlideClusterClient,
+    GlideClusterClientConfiguration,
+    ServerCredentials,
+    NodeAddress,
+)
+
+async def main():
+    username = "your-username"
+    cluster_name = "your-cluster-name"
+    
+    auth = ElastiCacheIAMProvider(user=username,cluster_name=cluster_name, region='us-east-1')
+    _, iam_token = auth.get_credentials()
+    valkey_credentials = ServerCredentials(
+        username=username,
+        password=iam_token,
+    )
+    
+    addresses = [NodeAddress("example-cluster-endpoint.use1.cache.amazonaws.com", 6379)]
+    config = GlideClusterClientConfiguration(addresses=addresses, use_tls=True, credentials=valkey_credentials)
+    client = await GlideClusterClient.create(config)
+    
+    # Update password dynamically
+    _, new_iam_token = auth.get_credentials()
+        await client.update_connection_password(new_iam_token)
+        
+    # To perform immediate re-authentication, set the second parameter to true
+    await client.update_connection_password(new_iam_token, True)
+```
+
+
 
 ### TLS
 
