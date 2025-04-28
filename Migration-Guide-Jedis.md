@@ -421,7 +421,7 @@ glideClient.decr("key").get(); // key = 1
 <details>
 <summary><b style="font-size:18px;">INCRBY / DECRBY</b></summary>
 
-The `INCRBY` command increases the **value of a key** by a specified amount.  
+The `INCRBY` command increases the **value of a key** by a specified amount, while `DECRBY` decreases it by a specified amount.
 - Works **the same way** in **both** Jedis and Glide.  
 
 **Jedis**
