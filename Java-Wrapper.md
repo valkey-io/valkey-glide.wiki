@@ -351,6 +351,165 @@ See the [General Concepts](https://github.com/valkey-io/valkey-glide/wiki/Genera
 The example below utilizes the AWS SDK for the IAM token generation. Please refer to the [AWS SDK docs](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth-iam.html) for a detailed explanation regarding generating the IAM token.
 
 **Token generation -**
+
+This token generation example uses AWS SDK for Java v2. For token generation using AWS SDK for Java v1, see example below.
+
+```java
+import java.net.URI;
+import java.time.Duration;
+import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
+import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
+import software.amazon.awssdk.http.SdkHttpMethod;
+import software.amazon.awssdk.http.SdkHttpRequest;
+import software.amazon.awssdk.http.auth.aws.signer.AwsV4FamilyHttpSigner.AuthLocation;
+import software.amazon.awssdk.http.auth.aws.signer.AwsV4HttpSigner;
+import software.amazon.awssdk.utils.StringUtils;
+
+class ElasticachePasswordGenerator {
+    private final AwsV4HttpSigner awsV4HttpSigner;
+    private final AwsCredentialsProvider credentialsProvider;
+
+    private final String cacheName;
+    private final String cacheRegion;
+    private final String userId;
+    private final boolean isServerless;
+
+    private static final String FAKE_SCHEME = "https://";
+
+    ElasticachePasswordGenerator(
+            final String cacheName,
+            final String cacheRegion,
+            final String userId,
+            final AwsV4HttpSigner awsV4HttpSigner,
+            final AwsCredentialsProvider credentialsProvider,
+            final boolean isServerless) {
+        this.cacheName = cacheName;
+        this.cacheRegion = cacheRegion;
+        this.userId = userId;
+        this.awsV4HttpSigner = awsV4HttpSigner;
+        this.credentialsProvider = credentialsProvider;
+        this.isServerless = isServerless;
+    }
+
+    public static ElasticachePasswordGenerator create(
+            final String cacheName, final String cacheRegion, final String userId, final boolean isServerless) {
+        if (StringUtils.isEmpty(cacheName)) {
+            throw new IllegalArgumentException("cacheName must be provided");
+        }
+
+        if (StringUtils.isEmpty(cacheRegion)) {
+            throw new IllegalArgumentException("cacheRegion must be provided");
+        }
+
+        if (StringUtils.isEmpty(userId)) {
+            throw new IllegalArgumentException("userId must be provided");
+        }
+
+        return new ElasticachePasswordGenerator(
+                cacheName, cacheRegion, userId, AwsV4HttpSigner.create(), DefaultCredentialsProvider.create(), isServerless);
+    }
+
+    public String generatePassword() {
+        final var requestUri = URI.create(String.format("%s%s/", FAKE_SCHEME, cacheName));
+        final var requestBuilder = SdkHttpRequest.builder()
+                .method(SdkHttpMethod.GET)
+                .uri(requestUri)
+                .appendRawQueryParameter("Action", "connect")
+                .appendRawQueryParameter("User", userId);
+        if (this.isServerless) {
+            requestBuilder.appendRawQueryParameter("ResourceType", "ServerlessCache");
+        }
+
+        final var cacheRequest = requestBuilder.build();
+
+
+        final var signedRequest = awsV4HttpSigner.sign(signRequest -> signRequest
+                .request(cacheRequest)
+                .identity(credentialsProvider.resolveCredentials())
+                .putProperty(AwsV4HttpSigner.EXPIRATION_DURATION, Duration.ofMinutes(15))
+                .putProperty(AwsV4HttpSigner.SERVICE_SIGNING_NAME, "elasticache")
+                .putProperty(AwsV4HttpSigner.REGION_NAME, cacheRegion)
+                .putProperty(AwsV4HttpSigner.AUTH_LOCATION, AuthLocation.QUERY_STRING));
+
+        return signedRequest.request().getUri().toString().replace(FAKE_SCHEME, "");
+    }
+}
+```
+
+**Usage example -**
+```java
+import glide.api.GlideClusterClient;
+import glide.api.models.configuration.NodeAddress;
+import glide.api.models.configuration.GlideClusterClientConfiguration;
+import glide.api.models.configuration.ServerCredentials;
+import static glide.api.models.GlideString.gs;
+import java.util.concurrent.ExecutionException;
+
+public class Main {
+    public static void main(String[] args) {
+        runGlideExamples();
+    }
+    private static void runGlideExamples() {
+        try {
+            String host = "your-hostname";
+            String cacheName = "your-cluster-name";
+            String username = "your-username";
+            String region = "us-east-1";
+            Integer port = 6379;
+            boolean useSsl = true;
+            boolean isServerless = true;
+    
+            ElasticachePasswordGenerator PassordGenerator = ElasticachePasswordGenerator.create(cacheName, region, username, isServerless);
+            String iamAuthToken = PassordGenerator.generatePassword();
+            System.out.println(iamAuthToken);
+    
+            ServerCredentials my_credentials = ServerCredentials.builder()
+                .username(username)
+                .password(iamAuthToken)
+                .build();
+
+            
+            GlideClusterClientConfiguration config =
+                    GlideClusterClientConfiguration.builder()
+                            .address(NodeAddress.builder()
+                                    .host(host)
+                                    .port(port)
+                                    .build())
+                            .useTLS(useSsl)
+                            .credentials(my_credentials)
+                            .build();
+            try {
+                GlideClusterClient client = GlideClusterClient.createClient(config).get();
+                System.out.println("PING: " + client.ping(gs("PING")).get());
+
+                // Update password dynamically
+                String newIAMAuthToken = PassordGenerator.generatePassword();
+                client.updateConnectionPassword(newIAMAuthToken, false);
+                
+                System.out.println("PING: " + client.ping(gs("PING")).get());
+
+                // To perform immediate re-authentication, set the second parameter to true
+                client.updateConnectionPassword(newIAMAuthToken, true);
+
+                System.out.println("PING: " + client.ping(gs("PING")).get());
+
+                }  catch (ExecutionException | InterruptedException e) {
+                System.out.println("Glide example failed with an exception: ");
+                e.printStackTrace();
+                }
+            } catch (Exception e) {
+                System.out.println("Received error: " + e.getMessage());
+                e.printStackTrace();
+            }
+        }
+    }
+```
+
+**Token generation using AWS Java SDK v1**
+
+NOTE: Java SDK v1 is going to be [EOS effective December 31, 2025](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-java-v1-x-on-december-31-2025/). 
+
+**Token generation (Java SDK v1)** - 
 ```java
 import com.amazonaws.auth.AWSCredentials;
 import com.amazonaws.auth.AWSCredentialsProvider;
@@ -440,7 +599,7 @@ public class ElastiCacheIAMProvider {
 }
 ```
 
-**Usage example -**
+**Usage example** - 
 ```java
 import glide.api.GlideClusterClient;
 import glide.api.models.configuration.NodeAddress;
@@ -490,9 +649,9 @@ public class Main {
                 String newIAMAuthToken = iamAuthTokenProvider.toSignedRequestUri();
                 client.updateConnectionPassword(newIAMAuthToken, false);
                 
-                // To perform immediate re-authentication, set the second parameter to true
                 System.out.println("PING: " + client.ping(gs("PING")).get());
 
+                // To perform immediate re-authentication, set the second parameter to true
                 client.updateConnectionPassword(newIAMAuthToken, true);
 
                 System.out.println("PING: " + client.ping(gs("PING")).get());
