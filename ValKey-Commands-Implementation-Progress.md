@@ -58,9 +58,9 @@
 | eval                     | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | evalsha                  | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | script API (load + eval) | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| script exists            | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| script exists            | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | script flush             | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| script kill              | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| script kill              | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | scan                     | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | zrangebyscore            | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | zremrangebyscore         | Done             | Done             | Done             | Not started      | Done             | Not started      |
