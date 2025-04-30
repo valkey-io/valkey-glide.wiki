@@ -71,13 +71,13 @@ For information on the supported commands and their corresponding parameters, we
 
 ### Transaction
 
-A transaction in Valkey Glide allows you to execute a group of commands in a single, atomic step. This ensures that all commands in the transaction are executed sequentially and without interruption. See [Valkey Transactions](https://valkey.io/topics/transactions).
+A transaction in Valkey Glide allows you to execute a group of commands in a single, atomic step. This ensures that all commands in the transaction are executed sequentially and without interruption. See [Valkey Transactions](https://valkey.io/topics/transactions). 
 
 
 This is equivalent to the Valkey commands [MULTI](https://valkey.io/commands/multi/) / [EXEC](https://valkey.io/commands/exec/).
 
 
-Currently, we are working on implementing `Transactions` for the Go client.
+See [Valkey Transactions Release notes](https://github.com/valkey-io/valkey-io.github.io/blob/c0bfde9d863f87f1e446b7e0e9703e45647c0afc/content/blog/2025-04-30-go-client-transaction.md) for more details about the design and implementation.
 
 
 ## Client Usage
