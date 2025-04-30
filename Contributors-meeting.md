@@ -2,16 +2,24 @@
 ## Schedule
 Since the community is largely distributed, each round will take a different time to fit better to the different time-zones.
 The schedule will be updated and can be followed here:
-- Tuesday 08-04-2025 (05:00 UTC).
-
+### Next meeting:
+Tuesday 14-05-2025 (15:00 UTC)
 ### Next agenda:
+
+## Past meetings:
+### Tuesday 29-04-2025 (09:00 UTC).
+- Go updates — heading GA
+- C# updates — Easy migration API
+- Python sync status — Might get into v2.
+- Exposure increasing plan.
+- Integration with limiter-flexible.
+
+### Tuesday 08-04-2025 (05:00 UTC).
 - Ruby POC: Aron
 - Logo and Mascot revealing: Adar
-- .NET standard for dummies, and implications: Marco
 - CPP Demo, async architecture: Mort
 - Go profiling presentation: Ruei
 
-## Past meetings:
 ### 25-03-2025
 - C# Demo: [Open discussion](https://github.com/valkey-io/valkey-glide/discussions/3450) 
 - Golang GA updates.
