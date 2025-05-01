@@ -55,8 +55,8 @@
 | ttl                      | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | publish                  | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | subscribe                | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
-| eval                     | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| evalsha                  | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| eval                     | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
+| evalsha                  | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | script API (load + eval) | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | script exists            | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | script flush             | Done             | Done             | Done             | Not started      | Done             | Not started      |
