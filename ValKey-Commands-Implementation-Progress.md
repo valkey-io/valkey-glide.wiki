@@ -133,14 +133,14 @@
 | object refcount          | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | spublish                 | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | ssubscribe               | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
-| zrevrank                 | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
+| zrevrank                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pubsub channels          | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | pubsub numpat            | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | pubsub numsub            | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | pubsub shardchannels     | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | pubsub shardnumsub       | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | sunion                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zunionstore              | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
+| zunionstore              | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | lset                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xclaim                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | bitfield                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -199,21 +199,21 @@
 | function load            | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | function restore         | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | function stats           | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zlexcount                | Done             | Done             | Done             | Not started      | In progress      | Not started      |
-| zrandmember              | Done             | Done             | Done             | Not started      | WIP              | Not started      |
+| zlexcount                | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zrandmember              | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | replicaof                | API not required | API not required | API not required | API not required | API not required | API not required |
 | bitfield_ro              | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | fcall                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zdiffstore               | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| zdiffstore               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | move                     | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | geohash                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | bitpos                   | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | substr                   | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
-| zdiff                    | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| zdiff                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrangestore              | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | geodist                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | georadiusbymember        | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
-| bzpopmax                 | Done             | Done             | Done             | Not started      | In progress      | Not started      |
+| bzpopmax                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zinter                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | georadiusbymember_ro     | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
 | sunsubscribe             | Done             | Done             | Done             | Not started      | Not started      | Not started      |
