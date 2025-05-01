@@ -57,7 +57,7 @@
 | subscribe                | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | eval                     | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | evalsha                  | Done             | Done             | Done             | Not started      | Not started      | Not started      |
-| script API (load + eval) | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| script API (load + eval) | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | script exists            | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | script flush             | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | script kill              | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -192,12 +192,12 @@
 | lastsave                 | Done             | Done             | Done             | Not started      | Not started      | Not started      |
 | geosearch                | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | function delete          | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| function dump            | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| function dump            | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | function flush           | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | function kill            | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| function list            | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| function list            | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | function load            | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| function restore         | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| function restore         | Done             | Done             | Done             | Not started      | In Progress      | Not started      |
 | function stats           | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zlexcount                | Done             | Done             | Done             | Not started      | In progress      | Not started      |
 | zrandmember              | Done             | Done             | Done             | Not started      | WIP              | Not started      |
