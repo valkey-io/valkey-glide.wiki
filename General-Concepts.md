@@ -268,6 +268,93 @@ await listening_client.close()    # unsubscribe happens here
 ```
 
 
+### Go client example
+
+#### Configuration with callback
+
+```go
+ctx := "example"
+callback := func(message *PubSubMessage, context any) {
+    fmt.Printf("Received %s, context %s\n", message.Message, context)
+}
+
+// define subscriptions
+sConfig := NewStandaloneSubscriptionConfig().
+    WithSubscription(ExactChannelMode, "ch1").
+    WithSubscription(ExactChannelMode, "ch2").
+    WithSubscription(PatternChannelMode, "chat*").
+    WithCallback(callback, ctx)
+
+    // create configuration for subscriber
+configforsub := NewGlideClientConfiguration().
+    WithAddress(&NodeAddress{}).
+    WithSubscriptionConfig(sConfig)
+
+// create a client with a subscription
+NewGlideClient(configforsub)
+
+publisher, _ := NewGlideClient(NewGlideClientConfiguration().
+    WithAddress(&NodeAddress{}))
+
+publisher.Publish("ch1", "Hello from ch1")
+
+// Do more work here
+
+```
+
+#### Configuration without callback
+
+```go
+// Create a signal channel to receive notifications of new messages
+signalCh := make(chan struct{}, 1)
+
+// Setup client and subscription config
+sConfig := NewStandaloneSubscriptionConfig().
+    WithSubscription(ExactChannelMode, "ch1").
+    WithSubscription(ExactChannelMode, "ch2").
+    WithSubscription(PatternChannelMode, "chat*")
+
+client, _ := NewGlideClient(NewGlideClientConfiguration().
+    WithAddress(&NodeAddress{}).
+    WithSubscriptionConfig(sConfig))
+defer client.Close()
+
+// Get the message queue from the client
+queue, _ := client.GetQueue()
+
+// Register our signal channel
+queue.RegisterSignalChannel(signalCh)
+defer queue.UnregisterSignalChannel(signalCh)
+
+// Create a context for cancellation
+ctx, cancel := context.WithCancel(context.Background())
+defer cancel()
+
+// Start processing messages in a goroutine
+go func() {
+    for {
+        select {
+        case <-ctx.Done():
+            fmt.Println("Receiver shutting down...")
+            return
+        case <-signalCh:
+            // Process all available messages
+            for {
+                if msg := queue.Pop(); msg != nil {
+                    fmt.Printf("Received message: %s on channel: %s\n",
+                        msg.Message, msg.Channel)
+                } else {
+                    break // No more messages
+                }
+            }
+        }
+    }
+}()
+
+// The main application can continue running...
+// When it's time to stop, just call cancel() or close the client
+
+```
 
 
 ## Cluster Scan
