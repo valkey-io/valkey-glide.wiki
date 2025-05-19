@@ -241,7 +241,7 @@ Below is a list of the **most commonly used Valkey commands** in Glide clients a
 |----------|----------|----------|
 | [AUTH](#auth) | [EXPIRE](#expire) | [MGET](#mget) |
 | [DECR](#incr-decr) | [GET](#set-get) | [MULTI](#transaction) |
-| [INCRBY](#incrby-decrby) | [HSET](#hset) | [RPUSH](#lpush-rpush) |
+| [DECRBY](#incrby-decrby) | [HSET](#hset) | [RPUSH](#lpush-rpush) |
 | [DEL](#del)  |[INCR](#incr-decr) | [SCAN](#scan) |
 | [EVAL](#eval) | [INCRBY](#incrby-decrby) | [SELECT](#select) |
 | [EVALSHA](#evalsha)  | [INFO](#info) | [SET](#set-get) |
