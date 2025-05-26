@@ -3,8 +3,11 @@
 Since the community is largely distributed, each round will take a different time to fit better to the different time-zones.
 The schedule will be updated and can be followed here:
 ### Next meeting:
-Tuesday 14-05-2025 (15:00 UTC)
+Tuesday 27-05-2025 (15:00 UTC)
 ### Next agenda:
+- CPP updates — (Mort)
+- Glide updates — (Meital)
+- Go updates — (Yi-Pin)
 
 ## Past meetings:
 ### Tuesday 29-04-2025 (09:00 UTC).
