@@ -8,6 +8,7 @@ Tuesday 27-05-2025 (15:00 UTC)
 - CPP updates — (Mort)
 - Glide updates — (Meital)
 - Go updates — (Yi-Pin)
+- PHP updates — (Asaf)
 
 ## Past meetings:
 ### Tuesday 29-04-2025 (09:00 UTC).
