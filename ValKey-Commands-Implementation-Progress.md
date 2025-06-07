@@ -205,9 +205,9 @@
 | bitfield_ro              | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | fcall                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zdiffstore               | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| move                     | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| move                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | geohash                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| bitpos                   | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| bitpos                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | substr                   | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
 | zdiff                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrangestore              | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -227,7 +227,7 @@
 | zmpop                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | bzmpop                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | lcs                      | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| lolwut                   | Done             | Done             | Done             | Not started      | Not started      | Not started      |
+| lolwut                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | expiretime               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pexpiretime              | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | hstrlen                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
