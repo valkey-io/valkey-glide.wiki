@@ -17,7 +17,7 @@
 | multi                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | exec                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | CLIENT GETNAME           | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| auth                     | API not required | API not required | API not required | Not started      | API not required | Not started      |
+| auth                     | API not required | API not required | API not required | API not required | API not required | API not required      |
 | set                      | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | mset                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | mget                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
