@@ -180,7 +180,7 @@
 | touch                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | smismember               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zremrangebylex           | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zrevrangebylex           | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated started      |
+| zrevrangebylex           | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated        |
 | lpushx                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | copy                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | hrandfield               | Done             | Done             | Done             | Not started      | Done             | Not started      |
