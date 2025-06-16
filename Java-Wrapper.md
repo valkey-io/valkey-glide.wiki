@@ -523,7 +523,7 @@ When Glide processes a pipeline:
 
 **Retry Strategy in Pipelines**
 
-When errors occur during pipeline execution, Glide handles them efficiently and granularly — each command in the pipeline receives its own response, whether successful or not. This means pipeline execution is not all-or-nothing: some commands may succeed while others may return errors (See the ClusterBatchRetryStrategy configuration and error handling details in the [classes and API section](https://github.com/valkey-io/valkey-glide/wiki/Java-Wrapper#classes-and-api)for how to handle these errors programmatically).
+When errors occur during pipeline execution, Glide handles them efficiently and granularly — each command in the pipeline receives its own response, whether successful or not. This means pipeline execution is not all-or-nothing: some commands may succeed while others may return errors (See the ClusterBatchRetryStrategy configuration and error handling details in the [classes and API section](https://github.com/valkey-io/valkey-glide/wiki/Java-Wrapper#classes-and-api) for how to handle these errors programmatically).
 
 Glide distinguishes between different types of errors and handles them as follows:
 
