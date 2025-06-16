@@ -161,26 +161,26 @@ client.get(gs(byteKey)).get().getString();  // "GlideString value" as a String
 
 ### Batch and Pipelining (Glide 2.0)
 
-In Valkey Glide 2.0, the concept of Batch and ClusterBatch replaces the previous Transaction and ClusterTransaction APIs. 
-This change provides greater flexibility by supporting both atomic batches (Transactions) and non-atomic batches (Pipelining), while ensuring easy configuration and clear, detailed examples for each scenario.
+In Valkey Glide 2.0, the concept of **Batch** and **ClusterBatch** replaces the previous **Transaction** and **ClusterTransaction** APIs. 
+This change provides greater flexibility by supporting both **atomic batches** (Transactions) and **non-atomic batches** (Pipelining), while ensuring easy configuration and clear, detailed examples for each scenario.
 
 #### Overview
 Glide 2.0 introduces a robust Batch API with two primary modes:
 
-* Atomic Batch: Guarantees that all commands in a batch execute as a single, atomic unit. No other commands can interleave (similar to [MULTI](https://valkey.io/commands/multi/)/[EXEC](https://valkey.io/commands/exec/)).
-* Non-Atomic Batch (Pipeline): Sends multiple commands in one request without atomic guarantees. Commands can span multiple slots/nodes in a cluster and do not block other operations from being processed between them.
+* **Atomic Batch:** Guarantees that all commands in a batch execute as a single, atomic unit. No other commands can interleave (similar to [MULTI](https://valkey.io/commands/multi/)/[EXEC](https://valkey.io/commands/exec/)).
+* **Non-Atomic Batch** (Pipeline): Sends multiple commands in one request without atomic guarantees. Commands can span multiple slots/nodes in a cluster and do not block other operations from being processed between them.
 
-Both modes leverage the same classes—Batch for standalone mode and ClusterBatch for cluster mode—distinguished by an isAtomic flag. Extra configuration is provided via BatchOptions or ClusterBatchOptions, allowing control over timeouts, routings, and retry strategies.
+Both modes leverage the same classes— `Batch` for standalone mode and `ClusterBatch` for cluster mode — distinguished by an `isAtomic` flag. Extra configuration is provided via `BatchOptions` or `ClusterBatchOptions`, allowing control over timeouts, routings, and retry strategies.
 
 #### Key Concepts
 
 **Atomic Batch (Transaction)**
 
-* Definition: A set of commands executed together as a single, indivisible operation.
-* Guarantees: Sequential execution without interruption. Other clients cannot interleave commands between the batched operations.
-* Slot Constraint (Cluster Mode): When running against a cluster, all keys in an atomic batch must map to the same hash slot. Mixing keys from different slots will cause the transaction to fail.
-* Underlying Valkey: Equivalent to [MULTI](https://valkey.io/commands/multi/)/[EXEC](https://valkey.io/commands/exec/) Valkey commands.
-* Use Case: When you need consistency and isolation.
+* **Definition:** A set of commands executed together as a single, indivisible operation.
+* **Guarantees:** Sequential execution without interruption. Other clients cannot interleave commands between the batched operations.
+* **Slot Constraint** (Cluster Mode): When running against a cluster, all keys in an atomic batch must map to the same hash slot. Mixing keys from different slots will cause the transaction to fail.
+* **Underlying Valkey:** Equivalent to [`MULTI`](https://valkey.io/commands/multi/)/[`EXEC`](https://valkey.io/commands/exec/) Valkey commands.
+* **Use Case:** When you need consistency and isolation.
 * See: [Valkey Transactions](https://valkey.io/topics/transactions/).
 
 **Non-Atomic Batch (Pipeline)**
@@ -207,7 +207,7 @@ Batch pipeline = new Batch(false);
 
 **`ClusterBatch`**
 
-For **cluster** (cluster mode enabled) clients (Mirrors Batch but routes commands based on slot ownership, splitting into sub-pipelines if needed, [Read more in Multi-Node support](https://github.com/valkey-io/valkey-glide/wiki/Java-Wrapper#multi-node-support)). 
+For **cluster** (cluster mode enabled) clients (Mirrors `Batch` but routes commands based on slot ownership, splitting into sub-pipelines if needed, [Read more in Multi-Node support](https://github.com/valkey-io/valkey-glide/wiki/Java-Wrapper#multi-node-support)). 
 ```java
 import glide.api.models.ClusterBatch;
 
@@ -234,10 +234,10 @@ CompletableFuture<Object[]> exec(ClusterBatch batch, boolean raiseOnError, Clust
 Behavior:
 
 * `raiseOnError = true`:
-When set to true, the first encountered error within the batch (after all configured retries and redirections have been executed) is raised as a `RequestException`.
+When set to `true`, the first encountered error within the batch (after all configured retries and redirections have been executed) is raised as a `RequestException`.
 
 * `raiseOnError = false`:
-    * When set to false, errors are returned as part of the response array rather than thrown.
+    * When set to `false`, errors are returned as part of the response array rather than thrown.
     * Each failed command’s error details appear as a `RequestException` instance in the corresponding position of the returned `Object[]`.
     * Allows processing of both successful and failed commands together.
 
