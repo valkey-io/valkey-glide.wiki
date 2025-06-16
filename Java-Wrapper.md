@@ -234,11 +234,11 @@ CompletableFuture<Object[]> exec(ClusterBatch batch, boolean raiseOnError, Clust
 Behavior:
 
 * `raiseOnError = true`:
-When set to true, the first encountered error within the batch (after all configured retries and redirections have been executed) is raised as a RequestException.
+When set to true, the first encountered error within the batch (after all configured retries and redirections have been executed) is raised as a `RequestException`.
 
 * `raiseOnError = false`:
     * When set to false, errors are returned as part of the response array rather than thrown.
-    * Each failed command’s error details appear as a RequestException instance in the corresponding position of the returned Object[].
+    * Each failed command’s error details appear as a `RequestException` instance in the corresponding position of the returned `Object[]`.
     * Allows processing of both successful and failed commands together.
 
 **Example:**
