@@ -110,7 +110,7 @@ GlideClientConfiguration glideClientConfiguration =
 )
 ```
 
-## Batch and Pipelining
+## Batching (Pipeline and Transaction)
 
 Glide 2.0 introduces a robust **Batch** API with two primary modes:
 
