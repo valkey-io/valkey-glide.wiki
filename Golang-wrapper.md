@@ -1,45 +1,48 @@
 ## Go Wrapper Examples
 
-Please refer to the [README](https://github.com/valkey-io/valkey-glide/blob/main/go/README.md#installation-and-setup) of the Go examples for the instructions on how to run [Standalone Example](https://github.com/valkey-io/valkey-glide/blob/main/go/README.md#standalone-example) and [Cluster Example](https://github.com/valkey-io/valkey-glide/blob/main/go/README.md#cluster-example).
+Please refer to the [README](../../blob/main/go/README.md#installation-and-setup) of the Go examples for the instructions on how to run [Standalone Example](../../blob/main/go/README.md#standalone-example) and [Cluster Example](../../blob/main/go/README.md#cluster-example).
 
 ## Client Initialization
 
-Valkey GLIDE provides support for both [Cluster](https://github.com/valkey-io/valkey-glide/wiki/Go-wrapper#cluster) and [Standalone](https://github.com/valkey-io/valkey-glide/wiki/Go-wrapper#standalone) and configurations. Please refer to the relevant section based on your specific setup.
+Valkey GLIDE provides support for both [Cluster](#cluster) and [Standalone](#standalone) configurations. Please refer to the relevant section based on your specific setup.
 
 ### Cluster
 
 Valkey GLIDE supports [Cluster](https://valkey.io/topics/cluster-spec) deployments, where the database is partitioned across multiple primary shards, with each shard being represented by a primary node and zero or more replica nodes.
 
-To initialize a [`GlideClusterClient`](https://github.com/valkey-io/valkey-glide/blob/main/go/api/glide_cluster_client.go), you need to provide a [`GlideClusterClientConfiguration`](https://github.com/valkey-io/valkey-glide/blob/main/go/api/config.go) that includes the addresses of initial seed nodes. Valkey GLIDE automatically discovers the entire cluster topology, eliminating the necessity of explicitly listing all cluster nodes.
+To initialize a [`ClusterClient`](../../blob/main/go/glide_cluster_client.go), you need to provide a [`ClusterClientConfiguration`](../../blob/main/go/config/config.go) that includes the addresses of initial seed nodes. Valkey GLIDE automatically discovers the entire cluster topology, eliminating the necessity of explicitly listing all cluster nodes.
 
 #### **Connecting to a Cluster**
 
-The `NodeAddress` class represents the host and port of a cluster node. The host can be either an IP address, a hostname, or a fully qualified domain name (FQDN).
+The `NodeAddress` struct represents the host and port of a cluster node. The host can be either an IP address, a hostname, or a fully qualified domain name (FQDN).
 
 #### Example - Connecting to a cluster
 
 ```go
 import (
-	"github.com/valkey-io/valkey-glide/go/api"
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
 )
 
-config := api.NewGlideClusterClientConfiguration().
-    WithAddress(&api.NodeAddress{Host: "address.example.com", Port: 6379})
+func ConnectCluster() {
+    myConfig := config.NewClusterClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "address.example.com", Port: 6379})
 
-client, err := api.NewGlideClusterClient(config)
+    client, err := glide.NewClusterClient(myConfig)
+}
 ```
 
 #### Request Routing
 
 In the cluster, data is divided into slots, and each primary node within the cluster is responsible for specific slots. Valkey GLIDE adheres to [Valkey OSS guidelines](https://valkey.io/topics/command-tips/#request-policy) when determining the node(s) to which a command should be sent in clustering mode. 
 
-For more details on the routing of specific commands, please refer to [the documentation within the code](https://github.com/valkey-io/valkey-glide/blob/main/go/api/config/request_routing_config.go) for routing configuration.
+For more details on the routing of specific commands, please refer to [the documentation within the code](../../blob/main/go/config/request_routing_config.go) for routing configuration.
 
 #### Response Aggregation
 
 When requests are dispatched to multiple shards in a cluster (as discussed in the Request routing section), the client needs to aggregate the responses for a given command. Valkey GLIDE follows [Valkey OSS guidelines](https://valkey.io/topics/command-tips/#response-policy) for determining how to aggregate the responses from multiple shards within a cluster. 
 
-To learn more about response aggregation for specific commands, please refer to [the documentation within the code](https://github.com/valkey-io/valkey-glide/blob/main/go/api/response_types.go).
+To learn more about response aggregation for specific commands, please refer to [the documentation within the code](../../blob/main/go/models/response_types.go).
 
 #### Topology Updates
 
@@ -47,26 +50,29 @@ The cluster's topology can change over time. New nodes can be added or removed, 
 
 ### Standalone 
 
-Valkey GLIDE also supports Standalone deployments, where the database is hosted on a single primary node, optionally with replica nodes. To initialize a `GlideClient` for a standalone setup, you should create a `GlideClientConfiguration` that includes the addresses of primary and all replica nodes.
+Valkey GLIDE also supports Standalone deployments, where the database is hosted on a single primary node, optionally with replica nodes. To initialize a `Client` for a standalone setup, you should create a `ClientConfiguration` that includes the addresses of primary and all replica nodes.
 
 #### **Example - Connecting to a standalone** 
 
 ```go
 import (
-	"github.com/valkey-io/valkey-glide/go/api"
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
 )
 
-config := api.NewGlideClientConfiguration().
-    WithAddress(&api.NodeAddress{Host: "primary.example.com", Port: 6379}).
-    WithAddress(&api.NodeAddress{Host: "replica1.example.com", Port: 6379}).
-    WithAddress(&api.NodeAddress{Host: "replica2.example.com", Port: 6379})
+func ConnectStandalone() {
+    myConfig := config.NewClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "primary.example.com", Port: 6379}).
+        WithAddress(&config.NodeAddress{Host: "replica1.example.com", Port: 6379}).
+        WithAddress(&config.NodeAddress{Host: "replica2.example.com", Port: 6379})
 
-client, err := api.NewGlideClient(config)
+    client, err := glide.NewClient(myConfig)
+}
 ```
 
 ## Valkey Commands
 
-For information on the supported commands and their corresponding parameters, we recommend referring to [the documentation in the code](https://github.com/valkey-io/valkey-glide/blob/main/go/api/base_client.go). This documentation provides in-depth insights into the usage and options available for each command.
+For information on the supported commands and their corresponding parameters, we recommend referring to [the documentation in the code](../../blob/main/go/base_client.go). This documentation provides in-depth insights into the usage and options available for each command.
 
 
 ### Transaction
@@ -77,26 +83,31 @@ A transaction in Valkey Glide allows you to execute a group of commands in a sin
 This is equivalent to the Valkey commands [MULTI](https://valkey.io/commands/multi/) / [EXEC](https://valkey.io/commands/exec/).
 
 
-See [Valkey Transactions Release notes](https://github.com/valkey-io/valkey-io.github.io/blob/c0bfde9d863f87f1e446b7e0e9703e45647c0afc/content/blog/2025-04-30-go-client-transaction.md) for more details about the design and implementation.
+See [Valkey Batch Release notes](https://github.com/valkey-io/valkey-io.github.io/blob/c547d06a46a8408646a2f900805528b8f046f910/content/blog/2025-05-08-go-client-GA.md#batch-support) for more details about the design and implementation.
 
 
 ## Client Usage
 
 ### Tracking resources
 
-GLIDE 1.3 introduces a new NONE Valkey API: `Info` which returns a `string` with many relevant properties (available for both `GlideClient` & `GlideClusterClient`). See descriptions for the `Section` type in [command options](https://github.com/valkey-io/valkey-glide/blob/main/go/api/command_options.go).
+GLIDE 1.3 introduces a new NONE Valkey API: `Info` which returns a `string` with many relevant properties (available for both `Client` & `ClusterClient`). See descriptions for the `Section` type in [constants](../../blob/main/go/constants/constants.go).
 
 ```go
 import (
-	"github.com/valkey-io/valkey-glide/go/api"
+    "context"
+
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
 )
 
-config := api.NewGlideClientConfiguration().
-    WithAddress(&api.NodeAddress{Host: "address.example.com", Port: 6379})
+func UseInfo() {
+    myConfig := config.NewClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "address.example.com", Port: 6379})
 
-client, err := api.NewGlideClient(config)
-result, err := client.Info()
-// do something with the `stats`
+    client, _ := glide.NewClient(myConfig)
+    result, _ := client.Info(context.Background())
+    // do something with the `stats`
+}
 ```
 
 ### OpenTelemetry (GLIDE 2.0)
@@ -242,14 +253,17 @@ To provide the necessary authentication credentials to the client, you can use t
 
 ```go
 import (
-	"github.com/valkey-io/valkey-glide/go/api"
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
 )
 
-config := api.NewGlideClusterClientConfiguration().
-		WithAddress(&api.NodeAddress{Host: "address.example.com", Port: 6379}).
-		WithCredentials(api.NewServerCredentials("user1", "passwordA"))
+func ConnectClusterWithCredentials() {
+    myConfig := config.NewClusterClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "address.example.com", Port: 6379}).
+        WithCredentials(config.NewServerCredentials("user1", "passwordA"))
 
-client, err := api.NewGlideClusterClient(config)
+    client, err := glide.NewClusterClient(myConfig)
+}
 ```
 
 
@@ -257,48 +271,57 @@ client, err := api.NewGlideClusterClient(config)
 
 ```go
 import (
-	"github.com/valkey-io/valkey-glide/go/api"
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
 )
 
-config := api.NewGlideClientConfiguration().
-    WithAddress(&api.NodeAddress{Host: "primary.example.com", Port: 6379}).
-    WithCredentials(api.NewServerCredentials("user1", "passwordA"))
+func ConnectStandaloneWithCredentials() {
+    myConfig := config.NewClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "primary.example.com", Port: 6379}).
+        WithCredentials(config.NewServerCredentials("user1", "passwordA"))
 
-client, err := api.NewGlideClient(config)
+    client, err := glide.NewClient(myConfig)
+}
 ```
 
 ### TLS
 
 Valkey GLIDE supports secure TLS connections to a data store.
 
-It's important to note that TLS support in Valkey GLIDE relies on [rusttls](https://github.com/rustls/rustls). Currently, Valkey GLIDE employs the default rustls settings with no option for customization.
+It's important to note that TLS support in Valkey GLIDE relies on [rustls](https://github.com/rustls/rustls). Currently, Valkey GLIDE employs the default rustls settings with no option for customization.
 
 #### Example - Connecting with TLS Mode Enabled to a Cluster
 
 ```go
 import (
-	"github.com/valkey-io/valkey-glide/go/api"
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
 )
 
-config := api.NewGlideClusterClientConfiguration().
-		WithAddress(&api.NodeAddress{Host: "address.example.com", Port: 6379}).
-		WithUseTLS(true)
+func ConnectClusterWithTLS() {
+    myConfig := config.NewClusterClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "address.example.com", Port: 6379}).
+        WithUseTLS(true)
 
-client, err := api.NewGlideClusterClient(config)
+    client, err := glide.NewClusterClient(myConfig)
+}
 ```
 
 #### Example - Connecting with TLS Mode Enabled to a Standalone server
 
 ```go
 import (
-	"github.com/valkey-io/valkey-glide/go/api"
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
 )
 
-config := api.NewGlideClientConfiguration().
-    WithAddress(&api.NodeAddress{Host: "primary.example.com", Port: 6379}).
-    WithUseTLS(true)
+func ConnectStandaloneWithTLS() {
+    myConfig := config.NewClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "primary.example.com", Port: 6379}).
+        WithUseTLS(true)
 
-client, err := api.NewGlideClient(config)
+    client, err := glide.NewClient(myConfig)
+}
 ```
 
 ### Read Strategy
@@ -309,37 +332,91 @@ Valkey GLIDE provides support for next read strategies, allowing you to choose t
 
 |Strategy	|Description	|
 |---	|---	|
-|`PRIMARY`	|Always read from primary, in order to get the freshest data.	|
-|`PREFER_REPLICA`	|Spread requests between all replicas in a round robin manner. If no replica is available, route the requests to the primary.	|
-|`AZ_AFFINITY`	|Spread the read requests between replicas in the same client's availability zone in a round robin manner, falling back to other replicas or the primary if needed.	|
+|`Primary`	|Always read from primary, in order to get the freshest data.	|
+|`PreferReplica`	|Spread requests between all replicas in a round robin manner. If no replica is available, route the requests to the primary.	|
+|`AZAffinity`	|Spread the read requests between replicas in the same client's availability zone in a round robin manner, falling back to other replicas or the primary if needed.	|
+|`AzAffinityReplicaAndPrimary`	|Spread the read requests among nodes within the client's Availability Zone (AZ) in a round robin manner, prioritizing local replicas, then the local primary, and falling back to any replica or the primary if needed. |
 
-#### Example - Use PREFER_REPLICA Read Strategy
+#### Example - Use PreferReplica Read Strategy
 
 ```go
 import (
-	"github.com/valkey-io/valkey-glide/go/api"
+    "context"
+
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
 )
 
-config := api.NewGlideClusterClientConfiguration().
-    WithAddress(&api.NodeAddress{Host: "address.example.com", Port: 6379}).
-    WithReadFrom(api.PreferReplica)
+func ConnectClusterWithReadStrategyPreferReplica() {
+    myConfig := config.NewClusterClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "address.example.com", Port: 6379}).
+        WithReadFrom(config.PreferReplica)
 
-client, err := api.NewGlideClusterClient(config)
+    client, _ := glide.NewClusterClient(myConfig)
 
-client.Set("key1", "val1")
+    client.Set(context.Background(), "key1", "val1")
 
-// Get will read from one of the replicas
-client.Get("key1")
+    // Get will read from one of the replicas
+    client.Get(context.Background(),"key1")
+}
 ```
 
-#### Example - Use AZ_AFFINITY Read Strategy
+#### Example - Use AZAffinity Read Strategy
+If ReadFrom strategy is AZAffinity, 'clientAZ' setting is required to ensures that readonly commands are directed to replicas within the specified AZ if exits.
 
-Currently, we are adding support for AZ Awareness in the Go client.
+```go
+import (
+    "context"
+
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
+)
+
+func ConnectClusterWithReadStrategyAZAffinity() {
+    myConfig := config.NewClusterClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "address.example.com", Port: 6379}).
+        WithReadFrom(config.AzAffinity).
+        WithClientAZ("us-east-1a")
+
+    client, _ := glide.NewClusterClient(myConfig)
+
+    client.Set(context.Background(), "key1", "val1")
+
+    // Get will read from one of the replicas in the same client's availability zone if exits.
+    client.Get(context.Background(),"key1")
+}
+```
+
+#### Example - Use AzAffinityReplicaAndPrimary Read Strategy
+If ReadFrom strategy is AzAffinityReplicaAndPrimary, 'clientAZ' setting is required to ensures that readonly commands are directed to replicas or primary within the specified AZ if exits.
+
+```go
+import (
+    "context"
+
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
+)
+
+func ConnectClusterWithReadStrategyAZAffinity() {
+    myConfig := config.NewClusterClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "address.example.com", Port: 6379}).
+        WithReadFrom(config.AzAffinityReplicaAndPrimary).
+        WithClientAZ("us-east-1a")
+
+    client, _ := glide.NewClusterClient(myConfig)
+
+    client.Set(context.Background(), "key1", "val1")
+
+    // Get will read from one of the replicas or the primary in the same client's availability zone if exits.
+    client.Get(context.Background(),"key1")
+}
+```
 
 
 ### Timeouts and Reconnect Strategy
-
-Valkey GLIDE allows you to configure timeout settings and reconnect strategies. These configurations can be applied through the [`GlideClusterClientConfiguration`](https://github.com/valkey-io/valkey-glide/blob/main/go/api/config.go) and [`GlideClientConfiguration`](https://github.com/valkey-io/valkey-glide/blob/main/go/api/config.go) parameters.
+   
+Valkey GLIDE allows you to configure timeout settings and reconnect strategies. These configurations can be applied through the [`ClusterClientConfiguration`](../../blob/main/go/config/config.go) and [`ClientConfiguration`](../../blob/main/go/config/config.go) parameters.
 
 
 |Configuration setting	|Description	|**Default value**	|
@@ -352,44 +429,50 @@ Valkey GLIDE allows you to configure timeout settings and reconnect strategies. 
 
 ```go
 import (
-	"github.com/valkey-io/valkey-glide/go/api"
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
 )
 
-config := api.NewGlideClusterClientConfiguration().
-    WithAddress(&api.NodeAddress{Host: "address.example.com", Port: 6379}).
-    WithRequestTimeout(500)
+func ConnectClusterWithTimeout() {
+    myConfig := config.NewClusterClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "address.example.com", Port: 6379}).
+        WithRequestTimeout(500)
 
-client, err := api.NewGlideClusterClient(config)
+    client, err := glide.NewClusterClient(myConfig)
+}
 ```
 
 ## Full Example with All Client Configurations
 
 ```go
 import (
-	"github.com/valkey-io/valkey-glide/go/api"
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
 )
 
-// GlideClient example
-standaloneConfig := api.NewGlideClientConfiguration().
-	WithAddress(&api.NodeAddress{Host: "primary.example.com", Port: 6379}).
-	WithClientName("some client name").
-	WithCredentials(api.NewServerCredentials("user1", "passwordA")).
-	WithDatabaseId(1).
-	WithReadFrom(api.PreferReplica).
-	WithReconnectStrategy(api.NewBackoffStrategy(5, 10, 50)).
-	WithRequestTimeout(500).
-	WithUseTLS(true)
+func FullConfigExample() {
+    // GlideClient example
+    standaloneConfig := config.NewClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "primary.example.com", Port: 6379}).
+        WithClientName("some client name").
+        WithCredentials(config.NewServerCredentials("user1", "passwordA")).
+        WithDatabaseId(1).
+        WithReadFrom(config.PreferReplica).
+        WithReconnectStrategy(config.NewBackoffStrategy(5, 10, 50)).
+        WithRequestTimeout(500).
+        WithUseTLS(true)
 
-standaloneClient, err := api.NewGlideClient(standaloneConfig)
+    standaloneClient, err := glide.NewClient(standaloneConfig)
 
-// GlideClusterClient example
-clusterConfig := api.NewGlideClusterClientConfiguration().
-	WithAddress(&api.NodeAddress{Host: "address.example.com", Port: 6379}).
-	WithClientName("some client name").
-	WithCredentials(api.NewServerCredentials("user1", "passwordA")).
-	WithReadFrom(api.PreferReplica).
-	WithRequestTimeout(500).
-	WithUseTLS(true)
+    // GlideClusterClient example
+    clusterConfig := config.NewClusterClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "address.example.com", Port: 6379}).
+        WithClientName("some client name").
+        WithCredentials(config.NewServerCredentials("user1", "passwordA")).
+        WithReadFrom(config.PreferReplica).
+        WithRequestTimeout(500).
+        WithUseTLS(true)
 
-clusterClient, err := api.NewGlideClusterClient(clusterConfig)
+    clusterClient, err := glide.NewClusterClient(clusterConfig)
+}
 ```
