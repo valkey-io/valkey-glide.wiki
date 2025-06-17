@@ -10,15 +10,15 @@ The `custom_command` function is designed to execute a single command without ch
 
 
 ## Connection Management
-Glide's API is asynchronous and uses a multiplex connection to interact with Valkey. This means all requests are sent through a single connection, taking advantage of Valkey's pipelining capabilities. Using a single connection is the recommended method to optimize performance with Valkey. Pipelining is a technique that enhances performance by issuing multiple commands at once without waiting for individual responses.
-However, in some scenarios, opening multiple connections can be more beneficial. To open a new connection, a new Glide client object should be created, as each Glide client maintains a single connection per node. You should open a new client for the following use cases:
+GLIDE's API is asynchronous and uses a multiplex connection to interact with Valkey. This means all requests are sent through a single connection, taking advantage of Valkey's pipelining capabilities. Using a single connection is the recommended method to optimize performance with Valkey. Pipelining is a technique that enhances performance by issuing multiple commands at once without waiting for individual responses.
+However, in some scenarios, opening multiple connections can be more beneficial. To open a new connection, a new GLIDE client object should be created, as each GLIDE client maintains a single connection per node. You should open a new client for the following use cases:
 - **Blocking Commands**: Blocking commands, such as [BLPOP](https://valkey.io/commands/blpop/), block the connection until a condition is met (e.g., the list is not empty for BLPOP). Using a blocking command will prevent all subsequent commands from executing until the block is lifted. Therefore, opening a new client for each blocking command is required to avoid undesired blocking of other commands.
 - **WATCH/UNWATCH**: Commands like WATCH, which are used to monitor changes to keys in conjunction with transaction commands, affect the state of the connection. When these commands are executed, they can lead to interactions between threads sharing the same client, since each client utilizes a single multiplexed connection per cluster node. Consequently, threads will share the same connection, and any modifications to its state will impact how subsequent commands are processed. For example, executing WATCH on one thread will cause other threads to watch the same keys, and executing MULTI/EXEC on one thread will UNWATCH the keys for other threads as well. To prevent any issues and ensure the isolation of transactions and watched keys, it is required to create separate clients for these commands.
 - **Reading and Writing Large Values**: Valkey has a fairness mechanism to ensure minimal impact on other clients when handling large values. With a multiplex connection, requests are processed sequentially. Thus, large requests can delay the processing of subsequent smaller requests. When dealing with large values or transactions, it is advisable to use a separate client to prevent delays for other requests.
 
 ## Multi-Slot Command Handling
 
-In Valkey or Redis Cluster mode, certain commands can operate on multiple keys that may be spread across different hash slots. When these commands receive keys that map to multiple slots, they are termed as **multi-slot commands**. Glide supports efficient handling of these commands, ensuring they execute correctly across the cluster.
+In Valkey or Redis Cluster mode, certain commands can operate on multiple keys that may be spread across different hash slots. When these commands receive keys that map to multiple slots, they are termed as **multi-slot commands**. GLIDE supports efficient handling of these commands, ensuring they execute correctly across the cluster.
 
 ### What are Multi-Slot Commands?
 Multi-slot commands are those which allow multiple keys as inputs, with each key potentially belonging to a different hash slot. In cluster mode, if keys within a command map to different hash slots, the command must be split according to each slot and executed separately. Examples of such commands include `MSET`, `MGET`, and `DEL`, which can target multiple keys that are not necessarily in the same slot.
@@ -34,22 +34,22 @@ DEL bar
 ```
 Even if all slots are managed by the same shard, the command must be split by slot. However, certain commands, such as `SUNIONSTORE`, are **not** considered multi-slot because they require all keys to be in the same slot.
 
-### Multi-Slot Command Execution in Glide
+### Multi-Slot Command Execution in GLIDE
 
-When handling multi-slot commands, Glide automatically splits the command based on the slots of the input key arguments. Each sub-command is then sent to the appropriate shard for execution. The multi-slot handling process in Glide is as follows:
+When handling multi-slot commands, GLIDE automatically splits the command based on the slots of the input key arguments. Each sub-command is then sent to the appropriate shard for execution. The multi-slot handling process in GLIDE is as follows:
 
 1. **Command Splitting**:
-   Glide determines if a command should be split based on the hash slot of each key. The command is divided into sub-commands that each target a single slot, ensuring accurate routing across the cluster.
+   GLIDE determines if a command should be split based on the hash slot of each key. The command is divided into sub-commands that each target a single slot, ensuring accurate routing across the cluster.
 
 2. **Atomicity at Slot Level**:
    Since each sub-command operates independently, multi-slot commands are atomic only at the slot level. If a command fails on one slot while succeeding on others, the entire command call will return the first encountered error. Some parts of the request may succeed, while others fail, depending on the execution per slot.
 
 3. **Error Handling**:
-   If one or more slot-specific requests fail, Glide will return the first encountered error. This behavior ensures consistency in reporting errors but may impact atomicity across the entire command if sub-requests are involved. If this behavior impacts your application logic, consider splitting the request into sub-requests per slot to ensure atomicity.
+   If one or more slot-specific requests fail, GLIDE will return the first encountered error. This behavior ensures consistency in reporting errors but may impact atomicity across the entire command if sub-requests are involved. If this behavior impacts your application logic, consider splitting the request into sub-requests per slot to ensure atomicity.
 
-### Supported Multi-Slot Commands in Glide
+### Supported Multi-Slot Commands in GLIDE
 
-The following commands are supported as multi-slot commands in Glide, meaning they can operate on keys distributed across multiple hash slots:
+The following commands are supported as multi-slot commands in GLIDE, meaning they can operate on keys distributed across multiple hash slots:
 
 - `MSET`
 - `MGET`
@@ -66,21 +66,21 @@ Consider the command:
 ```
 MSET foo1 bar1 foo2 bar2 {foo3} bar3
 ```
-In this example, keys `foo1` and `foo2` hash to different slots from `{foo3}` due to their hash slots. Glide will split the `MSET` command into separate commands based on slot grouping to ensure each key is routed to the correct shard, and execute them asynchronously.
+In this example, keys `foo1` and `foo2` hash to different slots from `{foo3}` due to their hash slots. GLIDE will split the `MSET` command into separate commands based on slot grouping to ensure each key is routed to the correct shard, and execute them asynchronously.
 
 ```
 MSET foo1 bar1 foo2 bar2
 MSET {foo3} bar3
 ```
 
-This setup allows Glide to handle multi-slot commands efficiently across distributed nodes.
+This setup allows GLIDE to handle multi-slot commands efficiently across distributed nodes.
 
 ## Inflight Request Limit
 
-To ensure system stability and prevent out-of-memory (OOM) errors, Valkey Glide limits the maximum number of concurrent (inflight) requests sent through each connection of a Glide client.
-Excessive inflight requests can lead to queuing within the Glide infrastructure, increasing memory usage and potentially causing OOM issues.
+To ensure system stability and prevent out-of-memory (OOM) errors, Valkey GLIDE limits the maximum number of concurrent (inflight) requests sent through each connection of a GLIDE client.
+Excessive inflight requests can lead to queuing within the GLIDE infrastructure, increasing memory usage and potentially causing OOM issues.
 By capping inflight requests per connection, this feature reduces the risk of excessive queuing and helps maintain reliable system performance.
-The default inflight request limit is 1000 per connection, though this value can be configured in all Glide wrappers to suit application needs.
+The default inflight request limit is 1000 per connection, though this value can be configured in all GLIDE wrappers to suit application needs.
 
 The limit is designed based on Little’s Law, ensuring that the system can operate efficiently at peak throughput while allowing a buffer for bursts. 
 * Maximum request rate: 50,000 requests/second.
@@ -112,7 +112,7 @@ GlideClientConfiguration glideClientConfiguration =
 
 ## Batching (Pipeline and Transaction)
 
-Glide 2.0 introduces a robust **Batch** API with two primary modes:
+GLIDE 2.0 introduces a robust **Batch** API with two primary modes:
 
 * **Atomic Batch:** Guarantees that all commands in a batch execute as a single, atomic unit. No other commands can interleave (similar to [MULTI](https://valkey.io/commands/multi/)/[EXEC](https://valkey.io/commands/exec/)).
 * **Non-Atomic Batch (Pipeline):** Sends multiple commands in one request without atomic guarantees. Commands can span multiple slots/nodes in a cluster and do not block other operations from being processed between them.
@@ -127,13 +127,13 @@ For detailed documentation, see -
 * [Java wrapper - Batch and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/Java-wrapper#batch-and-pipelining-glide-20)
 
 ## OpenTelemetry
-Glide 2.0 introduces native support for OpenTelemetry (OTel), providing powerful observability capabilities directly from the client layer.
+GLIDE 2.0 introduces native support for OpenTelemetry (OTel), providing powerful observability capabilities directly from the client layer.
 
-With simple configuration, Glide can automatically emit both **distributed traces** and **metrics**, giving full visibility into client-side behavior, retries, failures, and latency. This enables teams to diagnose performance issues, monitor system health, and analyze trends without requiring additional instrumentation.
+With simple configuration, GLIDE can automatically emit both **distributed traces** and **metrics**, giving full visibility into client-side behavior, retries, failures, and latency. This enables teams to diagnose performance issues, monitor system health, and analyze trends without requiring additional instrumentation.
 
 Key features include:
 * **Traces**:
-For every Valkey command, Glide creates a trace span capturing the full client-side execution time. Each span includes:
+For every Valkey command, GLIDE creates a trace span capturing the full client-side execution time. Each span includes:
 
    * A **child span** measuring network latency — the time spent sending the command to the server and waiting for a response.
 
@@ -142,7 +142,7 @@ For every Valkey command, Glide creates a trace span capturing the full client-s
    * In future versions, additional child spans will further decompose the command lifecycle into more granular phases, providing even deeper insight into where time is spent during request processing.
 
 * **Metrics**:
-Glide currently collects initial metrics covering key client behaviors:
+GLIDE currently collects initial metrics covering key client behaviors:
 
    * **Timeouts**: Number of requests that exceeded their configured timeout.
 
@@ -547,7 +547,7 @@ cursor.releaseCursorHandle();
 
 ## Dynamic Password Management
 
-Valkey Glide introduces the ability to dynamically update the connection-configured password at runtime. \
+Valkey GLIDE introduces the ability to dynamically update the connection-configured password at runtime. \
 This enhancement facilitates seamless password rotations, ensuring uninterrupted access and improved security for your applications.
 
 ### Authentication Context
@@ -561,7 +561,7 @@ Valkey/Redis-OSS supports authentication mechanisms, enabling secure connections
 
 ### Integration with AWS and GCP Services
 
-Glide's dynamic password update feature supports integration with cloud services like Amazon ElastiCache, MemoryDB, and Google Cloud Memorystore.
+GLIDE's dynamic password update feature supports integration with cloud services like Amazon ElastiCache, MemoryDB, and Google Cloud Memorystore.
 
 - **Amazon ElastiCache**: Supports password-based and IAM authentication. AWS recommends regular password rotations.
   
@@ -597,7 +597,7 @@ In case you want to remove the password from the connection configuration, you c
 
 ### Usage Examples
 
-Below are examples demonstrating how to utilize the dynamic password update feature in different programming languages using Glide.
+Below are examples demonstrating how to utilize the dynamic password update feature in different programming languages using GLIDE.
 
 #### Java Example
 
@@ -755,11 +755,11 @@ credentials = ServerCredentials(
 - **Principle of Least Privilege**: Use ACLs to assign minimal necessary permissions to users.
 - **Monitor Authentication Events**: Track authentication attempts and token renewals to detect and respond to potential security threats promptly.
 
-By leveraging Glide's dynamic password update capability, you ensure that your applications maintain secure and uninterrupted connections to Valkey, adhering to both internal security policies and best practices recommended by cloud service providers like AWS and GCP.
+By leveraging GLIDE's dynamic password update capability, you ensure that your applications maintain secure and uninterrupted connections to Valkey, adhering to both internal security policies and best practices recommended by cloud service providers like AWS and GCP.
 
 ## Using IAM Authentication with GLIDE for ElastiCache and MemoryDB
 
-Connecting to an ElastiCache or MemoryDB cluster configured with IAM Authentication using Glide, requires: 
+Connecting to an ElastiCache or MemoryDB cluster configured with IAM Authentication using GLIDE, requires: 
 
 1. Generating an IAM Authentication token using AWS SDK. 
 2. Initializing the GLIDE client by passing the IAM token as part of the credentials configuration.
@@ -768,7 +768,7 @@ Connecting to an ElastiCache or MemoryDB cluster configured with IAM Authenticat
 See how to generate the token and GLIDE user examples in [Python](https://github.com/valkey-io/valkey-glide/wiki/Python-wrapper#example---using-iam-authentication-with-glide-for-elasticache-and-memorydb), [Java](https://github.com/valkey-io/valkey-glide/wiki/Java-Wrapper#example---using-iam-authentication-with-glide-for-elasticache-and-memorydb) and [Node.js](https://github.com/valkey-io/valkey-glide/wiki/NodeJS-wrapper#example---using-iam-authentication-with-glide-for-elasticache-and-memorydb). 
 
 ### Best Practices for Refreshing IAM Tokens and Re-authentication
-Glide supports dynamic updates to the password in the connection configuration at runtime (see [Dynamic Password Management](https://github.com/valkey-io/valkey-glide/wiki/General-Concepts#dynamic-password-management) for more details). This capability is required when using IAM authentication because: 
+GLIDE supports dynamic updates to the password in the connection configuration at runtime (see [Dynamic Password Management](https://github.com/valkey-io/valkey-glide/wiki/General-Concepts#dynamic-password-management) for more details). This capability is required when using IAM authentication because: 
 
 * IAM tokens are only valid for 15 minutes.
 * Connections authenticated with IAM must be re-authenticated every 12 hours using the AUTH or HELLO command with a fresh IAM token. Otherwise, the connection will be terminated.
