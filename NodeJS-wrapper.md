@@ -542,7 +542,7 @@ OK
     * Replace calls to `new ClusterTransaction()` with `new ClusterBatch(true)`.
     * Replace `client.exec(transaction)` with `client.exec(batch, raiseOnError)` or `client.exec(batch, raiseOnError, options)`.
 
-### OpenTelemetry
+### OpenTelemetry (GLIDE 2.0)
 
 Observability is consistently one of the top feature requests by customers. Valkey GLIDE 2.0 introduces support for [OpenTelemetry (OTel)](https://opentelemetry.io/), enabling developers to gain deep insights into client-side performance and behavior in distributed systems.
 OTel is an open source, vendor-neutral framework that provides APIs, SDKs, and tools for generating, collecting, and exporting telemetry data—such as traces, metrics, and logs. It supports multiple programming languages and integrates with various observability backends like Prometheus, Jaeger, and AWS CloudWatch.
@@ -570,6 +570,15 @@ GLIDE creates a **trace span for each Valkey command**, giving detailed visibili
 * A **status tag** indicating success or error for each span, helping you identify failure patterns.
 
 This distinction helps developers separate client-side queuing latency from server communication delays, making it easier to troubleshoot performance issues.
+
+**⚠ Note:**
+Some advanced commands are not yet included in tracing instrumentation:
+* The SCAN family of commands (SCAN, SSCAN, HSCAN, ZSCAN)
+* Lua scripting commands (EVAL, EVALSHA)
+
+Support for these commands will be added in a future version as we continue to expand tracing coverage.
+
+Even with these exceptions, GLIDE 2.0 provides comprehensive insights across the vast majority of standard operations, making it easy to adopt observability best practices with minimal effort.
 
 #### Getting Started
 
