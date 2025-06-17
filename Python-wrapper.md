@@ -109,9 +109,9 @@ For **standalone** (non-cluster, cluster mode disabled) clients.
 ```python
 from glide import Batch
 
-// Create an atomic batch (transaction)
+# Create an atomic batch (transaction)
 batch = Batch(True)
-// Create a non-atomic batch (pipeline)
+# Create a non-atomic batch (pipeline)
 batch = Batch(False)
 ```
 > Note: Standalone Batches are executed on primary node.
@@ -122,9 +122,9 @@ For **cluster** (cluster mode enabled) clients (Mirrors `Batch` but routes comma
 ```python
 from glide import ClusterBatch
 
-// Create an atomic cluster batch (must use keys mapping to same slot)
+# Create an atomic cluster batch (must use keys mapping to same slot)
 batch = ClusterBatch(True)
-// Create a non-atomic cluster batch (pipeline may span multiple slots)
+# Create a non-atomic cluster batch (pipeline may span multiple slots)
 const batch = ClusterBatch(False)
 ```
 > **Note:** When `isAtomic = true`, all keys in the `ClusterBatch` must map to the same slot. Attempting to include keys from different slots will result in an exception. Read more in [Multi-Node support](https://github.com/valkey-io/valkey-glide/wiki/Python-Wrapper#multi-node-support).
@@ -134,7 +134,7 @@ const batch = ClusterBatch(False)
 
 Determines how errors are surfaced when calling `exec(...)`. It is passed directly:
 ```python
-// Standalone Mode
+# Standalone Mode
 async def exec(
     self,
     batch: Batch,
@@ -142,7 +142,7 @@ async def exec(
     options: Optional[BatchOptions] = None,
 )
 
-// Cluster Mode
+# Cluster Mode
 async def exec(
     self,
     batch: ClusterBatch,
@@ -163,7 +163,7 @@ When set to `true`, the first encountered error within the batch (after all conf
 
 **Example:**
 ```python
-// Cluster pipeline with raiseOnError = False
+# Cluster pipeline with raiseOnError = False
 batch = ClusterBatch(False)
 
 batch.set(key, "hello")
@@ -173,10 +173,10 @@ batch.rename(key, key2)
 
 result = await GlideClusterClient.exec(batch, raise_on_error=False)
 print("Result is:", result)
-// Output: Result is: ['OK', RequestError('WRONGTYPE: Operation against a key holding the wrong kind of value'), 1, RequestError('An error was signalled by the server: - ResponseError: no such key')]
+# Output: Result is: ['OK', RequestError('WRONGTYPE: Operation against a key holding the wrong kind of value'), 1, RequestError('An error was signalled by the server: - ResponseError: no such key')]
 ```
 ```python
-// Transaction with raiseOnError = true
+# Transaction with raiseOnError = true
 batch = ClusterBatch(True)
 
 batch.set(key, "hello")
@@ -188,7 +188,7 @@ try:
     await GlideClient.exec(batch, raise_on_error=False)
 except RequestsError as e: 
     print("Batch execution aborted:", e)
-// Output: Batch execution aborted: WRONGTYPE: Operation against a key holding the wrong kind of value
+# Output: Batch execution aborted: WRONGTYPE: Operation against a key holding the wrong kind of value
 ```
 
 **`BatchOptions`**
@@ -202,7 +202,7 @@ Configuration for **standalone** batches.
 ```python
 from glide import BatchOptions
 
-batch_options = BatchOptions(timeout=2000) // 2 seconds
+batch_options = BatchOptions(timeout=2000) # 2 seconds
 ```
 
 **`ClusterBatchOptions`**
