@@ -167,7 +167,7 @@ For full details and usage examples, see:
 
 * [Java wrapper - OpenTelemetry](https://github.com/valkey-io/valkey-glide/wiki/Java-Wrapper#opentelemetry-glide-20)
 
-* [Go wrapper - OpenTelemetry]
+* [Go wrapper - OpenTelemetry](https://github.com/valkey-io/valkey-glide/wiki/Golang-wrapper#opentelemetry-glide-20)
 
 ## PubSub Support
 
