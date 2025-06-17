@@ -238,7 +238,7 @@ if err != nil {
 
 ### Authentication
 
-By default, when connecting to Valkey, Valkey GLIDEs operates in an unauthenticated mode.
+By default, when connecting to Valkey, Valkey GLIDE operates in an unauthenticated mode.
 
 Valkey GLIDE also offers support for an authenticated connection mode. 
 
