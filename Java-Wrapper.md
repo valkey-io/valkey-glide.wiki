@@ -275,6 +275,13 @@ Configuration for **standalone** batches.
 |-----------|-----------|-----------------------------------------------|---------------------------------------------------|
 | `timeout` | `Integer` | Client-level request  timeout (e.g., 5000 ms) | Maximum time in milliseconds to wait for the batch response. If exceeded, a timeout error is returned for the batch. |
 
+```java
+import glide.api.models.BatchOptions;
+
+BatchOptions options = BatchOptions.builder()
+    .timeout(2000)         // 2-second timeout
+    .build();
+```
 
 **`ClusterBatchOptions`**
 
