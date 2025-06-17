@@ -555,19 +555,19 @@ GLIDE's OpenTelemetry integration is designed to be both powerful and easy to ad
 
 GLIDE emits several built-in metrics out of the box. These metrics can be used to build dashboards, configure alerts, and monitor performance trends:
 
-* Timeouts: Number of requests that exceeded their timeout duration.
-* Retries: Count of operations retried due to transient errors or topology changes.
-* Moved Errors: Number of MOVED responses received, indicating key reallocation in the cluster.
+* **Timeouts**: Number of requests that exceeded their timeout duration.
+* **Retries**: Count of operations retried due to transient errors or topology changes.
+* **Moved Errors**: Number of MOVED responses received, indicating key reallocation in the cluster.
 
 These metrics are emitted to your configured OpenTelemetry collector and can be viewed in any supported backend (Prometheus, CloudWatch, etc.).
 
 #### Tracing Integration
 
-GLIDE creates a trace span for each Valkey command, giving detailed visibility into client-side performance. Each trace captures:
+GLIDE creates a **trace span for each Valkey command**, giving detailed visibility into client-side performance. Each trace captures:
 
-* The entire command lifecycle: from creation to completion or failure.
-* A nested send_command span, measuring communication time with the Valkey server.
-* A status tag indicating success or error for each span, helping you identify failure patterns.
+* The **entire command lifecycle**: from creation to completion or failure.
+* A nested **`send_command` span**, measuring communication time with the Valkey server.
+* A **status tag** indicating success or error for each span, helping you identify failure patterns.
 
 This distinction helps developers separate client-side queuing latency from server communication delays, making it easier to troubleshoot performance issues.
 
@@ -584,56 +584,56 @@ GLIDE does not export data directly to third-party services—instead, it sends 
 
 You can configure the OTel collector endpoint using one of the following protocols:
 
-* http:// or https:// - Send data via HTTP(S)
-* grpc:// - Use gRPC for efficient telemetry transmission
-* file:// - Write telemetry data to a local file (ideal for local dev/debugging)
+* `http://` or `https://` - Send data via HTTP(S)
+* `grpc://` - Use gRPC for efficient telemetry transmission
+* `file://` - Write telemetry data to a local file (ideal for local dev/debugging)
 
 #### Optional Parameters
 
-When initializing OpenTelemetry, you can customize behavior using the openTelemetryConfig object.
-Note: Both traces and metrics are optional—but at least one must be provided in the openTelemetryConfig. If neither is set, OpenTelemetry will not emit any data.
+When initializing OpenTelemetry, you can customize behavior using the `openTelemetryConfig` object.
+**Note**: Both `traces` and `metrics` are optional—but **at least one must be provided** in the `openTelemetryConfig`. If neither is set, OpenTelemetry will not emit any data.
 
 #### Tracing
 ```typescript
 openTelemetryConfig.traces
 ```
 
-* endpoint (required): The trace collector endpoint.
-* samplePercentage (optional): Percentage (0–100) of commands to sample for tracing. Default: 1.
-* For production, a low sampling rate (1–5%) is recommended to balance performance and insight.
+* **endpoint** (required): The trace collector endpoint.
+* **samplePercentage** (optional): Percentage (0–100) of commands to sample for tracing. Default: `1`.
+  * For production, a low sampling rate (1–5%) is recommended to balance performance and insight.
 
 #### Metrics
 ```typescript
 openTelemetryConfig.metrics
 ```
 
-* endpoint (required): The metrics collector endpoint.
+* **endpoint** (required): The metrics collector endpoint.
 
 #### Flush Interval
 ```typescript
 openTelemetryConfig.flushIntervalMs
 ```
 
-* (optional): Time in milliseconds between flushes to the collector. Default: 5000.
+* (optional): Time in milliseconds between flushes to the collector. Default: `5000`.
 
 #### File Exporter Details
 
-If using file:// as the endpoint:
+If using `file://` as the endpoint:
 
-* The path must begin with file://.
-* If a directory is provided (or no file extension), data is written to signals.json in that directory.
+* The path must begin with `file://`.
+* If a directory is provided (or no file extension), data is written to `signals.json` in that directory.
 * If a filename is included, it will be used as-is.
 * The parent directory must already exist.
-* Data is appended, not overwritten.
+* Data is **appended**, not overwritten.
 
 #### Validation Rules
 
-* flushIntervalMs must be a positive integer.
-* samplePercentage must be between 0 and 100.
-* File exporter paths must start with file:// and have an existing parent directory.
-* Invalid configuration will throw an error synchronously when calling OpenTelemetry.init().
+* `flushIntervalMs` must be a positive integer.
+* `samplePercentage` must be between 0 and 100.
+* File exporter paths must start with `file://` and have an existing parent directory.
+* Invalid configuration will throw an error synchronously when calling `OpenTelemetry.init()`.
 
-⚠️ Important: OpenTelemetry.init() can only be called once per process. Subsequent calls will be ignored. To change configuration, restart the process.
+⚠️ **Important**: `OpenTelemetry.init()` can only be called **once per process**. Subsequent calls will be ignored. To change configuration, restart the process.
 
 
 #### Full Example (Node.js)
@@ -662,7 +662,7 @@ const openTelemetryConfig: OpenTelemetryConfig = {
 OpenTelemetry.init(openTelemetryConfig);
 ```
 
-✅ In this example, both traces and metrics are configured, but you can configure only one of them if you wish. At least one must be provided.
+> ✅ In this example, both traces and metrics are configured, but you can configure only one of them if you wish. At least one must be provided.
 
 ## Advanced Configuration Settings
 
