@@ -110,6 +110,22 @@ GlideClientConfiguration glideClientConfiguration =
 )
 ```
 
+## Batch and Pipelining
+
+Glide 2.0 introduces a robust Batch API with two primary modes:
+
+* Atomic Batch: Guarantees that all commands in a batch execute as a single, atomic unit. No other commands can interleave (similar to [MULTI](https://valkey.io/commands/multi/)/[EXEC](https://valkey.io/commands/exec/)).
+* Non-Atomic Batch (Pipeline): Sends multiple commands in one request without atomic guarantees. Commands can span multiple slots/nodes in a cluster and do not block other operations from being processed between them.
+
+Both modes leverage the same classes—Batch for standalone mode and ClusterBatch for cluster mode—distinguished by an isAtomic flag. Extra configuration is provided via BatchOptions or ClusterBatchOptions, allowing control over timeouts, routings, and retry strategies.
+
+The concept of Batch and ClusterBatch replaces the previous Transaction and ClusterTransaction APIs.
+
+For detailed documentation, see - 
+* [Python wrapper - Batch and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/Python-wrapper#batch-and-pipelining-glide-20)
+* [NodeJS wrapper - Batch and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/NodeJS-wrapper#batch-and-pipelining-glide-20)
+* [Java wrapper - Batch and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/Java-wrapper#batch-and-pipelining-glide-20)
+
 ## PubSub Support
 
 The design of the PubSub support in GLIDE aims to unify various nuances into a coherent interface, minimizing differences between Sharded, Cluster, and Standalone configurations.
