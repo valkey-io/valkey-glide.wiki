@@ -135,11 +135,11 @@ Key features include:
 * **Traces**:
 For every Valkey command, Glide creates a trace span capturing the full client-side execution time. Each span includes:
 
-  * A **child span** measuring network latency — the time spent sending the command to the server and waiting for a response.
+*   * A **child span** measuring network latency — the time spent sending the command to the server and waiting for a response.
 
-  * A **status field** that reflects whether the command completed successfully (`OK`) or encountered an error (`Error`), making it easy to track failure rates and troubleshoot problematic commands.
+*   * A **status field** that reflects whether the command completed successfully (`OK`) or encountered an error (`Error`), making it easy to track failure rates and troubleshoot problematic commands.
 
-  * In future versions, additional child spans will further decompose the command lifecycle into more granular phases, providing even deeper insight into where time is spent during request processing.
+*   * In future versions, additional child spans will further decompose the command lifecycle into more granular phases, providing even deeper insight into where time is spent during request processing.
 
 * **Metrics**:
 Glide currently collects initial metrics covering key client behaviors:
