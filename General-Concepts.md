@@ -163,9 +163,9 @@ For full details and usage examples, see:
 
 * [NodeJS wrapper - OpenTelemetry](https://github.com/valkey-io/valkey-glide/wiki/NodeJS-wrapper#opentelemetry-glide-20)
 
-* [Python wrapper - OpenTelemetry]
+* [Python wrapper - OpenTelemetry](https://github.com/valkey-io/valkey-glide/wiki/Python-wrapper#opentelemetry-glide-20)
 
-* [Java wrapper - OpenTelemetry]
+* [Java wrapper - OpenTelemetry](https://github.com/valkey-io/valkey-glide/wiki/Java-Wrapper#opentelemetry-glide-20)
 
 * [Go wrapper - OpenTelemetry]
 
