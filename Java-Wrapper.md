@@ -159,7 +159,7 @@ client.get(gs(byteKey)).get();              // "GlideString value" as a GlideStr
 client.get(gs(byteKey)).get().getString();  // "GlideString value" as a String
 ```
 
-### Batch and Pipelining (Glide 2.0)
+### Batch: Transaction and Pipelining (Glide 2.0)
 
 In Valkey Glide 2.0, the concept of **Batch** and **ClusterBatch** replaces the previous **Transaction** and **ClusterTransaction** APIs. 
 This change provides greater flexibility by supporting both **atomic batches** (Transactions) and **non-atomic batches** (Pipelining), while ensuring easy configuration and clear, detailed examples for each scenario.
