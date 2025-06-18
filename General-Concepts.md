@@ -125,6 +125,7 @@ For detailed documentation, see -
 * [Python wrapper - Batch and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/Python-wrapper#batch-and-pipelining-glide-20)
 * [NodeJS wrapper - Batch and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/NodeJS-wrapper#batch-and-pipelining-glide-20)
 * [Java wrapper - Batch and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/Java-wrapper#batch-and-pipelining-glide-20)
+* [Golang wrapper - Batch and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/Golang-wrapper#batch-and-pipelining-glide-20)
 
 ## OpenTelemetry
 GLIDE 2.0 introduces native support for OpenTelemetry (OTel), providing powerful observability capabilities directly from the client layer.
