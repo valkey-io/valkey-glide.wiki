@@ -70,7 +70,7 @@ client = await GlideClient.create(client_config)
 ## Valkey commands
 For information on the supported commands and their corresponding parameters, we recommend referring to the documentation in the code. This documentation provides in-depth insights into the usage and options available for each command.
 
-### Batch and Pipelining (Glide 2.0)
+### Batch: Transaction and Pipelining (Glide 2.0)
 
 In Valkey Glide 2.0, the concept of **Batch** and **ClusterBatch** replaces the previous **Transaction** and **ClusterTransaction** APIs. 
 This change provides greater flexibility by supporting both **atomic batches** (Transactions) and **non-atomic batches** (Pipelining), while ensuring easy configuration and clear, detailed examples for each scenario.
