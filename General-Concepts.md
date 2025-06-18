@@ -122,10 +122,10 @@ Both modes leverage the same classes— `Batch` for standalone mode and `Cluster
 The concept of `Batch` and `ClusterBatch` replaces the previous `Transaction` and `ClusterTransaction` APIs.
 
 For detailed documentation, see - 
-* [Python wrapper - Batch and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/Python-wrapper#batch-and-pipelining-glide-20)
-* [NodeJS wrapper - Batch and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/NodeJS-wrapper#batch-and-pipelining-glide-20)
-* [Java wrapper - Batch and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/Java-wrapper#batch-and-pipelining-glide-20)
-* [Golang wrapper - Batch and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/Golang-wrapper#batch-and-pipelining-glide-20)
+* [Python wrapper - Batch: Transaction and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/Python-wrapper#batch-transaction-and-pipelining-glide-20)
+* [NodeJS wrapper - Batch: Transaction and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/NodeJS-wrapper#batch-transaction-and-pipelining-glide-20)
+* [Java wrapper - Batch: Transaction and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/Java-wrapper#batch-transaction-and-pipelining-glide-20)
+* [Golang wrapper - Batch: Transaction and Pipelining](https://github.com/valkey-io/valkey-glide/wiki/Golang-wrapper#batch-transaction-and-pipelining-glide-20)
 
 ## OpenTelemetry
 GLIDE 2.0 introduces native support for OpenTelemetry (OTel), providing powerful observability capabilities directly from the client layer.
