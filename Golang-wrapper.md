@@ -90,7 +90,7 @@ See [Valkey Batch Release notes](https://github.com/valkey-io/valkey-io.github.i
 
 ### Batch: Transaction and Pipelining (GLIDE 2.0)
 
-In Valkey GLIDE 2.0, the concept of **Batch** and **ClusterBatch** are introduced.
+Valkey GLIDE 2.0 introduces the concept of **Batch** and **ClusterBatch**.
 This feature provides flexible support for both **atomic batches** (Transactions) and **non-atomic batches** (Pipelining), while ensuring easy configuration and clear, detailed examples for each scenario.
 
 #### Overview
