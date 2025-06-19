@@ -506,8 +506,9 @@ Even with these exceptions, GLIDE 2.0 provides comprehensive insights across the
 
 To begin collecting telemetry data with GLIDE 2.0:
 
-1. Set up an [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) to receive trace and metric data.
-2. Configure the GLIDE client with the endpoint to your collector.
+* Set up an [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) to receive trace and metric data.
+* Configure the GLIDE client with the endpoint to your collector.
+* Alternatively, you can configure GLIDE to export telemetry data directly to a local file for development or debugging purposes, without requiring a running collector.
 
 GLIDE does not export data directly to third-party services—instead, it sends data to your collector, which routes it to your backend (e.g., CloudWatch, Prometheus, Jaeger).
 
