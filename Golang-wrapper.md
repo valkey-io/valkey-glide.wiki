@@ -82,10 +82,6 @@ A transaction in Valkey GLIDE allows you to execute a group of commands in a sin
 
 This is equivalent to the Valkey commands [MULTI](https://valkey.io/commands/multi/) / [EXEC](https://valkey.io/commands/exec/).
 
-
-See [Valkey Batch Release notes](https://github.com/valkey-io/valkey-io.github.io/blob/c547d06a46a8408646a2f900805528b8f046f910/content/blog/2025-05-08-go-client-GA.md#batch-support) for more details about the design and implementation.
-
-
 ## Client Usage
 
 ### Batch: Transaction and Pipelining (GLIDE 2.0)
