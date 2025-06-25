@@ -247,7 +247,6 @@ Below is a list of the **most commonly used Valkey commands** in Glide clients a
 | [EVALSHA](#evalsha)  | [INFO](#info) | [SET](#set-get) |
 | [EXISTS](#exists)  | [LPUSH](#lpush-rpush) | [SETEX](#setex) |
 
----
 <a id="set-get"></a>
 <details>
 <summary><b style="font-size:18px;">SET & GET</b></summary>
