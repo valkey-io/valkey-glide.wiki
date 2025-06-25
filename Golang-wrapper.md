@@ -1,6 +1,6 @@
 ## Go Wrapper Examples
 
-Please refer to the [README](../../blob/main/go/README.md#installation-and-setup) of the Go examples for the instructions on how to run [Standalone Example](../../blob/main/go/README.md#standalone-example) and [Cluster Example](../../blob/main/go/README.md#cluster-example).
+Please refer to the [README](https://github.com/valkey-io/valkey-glide/blob/main/go/README.md#installation-and-setup) of the Go examples for the instructions on how to run [Standalone Example](https://github.com/valkey-io/valkey-glide/blob/main/go/README.md#standalone-example) and [Cluster Example](https://github.com/valkey-io/valkey-glide/blob/main/go/README.md#cluster-example).
 
 ## Client Initialization
 
@@ -10,7 +10,7 @@ Valkey GLIDE provides support for both [Cluster](#cluster) and [Standalone](#sta
 
 Valkey GLIDE supports [Cluster](https://valkey.io/topics/cluster-spec) deployments, where the database is partitioned across multiple primary shards, with each shard being represented by a primary node and zero or more replica nodes.
 
-To initialize a [`ClusterClient`](../../blob/main/go/glide_cluster_client.go), you need to provide a [`ClusterClientConfiguration`](../../blob/main/go/config/config.go) that includes the addresses of initial seed nodes. Valkey GLIDE automatically discovers the entire cluster topology, eliminating the necessity of explicitly listing all cluster nodes.
+To initialize a [`ClusterClient`](https://github.com/valkey-io/valkey-glide/blob/main/go/glide_cluster_client.go), you need to provide a [`ClusterClientConfiguration`](https://github.com/valkey-io/valkey-glide/blob/main/go/config/config.go) that includes the addresses of initial seed nodes. Valkey GLIDE automatically discovers the entire cluster topology, eliminating the necessity of explicitly listing all cluster nodes.
 
 #### **Connecting to a Cluster**
 
@@ -36,13 +36,13 @@ func ConnectCluster() {
 
 In the cluster, data is divided into slots, and each primary node within the cluster is responsible for specific slots. Valkey GLIDE adheres to [Valkey OSS guidelines](https://valkey.io/topics/command-tips/#request-policy) when determining the node(s) to which a command should be sent in clustering mode. 
 
-For more details on the routing of specific commands, please refer to [the documentation within the code](../../blob/main/go/config/request_routing_config.go) for routing configuration.
+For more details on the routing of specific commands, please refer to [the documentation within the code](https://github.com/valkey-io/valkey-glide/blob/main/go/config/request_routing_config.go) for routing configuration.
 
 #### Response Aggregation
 
 When requests are dispatched to multiple shards in a cluster (as discussed in the Request routing section), the client needs to aggregate the responses for a given command. Valkey GLIDE follows [Valkey OSS guidelines](https://valkey.io/topics/command-tips/#response-policy) for determining how to aggregate the responses from multiple shards within a cluster. 
 
-To learn more about response aggregation for specific commands, please refer to [the documentation within the code](../../blob/main/go/models/response_types.go).
+To learn more about response aggregation for specific commands, please refer to [the documentation within the code](https://github.com/valkey-io/valkey-glide/blob/main/go/models/response_types.go).
 
 #### Topology Updates
 
@@ -72,7 +72,7 @@ func ConnectStandalone() {
 
 ## Valkey Commands
 
-For information on the supported commands and their corresponding parameters, we recommend referring to [the documentation in the code](../../blob/main/go/base_client.go). This documentation provides in-depth insights into the usage and options available for each command.
+For information on the supported commands and their corresponding parameters, we recommend referring to [the documentation in the code](https://github.com/valkey-io/valkey-glide/blob/main/go/base_client.go). This documentation provides in-depth insights into the usage and options available for each command.
 
 
 ### Transaction
@@ -771,7 +771,7 @@ func ConnectClusterWithReadStrategyAZAffinity() {
 
 ### Timeouts and Reconnect Strategy
    
-Valkey GLIDE allows you to configure timeout settings and reconnect strategies. These configurations can be applied through the [`ClusterClientConfiguration`](../../blob/main/go/config/config.go) and [`ClientConfiguration`](../../blob/main/go/config/config.go) parameters.
+Valkey GLIDE allows you to configure timeout settings and reconnect strategies. These configurations can be applied through the [`ClusterClientConfiguration`](https://github.com/valkey-io/valkey-glide/blob/main/go/config/config.go) and [`ClientConfiguration`](https://github.com/valkey-io/valkey-glide/blob/main/go/config/config.go) parameters.
 
 
 |Configuration setting	|Description	|**Default value**	|
