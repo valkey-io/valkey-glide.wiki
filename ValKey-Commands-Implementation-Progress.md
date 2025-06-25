@@ -1,7 +1,7 @@
 | cmd type                 | Python           | Node             | Java             | .NET             | Go               | PHP              |
 | ------------------------ | ---------------- | ---------------- | ---------------- | ---------------- | ---------------- | ---------------- |
 | ping                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| info                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| info                     | Done             | Done             | Done             | Done             | Done             | Not started      |
 | Config get               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | Config set               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | Config rewrite           | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -17,11 +17,11 @@
 | multi                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | exec                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | CLIENT GETNAME           | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| auth                     | API not required | API not required | API not required | API not required | API not required | API not required      |
-| set                      | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| auth                     | API not required | API not required | API not required | API not required | API not required | API not required |
+| set                      | Done             | Done             | Done             | Done (no opts)   | Done             | Not started      |
 | mset                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | mget                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| get                      | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| get                      | Done             | Done             | Done             | Done             | Done             | Not started      |
 | hset                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | sadd                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | srem                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
