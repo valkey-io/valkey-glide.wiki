@@ -3,14 +3,16 @@
 Since the community is largely distributed, each round will take a different time to fit better to the different time-zones.
 The schedule will be updated and can be followed here:
 ### Next meeting:
-Tuesday 27-05-2025 (15:00 UTC)
+Tuesday 01-07-2025 (08:00 UTC)
 ### Next agenda:
+- Breaking the repository - (Avi)
+
+## Past meetings:
+### Tuesday 27-05-2025 (15:00 UTC)
 - CPP updates — (Mort)
 - Glide updates — (Meital)
 - Go updates — (Yi-Pin)
 - PHP demo — (Asaf)
-
-## Past meetings:
 ### Tuesday 29-04-2025 (09:00 UTC).
 - Go updates — heading GA
 - C# updates — Easy migration API
