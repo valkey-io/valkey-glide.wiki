@@ -16,7 +16,7 @@
 | client ID                | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | multi                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | exec                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| CLIENT GETNAME           | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| client getname           | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | auth                     | API not required | API not required | API not required | API not required | API not required | API not required |
 | set                      | Done             | Done             | Done             | Done (no opts)   | Done             | Not started      |
 | mset                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
