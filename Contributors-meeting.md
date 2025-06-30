@@ -6,6 +6,7 @@ The schedule will be updated and can be followed here:
 Tuesday 01-07-2025 (08:00 UTC)
 ### Next agenda:
 - Breaking the repository - (Avi)
+- C# APIs updates - align with StackExchange.Redis
 
 ## Past meetings:
 ### Tuesday 27-05-2025 (15:00 UTC)
