@@ -1,4 +1,4 @@
-# Migration Guide: ioredis to Valkey Glide
+# Migration Guide: Ioredis to Valkey Glide
 
 This guide provides a **comprehensive comparison** of how to migrate from **ioredis to Valkey Glide**, with side-by-side code examples to make the transition as smooth as possible.
 
