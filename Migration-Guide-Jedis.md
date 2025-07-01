@@ -1,19 +1,25 @@
-This guide provides a **side-by-side comparison** of how to migrate common Valkey commands from **Jedis to Glide**.
+# Migration Guide: Jedis to Valkey Glide
 
-## Dependencies  
+This guide provides a **comprehensive comparison** of how to migrate from **Jedis to Valkey Glide**, with side-by-side code examples to make the transition as smooth as possible.
 
-To use Valkey Glide, you must include a classifier to specify your platform architecture.  
-This section includes setup instructions for Gradle, Maven, and SBT, with or without OS detection tools.
+## Installation
+
+Add the following dependency to your `pom.xml` file:
+
+```xml
+<dependency>
+    <groupId>io.valkey</groupId>
+    <artifactId>valkey-glide</artifactId>
+    <version>1.3.1</version>
+</dependency>
+```
 
 <a id="dependencies"></a>
 <details>
-<summary><b style="font-size:22px;">Dependency Instructions</b></summary>
+<summary><b style="font-size:22px;">In detail</b></summary>
 
-```
-osx-aarch_64
-linux-aarch_64
-linux-x86_64
-```
+To use Valkey Glide, you must include a classifier to specify your platform architecture.  
+This section includes setup instructions for Gradle, Maven, and SBT, with or without OS detection tools.
 
 Gradle:
 - Copy the snippet and paste it in the `build.gradle` dependencies section.
@@ -105,38 +111,43 @@ libraryDependencies += "io.valkey" % "valkey-glide" % "1.+" classifier "linux-x8
 
 </details>
 
----
-## **Constructor**  
+## Connection Setup
 
-- In **Jedis**, multiple constructors allow for various connection configurations.  
-- In **Glide**, connections are established through a **single configuration object**, which comes **pre-configured with best practices**.
+### Constructor Differences
 
-Glide **requires minimal configuration changes**, typically for:  
-- **Timeout settings**  
-- **TLS**  
-- **Read from replica**  
-- **User authentication (username & password)**  
+- **Jedis** offers multiple constructors for different connection configurations
+- **Glide** uses a **single configuration object** that comes pre-configured with best practices
+
+Glide typically requires minimal configuration changes for:
+- Timeout settings
+- TLS configuration
+- Read from replica settings
+- User authentication (username & password)
 
 For advanced configurations, refer to the **[Glide Wiki - Java](https://github.com/valkey-io/valkey-glide/wiki/Java-Wrapper)**.
 
-**No Connection Pool Needed:** Glide’s **async API** efficiently handles multiple requests with a **single connection**.
-
-<a id="standalone"></a>
 <details>
 <summary><b style="font-size:22px;">Standalone Mode</b></summary>
 
-**Jedis**  
+**Jedis**
 ```java
-import redis.clients.jedis.Jedis;
-
+// Simple connection
 Jedis jedis = new Jedis("localhost", 6379);
+
+// With options
+Jedis jedisWithOptions = new Jedis("localhost", 6379, 2000);
+jedisWithOptions.auth("password");
+jedisWithOptions.select(0);
 ```
 
-**Glide**  
+**Glide**
 ```java
 import glide.api.GlideClient;
 import glide.api.models.configuration.GlideClientConfiguration;
+import glide.api.models.configuration.NodeAddress;
+import glide.api.models.configuration.ServerCredentials;
 
+// Simple connection
 GlideClientConfiguration config = GlideClientConfiguration.builder()
     .address(NodeAddress.builder()
         .host("localhost")
@@ -144,28 +155,46 @@ GlideClientConfiguration config = GlideClientConfiguration.builder()
         .build())
     .build();
 
-GlideClient glideClient = GlideClient.createClient(config).get();
-```
+GlideClient client = GlideClient.createClient(config).get();
 
----
+// With options
+GlideClientConfiguration configWithOptions = GlideClientConfiguration.builder()
+    .address(NodeAddress.builder()
+        .host("localhost")
+        .port(6379)
+        .build())
+    .credentials(ServerCredentials.builder()
+        .password("password")
+        .build())
+    .database(0)
+    .build();
+
+GlideClient clientWithOptions = GlideClient.createClient(configWithOptions).get();
+```
 
 </details>
 
-<a id="cluster"></a>
 <details>
 <summary><b style="font-size:22px;">Cluster Mode</b></summary>
 
 **Jedis**  
 ```java
-import redis.clients.jedis.DefaultJedisClientConfig;
-import redis.clients.jedis.JedisCluster;
+// Simple cluster connection
+Set<HostAndPort> jedisClusterNodes = new HashSet<>();
+jedisClusterNodes.add(new HostAndPort("127.0.0.1", 7000));
+jedisClusterNodes.add(new HostAndPort("127.0.0.1", 7001));
+JedisCluster cluster = new JedisCluster(jedisClusterNodes);
 
-JedisCluster jedisCluster = new JedisCluster(
-    Set.of(new HostAndPort(HOST, PORT)),
-    DefaultJedisClientConfig.builder()
-        .ssl(USE_SSL)
-        .build()
-);
+// With options
+JedisPoolConfig poolConfig = new JedisPoolConfig();
+poolConfig.setMaxTotal(128);
+poolConfig.setMaxIdle(128);
+poolConfig.setMinIdle(16);
+poolConfig.setTestOnBorrow(true);
+poolConfig.setTestOnReturn(true);
+poolConfig.setTestWhileIdle(true);
+
+JedisCluster clusterWithOptions = new JedisCluster(jedisClusterNodes, 2000, 2000, 5, "password", poolConfig);
 ```
 
 **Glide**  
@@ -173,85 +202,121 @@ JedisCluster jedisCluster = new JedisCluster(
 import glide.api.GlideClusterClient;
 import glide.api.models.configuration.GlideClusterClientConfiguration;
 import glide.api.models.configuration.NodeAddress;
+import glide.api.models.configuration.ServerCredentials;
 
-GlideClusterClientConfiguration config =
-    GlideClusterClientConfiguration.builder()
-        .address(NodeAddress.builder()
-            .host(HOST)
-            .port(PORT)
-            .build())
-        .useTLS(USE_SSL)
-        .build();
+// Simple cluster connection
+GlideClusterClientConfiguration config = GlideClusterClientConfiguration.builder()
+    .address(NodeAddress.builder()
+        .host("127.0.0.1")
+        .port(7000)
+        .build())
+    .address(NodeAddress.builder()
+        .host("127.0.0.1")
+        .port(7001)
+        .build())
+    .build();
 
-GlideClusterClient glideClusterClient = GlideClusterClient.createClient(clusterConfig).get();
+GlideClusterClient clusterClient = GlideClusterClient.createClient(config).get();
+
+// With options
+GlideClusterClientConfiguration configWithOptions = GlideClusterClientConfiguration.builder()
+    .address(NodeAddress.builder()
+        .host("127.0.0.1")
+        .port(7000)
+        .build())
+    .address(NodeAddress.builder()
+        .host("127.0.0.1")
+        .port(7001)
+        .build())
+    .credentials(ServerCredentials.builder()
+        .password("password")
+        .build())
+    .build();
+
+GlideClusterClient clusterClientWithOptions = GlideClusterClient.createClient(configWithOptions).get();
 ```
-
----
 
 </details>
 
-<a id="parameters"></a>
 <details>
-<summary><b style="font-size:22px;">Jedis vs. Glide Constructor Parameters</b></summary>
+<summary><b style="font-size:22px;">Constructor Parameters Comparison</b></summary>
 
 The table below compares **Jedis constructors** with **Glide configuration parameters**:
 
-| **Jedis Constructor** | **Equivalent Glide Configuration** |
-|----------------------|--------------------------------|
-| `HostAndPort(String host, int port)` | `.address(NodeAddress.builder().host(String host).port(Integer port).build())` |
-| `int socketTimeout` | `.requestTimeout(Integer requestTimeout)` |
-| `String password, String user` | `.credentials(ServerCredentials.builder().username(String user).password(String pwd).build())`|
-| `String clientName` | `.clientName(String clientName)`|
-| `boolean ssl` | `.useTLS(useTLS)` |
-| `Set<HostAndPort> clusterNodes` | N/A |
-| `Cache clientSideCache` | N/A |
-| `CacheConfig cacheConfig` | N/A |
-| `Duration topologyRefreshPeriod` | N/A |
-| `Duration maxTotalRetriesDuration` | N/A |
-| `JedisClientConfig clientConfig` | N/A |
-| `HostAndPortMapper hostAndPortMap` | N/A |
-| `int maxAttempts` | N/A |
-| `GenericObjectPoolConfig<Connection> poolConfig` | N/A |
+| **Jedis Parameter** | **Equivalent Glide Configuration** |
+|--------------------------|--------------------------------------|
+| `host: String` | `address(NodeAddress.builder().host(host).build())` |
+| `port: int` | `address(NodeAddress.builder().port(port).build())` |
+| `timeout: int` | `requestTimeout(timeout)` |
+| `password: String` | `credentials(ServerCredentials.builder().password(password).build())` |
+| `user: String` | `credentials(ServerCredentials.builder().username(user).build())` |
+| `db: int` | `database(db)` |
+| `ssl: boolean` | `useTLS(true)` |
+| `JedisPoolConfig poolConfig` | Not needed, handled internally |
+| `maxAttempts: int` | `advancedConfiguration.maxRetries(maxAttempts)` |
+| `clientName: String` | Not directly supported |
+| `Set<HostAndPort> clusterNodes` | Multiple `.address()` calls |
+| `Duration topologyRefreshPeriod` | Not directly supported, handled internally |
+| `Duration maxTotalRetriesDuration` | Not directly supported, handled internally |
 
 **Advanced configuration**
 
-- **Standalone Mode** `.advancedConfiguration(AdvancedGlideClientConfiguration.builder()`
-- **Cluster Mode** `.advancedConfiguration(AdvancedGlideClusterClientConfiguration.builder()`
+**Standalone Mode** uses `GlideClientConfiguration` and **Cluster Mode** uses `GlideClusterClientConfiguration`, but the usage is similar:
 
-| **Jedis Constructor** | **Equivalent Glide Configuration** |
-|----------------------|--------------------------------|
-| `int connectionTimeout` | `.connectionTimeout(Integer connectionTimeout)`|
+```java
+// Standalone mode
+GlideClientConfiguration config = GlideClientConfiguration.builder()
+    .address(NodeAddress.builder()
+        .host("localhost")
+        .port(6379)
+        .build())
+    .requestTimeout(500)
+    .build();
+
+GlideClient client = GlideClient.createClient(config).get();
+
+// Cluster mode
+GlideClusterClientConfiguration clusterConfig = GlideClusterClientConfiguration.builder()
+    .address(NodeAddress.builder()
+        .host("localhost")
+        .port(7000)
+        .build())
+    .requestTimeout(500)
+    .build();
+
+GlideClusterClient clusterClient = GlideClusterClient.createClient(clusterConfig).get();
+```
 
 </details>
 
----
+## Command Comparison: Jedis → Glide
 
+Below is a [comprehensive list](#command-comparison-chart) of common Redis commands and how they are implemented in both Jedis and Glide.
 
-## **Commands in Jedis → Glide**  
+**NOTE**: **Glide** uses asynchronous execution, so most commands return a `CompletableFuture<T>`. Use `.get()` to retrieve the result.
 
-Below is a list of the **most commonly used Valkey commands** in Glide clients and how they compare to Jedis.  
+### Alphabetical Command Reference
 
-**Note:** Jedis is synchronous, while Glide is asynchronous. Most Glide commands return a `CompletableFuture<T>`, so you'll need to call `.get()` and handle exceptions like `InterruptedException` or `ExecutionException`.
+| [APPEND](#append) | [GETRANGE](#getrange--setrange) | [LPUSH](#lpush--rpush) | [RENAME](#rename--renamenx) | [SREM](#srem--sismember) |
+|-------------------|----------------------------------|------------------------|----------------------------|--------------------------|
+| [AUTH](#auth) | [HDEL](#hdel--hexists) | [LRANGE](#lrange) | [RENAMENX](#rename--renamenx) | [TTL](#expire--ttl) |
+| [Custom Commands](#custom-commands) | [HEXISTS](#hdel--hexists) | [MGET](#mset--mget-multiple-setget) | [RPOP](#lpop--rpop) | [ZADD](#zadd--zrange) |
+| [DECR](#incr--decr) | [HGET](#hset--hget) | [MSET](#mset--mget-multiple-setget) | [RPUSH](#lpush--rpush) | [ZRANGE](#zadd--zrange) |
+| [DECRBY](#incrby--decrby) | [HGETALL](#hgetall) | [MULTI/EXEC](#transactions-multi--exec) | [SADD](#sadd--smembers) | [ZRANK](#zrank--zrevrank) |
+| [DEL](#del-delete) | [HMGET](#hmset--hmget) | [SCAN](#keys--scan) | [SETEX](#setex-set-with-expiry) | [ZREM](#zrem--zscore) |
+| [EVAL / EVALSHA](#eval--evalsha) | [HMSET](#hmset--hmget) | [SET](#set--get) | [SETRANGE](#getrange--setrange) | [ZREVRANK](#zrank--zrevrank) |
+| [EXISTS](#exists) | [HSET](#hset--hget) | [SETNX](#setnx-set-if-not-exists) | [SISMEMBER](#srem--sismember) | [ZSCORE](#zrem--zscore) |
+| [EXPIRE & TTL](#expire--ttl) | [INCR](#incr--decr) | [KEYS](#keys--scan) | [SMEMBERS](#sadd--smembers) | |
+| [GET](#set--get) | [INCRBY](#incrby--decrby) | | [LPOP](#lpop--rpop) | |
 
-<a id="commands-table"></a>
-
-### **Valkey Commands Sorted Alphabetically**  
-
-| |  |  |
-|----------|----------|----------|
-| [AUTH](#auth) | [EXPIRE](#expire) | [MGET](#mget) |
-| [DECR](#incr-decr) | [GET](#set-get) | [MULTI](#transaction) |
-| [DECRBY](#incrby-decrby) | [HSET](#hset) | [RPUSH](#lpush-rpush) |
-| [DEL](#del)  |[INCR](#incr-decr) | [SCAN](#scan) |
-| [EVAL](#eval) | [INCRBY](#incrby-decrby) | [SELECT](#select) |
-| [EVALSHA](#evalsha)  | [INFO](#info) | [SET](#set-get) |
-| [EXISTS](#exists)  | [LPUSH](#lpush-rpush) | [SETEX](#setex) |
+### String Operations
 
 <a id="set-get"></a>
 <details>
 <summary><b style="font-size:18px;">SET & GET</b></summary>
 
-- Both Jedis and Glide support this in the same way.
+The `SET` command stores a key-value pair in Valkey, while `GET` retrieves the value associated with a key.
+- Both **Jedis** and **Glide** support these commands in the same way.
 
 **Jedis**
 ```java
@@ -265,347 +330,706 @@ String value = jedis.get("key");  // value = "value"
 **Glide**
 ```java
 // Set a key-value pair
-glideClient.set("key", "value").get();
+client.set("key", "value");
 
-// Glide uses async calls, so we call .get() to retrieve the result
-String value = glideClient.get("key").get();  // value = "value"
+// Retrieve the value
+String value = client.get("key").get();  // value = "value"
 ```
 
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
+**Note:** The `.get()` is required in **Glide** because `get()` returns a **`CompletableFuture<String>`**.
 </details>
 
-<a id="del"></a>
+<a id="setex-set-with-expiry"></a>
 <details>
-<summary><b style="font-size:18px;">Delete (DEL)</b></summary>
+<summary><b style="font-size:18px;">SETEX (Set with Expiry)</b></summary>
 
-The `DEL` command removes one or more keys from Valkey.
-
-- In **Jedis**, `del()` takes a **single key** or **multiple keys**.
-- In **Glide**, `del()` **requires an array (`String[]`)**.
+The `SETEX` command sets a key with an expiration time in seconds.
+- In **Jedis**, this is a dedicated function.
+- In **Glide**, expiration is handled using an additional parameter in the `set()` command.
 
 **Jedis**
 ```java
-String[] keys = { "key1", "key2" };
-
-jedis.del(keys);
-
-String value1 = jedis.get("key1"); // null
-String value2 = jedis.get("key2"); // null
+jedis.setex("key", 5, "value"); // Set with 5 second expiry
 ```
 
 **Glide**
 ```java
-String[] keys = { "key1", "key2" };
+client.set("key", "value", 5);
+```
+</details>
 
-glideClient.del(keys).get();
+<a id="setnx-set-if-not-exists"></a>
+<details>
+<summary><b style="font-size:18px;">SETNX (Set if Not Exists)</b></summary>
 
-String value1 = glideClient.get("key1").get(); // null
-String value2 = glideClient.get("key2").get(); // null
+The `SETNX` command sets a key only if it does not already exist.
+- In **Jedis**, this is a dedicated function that returns 1 if the key was set, 0 if the key already exists.
+- In **Glide**, this is handled using options within the `set()` command.
+
+**Jedis**
+```java
+Long result = jedis.setnx("key", "value"); // Returns 1 if key was set, 0 if key exists
 ```
 
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
+**Glide**
+```java
+String result = client.set("key", "value", "NX").get(); // Returns "OK" if key was set, null if key exists
+```
+</details>
 
----
+<a id="mset-mget-multiple-setget"></a>
+<details>
+<summary><b style="font-size:18px;">MSET & MGET (Multiple Set/Get)</b></summary>
 
+The `MSET` command sets multiple key-value pairs in a single operation, while `MGET` retrieves values for multiple keys.
+- In **Jedis**, `mset()` accepts a Map of key-value pairs.
+- In **Glide**, `mset()` also accepts a Map with key-value pairs.
+- For `mget()`, **Jedis** accepts multiple keys as separate arguments, while **Glide** requires an array of keys.
+
+**Jedis**
+```java
+// Multiple set
+Map<String, String> map = new HashMap<>();
+map.put("key1", "value1");
+map.put("key2", "value2");
+String result = jedis.mset(map); // "OK"
+
+// Multiple get
+List<String> values = jedis.mget("key1", "key2"); // ["value1", "value2"]
+```
+
+**Glide**
+```java
+// Multiple set
+Map<String, String> map = new HashMap<>();
+map.put("key1", "value1");
+map.put("key2", "value2");
+client.mset(map);
+
+// Multiple get
+String[] values = client.mget(new String[]{"key1", "key2"}).get(); // ["value1", "value2"]
+```
+</details>
+
+<a id="incr-decr"></a>
+<details>
+<summary><b style="font-size:18px;">INCR & DECR</b></summary>
+
+The `INCR` command increments the value of a key by 1, while `DECR` decrements it by 1.
+- Both **Jedis** and **Glide** support these commands in the same way.
+- The key must contain an integer value, otherwise an error will be returned.
+
+**Jedis**
+```java
+jedis.set("counter", "1");
+jedis.incr("counter"); // counter = 2
+jedis.decr("counter"); // counter = 1
+```
+
+**Glide**
+```java
+client.set("counter", "1");
+client.incr("counter").get(); // counter = 2
+client.decr("counter").get(); // counter = 1
+```
+</details>
+
+<a id="incrby-decrby"></a>
+<details>
+<summary><b style="font-size:18px;">INCRBY & DECRBY</b></summary>
+
+The `INCRBY` command increases the value of a key by a specified amount, while `DECRBY` decreases it by a specified amount.
+- Both **Jedis** and **Glide** support these commands in the same way.
+- The key must contain an integer value, otherwise an error will be returned.
+
+**Jedis**
+```java
+long counter = jedis.incrBy("counter", 5); // counter: 5
+counter = jedis.decrBy("counter", 2); // counter: 3
+```
+
+**Glide**
+```java
+long counter = client.incrBy("counter", 5).get(); // counter: 5
+counter = client.decrBy("counter", 2).get(); // counter: 3
+```
+</details>
+
+<a id="append"></a>
+<details>
+<summary><b style="font-size:18px;">APPEND</b></summary>
+
+The `APPEND` command appends a value to the end of an existing string stored at a key.
+- Both **Jedis** and **Glide** support this command in the same way.
+- Returns the length of the string after the append operation.
+
+**Jedis**
+```java
+jedis.set("greeting", "Hello");
+Long length = jedis.append("greeting", " World"); // Returns length: 11
+String result = jedis.get("greeting"); // "Hello World"
+```
+
+**Glide**
+```java
+client.set("greeting", "Hello");
+Long length = client.append("greeting", " World").get(); // Returns length: 11
+String result = client.get("greeting").get(); // "Hello World"
+```
+</details>
+
+<a id="getrange-setrange"></a>
+<details>
+<summary><b style="font-size:18px;">GETRANGE & SETRANGE</b></summary>
+
+The `GETRANGE` command retrieves a substring from a string value stored at a key, while `SETRANGE` overwrites part of a string at a key starting at a specified offset.
+- Both **Jedis** and **Glide** support these commands in the same way.
+- Note the camelCase method names in Glide: `getRange` and `setRange`.
+
+**Jedis**
+```java
+jedis.set("key", "Hello World");
+String result = jedis.getrange("key", 0, 4); // "Hello"
+
+jedis.setrange("key", 6, "Redis"); // Returns length: 11
+String updated = jedis.get("key"); // "Hello Redis"
+```
+
+**Glide**
+```java
+client.set("key", "Hello World");
+String result = client.getRange("key", 0, 4).get(); // "Hello"
+
+client.setRange("key", 6, "Redis").get(); // Returns length: 11
+String updated = client.get("key").get(); // "Hello Redis"
+```
+</details>
+
+### Key Operations
+
+<a id="del-delete"></a>
+<details>
+<summary><b style="font-size:18px;">DEL (Delete)</b></summary>
+
+The `DEL` command removes one or more keys from Valkey.
+- In **Jedis**, `del()` accepts multiple keys as separate arguments.
+- In **Glide**, `del()` requires an array of keys.
+
+**Jedis**
+```java
+Long deleted = jedis.del("key1", "key2"); // 2 (number of keys deleted)
+```
+
+**Glide**
+```java
+Long deleted = client.del(new String[]{"key1", "key2"}).get(); // 2 (number of keys deleted)
+```
 </details>
 
 <a id="exists"></a>
 <details>
 <summary><b style="font-size:18px;">EXISTS</b></summary>
 
-The `EXISTS` command checks if a key exists in Valkey.
-
-- In Jedis, exists(String key) returns true if the key exists. If given multiple keys (String... keys), it returns the number of existing keys.
-- In **Glide**, `exists()` takes a **list of keys (`String[]`)** and returns a **Long** indicating how many of the provided keys exist.
-
-**Single key**
+The `EXISTS` command checks if one or more keys exist in Valkey.
+- In **Jedis**, `exists(String key)` returns true if the key exists. If given multiple keys (String... keys), it returns the number of existing keys.
+- In **Glide**, `exists()` takes a list of keys (`String[]`) and returns a **Long** indicating how many of the provided keys exist.
 
 **Jedis**
 ```java
-boolean res1 = jedis.exists("new_key"); // false
-
-// Set a key-value pair
-jedis.set("new_key", "value");
-
-boolean res2 = jedis.exists("new_key"); // true
+boolean exists = jedis.exists("key"); // true or false for a single key
+Long count = jedis.exists("key1", "key2"); // number of keys that exist
 ```
 
 **Glide**
 ```java
-// Check if the key exists and return the number of keys that exist
-Long res = glideClient.exists(new String[] { "new_key" }).get(); // 0
-
-// Set a key-value pair
-glideClient.set("new_key", "value").get();
-
-// Check again
-Long res2 = glideClient.exists(new String[] { "new_key" }).get(); // 1
+Long count = client.exists(new String[]{"key1", "key2"}).get(); // number of keys that exist
 ```
----
+</details>
 
-**Multiple keys**
+<a id="expire-ttl"></a>
+<details>
+<summary><b style="font-size:18px;">EXPIRE & TTL</b></summary>
+
+The `EXPIRE` command sets a time-to-live (TTL) for a key, after which it will be automatically deleted. The `TTL` command returns the remaining time-to-live for a key.
+- In **Jedis**, `expire()` returns 1 if successful, 0 if the key doesn't exist or couldn't be expired.
+- In **Glide**, `expire()` returns 1 if successful, 0 otherwise.
 
 **Jedis**
 ```java
-String[] keys = { "new_key1", "new_key2" };
-
-long res1 = jedis.exists(keys); // 0
-
-// Set the new keys
-jedis.set("new_key1", "value1");
-jedis.set("new_key2", "value2");
-
-long res2 = jedis.exists(keys);  // 2
+Long success = jedis.expire("key", 10); // 1 (success)
+Long ttl = jedis.ttl("key"); // 10 (seconds remaining)
 ```
 
 **Glide**
 ```java
-String[] keys = { "new_key1", "new_key2" };
-
-long res1 = glideClient.exists(keys).get(); // 0
-
-// Set the new keys
-glideClient.set("new_key1", "value1").get();
-glideClient.set("new_key2", "value2").get();
-
-long res2 = glideClient.exists(keys).get();  // 2
+Long success = client.expire("key", 10).get(); // 1 (success)
+Long ttl = client.ttl("key").get(); // 10 (seconds remaining)
 ```
-
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
 </details>
 
-<a id="incr-decr"></a>
+<a id="keys-scan"></a>
 <details>
-<summary><b style="font-size:18px;">Increment (INCR) / Decrement (DECR)</b></summary>
+<summary><b style="font-size:18px;">KEYS & SCAN</b></summary>
 
-The `INCR` command **increments** the value of a key by **1**, while `DECR` **decrements** it by **1**.  
-- Both **Jedis** and **Glide** support these commands with the same syntax and behavior.  
-- The key must contain an **integer value**, otherwise, Valkey will return an error.  
+The `KEYS` command returns all keys matching a pattern, while `SCAN` iterates through keys in a more efficient way for production use.
+- `KEYS` is not recommended for production use as it blocks the server until completion.
+- `SCAN` is the preferred method for iterating through keys in production environments.
 
 **Jedis**
 ```java
-jedis.set("key", "1");
-jedis.incr("key"); // key = 2
-jedis.decr("key"); // key = 1
+// KEYS (not recommended for production)
+Set<String> allKeys = jedis.keys("*");
+
+// SCAN (recommended for production)
+String cursor = ScanParams.SCAN_POINTER_START;
+ScanResult<String> scanResult;
+
+do {
+    scanResult = jedis.scan(cursor);
+    cursor = scanResult.getCursor();
+
+    List<String> keys = scanResult.getResult();
+    if (keys.size() > 0) {
+        System.out.println("SCAN iteration: " + String.join(", ", keys));
+    }
+} while (!cursor.equals(ScanParams.SCAN_POINTER_START));
 ```
 
 **Glide**
 ```java
-glideClient.set("key", "1").get();
-glideClient.incr("key").get(); // key = 2
-glideClient.decr("key").get(); // key = 1
+// KEYS (not recommended for production)
+String[] allKeys = client.keys("*").get();
+
+// SCAN (recommended for production)
+String cursor = "0";
+Object[] result;
+
+do {
+    result = client.scan(cursor).get();
+    cursor = result[0].toString();
+
+    Object[] keys = (Object[]) result[1];
+    if (keys.length > 0) {
+        String keyList = Arrays.stream(keys)
+            .map(obj -> (String) obj)
+            .collect(Collectors.joining(", "));
+        System.out.println("SCAN iteration: " + keyList);
+    }
+} while (!cursor.equals("0"));
 ```
-
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
 </details>
 
-<a id="incrby-decrby"></a>
+<a id="rename-renamenx"></a>
 <details>
-<summary><b style="font-size:18px;">INCRBY / DECRBY</b></summary>
+<summary><b style="font-size:18px;">RENAME & RENAMENX</b></summary>
 
-The `INCRBY` command increases the **value of a key** by a specified amount, while `DECRBY` decreases it by a specified amount.
-- Works **the same way** in **both** Jedis and Glide.  
+The `RENAME` command renames a key, while `RENAMENX` renames a key only if the new key does not already exist.
+- In **Jedis**, `renamenx()` returns 1 if successful, 0 if the target key already exists.
+- In **Glide**, `renameNx()` returns 1 if successful, 0 if the target key already exists.
+- Note the camelCase method name in Glide: `renameNx`.
 
 **Jedis**
 ```java
-jedis.set("counter", "0");
-long counter = jedis.incrBy("counter", 3); // counter: 3
-counter = jedis.decrBy("counter", 2); // counter: 1
+jedis.set("oldkey", "value");
+String result = jedis.rename("oldkey", "newkey"); // "OK"
+
+jedis.set("key1", "value1");
+Long success = jedis.renamenx("key1", "key2"); // 1 (success)
 ```
 
 **Glide**
 ```java
-glideClient.set("counter", "0").get();
-long counter = glideClient.incrBy("counter", 3).get(); // counter: 3
-counter = glideClient.decrBy("counter", 2).get(); // counter: 1
+client.set("oldkey", "value");
+String result = client.rename("oldkey", "newkey").get(); // "OK"
+
+client.set("key1", "value1");
+Long success = client.renameNx("key1", "key2").get(); // 1 (success)
 ```
-
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
 </details>
 
-<a id="mget"></a>
+### Hash Operations
+
+<a id="hset-hget"></a>
 <details>
-<summary><b style="font-size:18px;">MGET</b></summary>
+<summary><b style="font-size:18px;">HSET & HGET</b></summary>
 
-The `MGET` command retrieves the values of multiple keys from Valkey.  
+The `HSET` command sets field-value pairs in a hash stored at a key, while `HGET` retrieves the value of a specific field.
+- In **Jedis**, `hset()` accepts field-value pairs as separate arguments or as a Map.
+- In **Glide**, `hset()` accepts a Map with field-value pairs.
 
-- In **Jedis**, `mget()` returns a **`List<String>`**.  
-- In **Glide**, `mget()` returns a **`String[]`**.  
-
-**Jedis**  
+**Jedis**
 ```java
-String[] keys = new String[] { "key1", "key2", "key3" };
-List<String> values = jedis.mget(keys);
+// Set a single field
+jedis.hset("hash", "key1", "1"); // 1 (field added)
+
+// Set multiple fields
+Map<String, String> map = new HashMap<>();
+map.put("key1", "1");
+map.put("key2", "2");
+jedis.hset("hash", map); // 2 (fields added)
+
+// Get a single field
+String value = jedis.hget("hash", "key1"); // "1"
 ```
 
-**Glide**  
+**Glide**
 ```java
-String[] keys = new String[] {"key1", "key2", "key3"};
-String[] values = glideClient.mget(keys).get();
+// Set a single field
+Map<String, String> singleField = new HashMap<>();
+singleField.put("key1", "1");
+client.hset("hash", singleField).get(); // 1 (field added)
+
+// Set multiple fields
+Map<String, String> map = new HashMap<>();
+map.put("key1", "1");
+map.put("key2", "2");
+client.hset("hash", map).get(); // 2 (fields added)
+
+// Get a single field
+String value = client.hget("hash", "key1").get(); // "1"
 ```
-
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
 </details>
 
-<a id="hset"></a>
+<a id="hmset-hmget"></a>
 <details>
-<summary><b style="font-size:18px;">HSET</b></summary>
+<summary><b style="font-size:18px;">HMSET & HMGET</b></summary>
 
-The `HSET` command sets multiple field-value pairs in a hash.  
+The `HMSET` command sets multiple field-value pairs in a hash, while `HMGET` retrieves values for multiple fields.
+- In **Jedis**, `hmset()` accepts a Map of field-value pairs.
+- In **Glide**, there is no separate `hmset()` method; instead, `hset()` is used for setting multiple fields.
+- For `hmget()`, **Jedis** accepts multiple fields as arguments, while **Glide** requires an array of fields.
 
-- Both **Jedis** and **Glide** support this in the same way.  
+**Jedis**
+```java
+// Set multiple fields
+Map<String, String> map = new HashMap<>();
+map.put("key1", "1");
+map.put("key2", "2");
+String result = jedis.hmset("hash", map); // "OK"
 
-**Jedis**  
+// Get multiple fields
+List<String> values = jedis.hmget("hash", "key1", "key2"); // ["1", "2"]
+```
+
+**Glide**
+```java
+// Set multiple fields (same as hset in Glide)
+Map<String, String> map = new HashMap<>();
+map.put("key1", "1");
+map.put("key2", "2");
+client.hset("hash", map).get(); // 2 (fields added)
+
+// Get multiple fields
+String[] values = client.hmget("hash", new String[]{"key1", "key2"}).get(); // ["1", "2"]
+```
+</details>
+
+<a id="hgetall"></a>
+<details>
+<summary><b style="font-size:18px;">HGETALL</b></summary>
+
+The `HGETALL` command retrieves all field-value pairs from a hash.
+- Both **Jedis** and **Glide** support this command in the same way.
+- Returns a Map with field names as keys and their values.
+
+**Jedis**
 ```java
 Map<String, String> map = new HashMap<>();
-map.put("key1", "value1");
-map.put("key2", "value2");
+map.put("name", "John");
+map.put("age", "30");
+jedis.hset("user", map);
 
-long result = jedis.hset("my_hash", map);
-System.out.println(result); // Output: 2 - Indicates that 2 fields were successfully set in the hash "my_hash"
+Map<String, String> user = jedis.hgetAll("user"); // {name=John, age=30}
 ```
 
-**Glide**  
+**Glide**
 ```java
 Map<String, String> map = new HashMap<>();
-map.put("key1", "value1");
-map.put("key2", "value2");
+map.put("name", "John");
+map.put("age", "30");
+client.hset("user", map);
 
-long result = glideClient.hset("my_hash", map).get();
-System.out.println(result); // Output: 2 - Indicates that 2 fields were successfully set in the hash "my_hash"
+Map<String, String> user = client.hgetall("user").get(); // {name=John, age=30}
 ```
-
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
 </details>
 
-<a id="setex"></a>
+<a id="hdel-hexists"></a>
 <details>
-<summary><b style="font-size:18px;">SETEX</b></summary>
+<summary><b style="font-size:18px;">HDEL & HEXISTS</b></summary>
 
-The `SETEX` command sets a key with an expiration time.  
+The `HDEL` command removes one or more fields from a hash, while `HEXISTS` checks if a field exists in a hash.
+- In **Jedis**, `hdel()` accepts multiple fields as separate arguments and returns the number of fields removed.
+- In **Glide**, `hdel()` requires an array of fields.
+- For `hexists()`, **Jedis** returns true if the field exists, false if it doesn't, while **Glide** returns 1 or 0.
 
-- In **Jedis**, `setex()` is a dedicated function.  
-- In **Glide**, expiration is handled using `SetOptions` within the `set()` command.  
-
-**Jedis**  
+**Jedis**
 ```java
-jedis.setex("key", 1, "value");
+Map<String, String> map = new HashMap<>();
+map.put("key1", "1");
+map.put("key2", "2");
+map.put("key3", "3");
+jedis.hset("hash", map);
+
+Long deleted = jedis.hdel("hash", "key1", "key2"); // 2 (fields deleted)
+
+Boolean exists = jedis.hexists("hash", "key3"); // true (exists)
+Boolean notExists = jedis.hexists("hash", "key1"); // false (doesn't exist)
 ```
 
-**Glide**  
+**Glide**
 ```java
-SetOptions options = SetOptions.builder().expiry(Expiry.Seconds(1L)).build();
+Map<String, String> map = new HashMap<>();
+map.put("key1", "1");
+map.put("key2", "2");
+map.put("key3", "3");
+client.hset("hash", map);
 
-glideClient.set("key", "value", options);
+Long deleted = client.hdel("hash", new String[]{"key1", "key2"}).get(); // 2 (fields deleted)
+
+Long exists = client.hexists("hash", "key3").get(); // 1 (exists)
+Long notExists = client.hexists("hash", "key1").get(); // 0 (doesn't exist)
 ```
-
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
 </details>
+
+### List Operations
 
 <a id="lpush-rpush"></a>
 <details>
-<summary><b style="font-size:18px;">LPUSH / RPUSH</b></summary>
+<summary><b style="font-size:18px;">LPUSH & RPUSH</b></summary>
 
-The `LPUSH` and `RPUSH` commands add elements to a Valkey list.  
-- **LPUSH** inserts at the **beginning**.  
-- **RPUSH** inserts at the **end**.  
-- This command works **the same way** in both **Jedis and Glide**.  
+The `LPUSH` command adds elements to the beginning of a list, while `RPUSH` adds elements to the end of a list.
+- In **Jedis**, these commands accept multiple elements as separate arguments.
+- In **Glide**, they require an array of elements.
+- Both return the length of the list after the operation.
 
 **Jedis**
 ```java
-String[] strings = {"key1", "key2", "key3"};
-
-long length_of_list = jedis.lpush("list", strings); // length_of_list = 3
+Long lengthOfList = jedis.lpush("list", "a", "b", "c"); // lengthOfList = 3
+lengthOfList = jedis.rpush("list", "d", "e"); // lengthOfList = 5
 ```
 
 **Glide**
 ```java
-String[] elements = {"key1", "key2", "key3"};
-
-long length_of_list = glideClient.lpush("list", elements).get(); // length_of_list = 3
+Long lengthOfList = client.lpush("list", new String[]{"a", "b", "c"}).get(); // lengthOfList = 3
+lengthOfList = client.rpush("list", new String[]{"d", "e"}).get(); // lengthOfList = 5
 ```
-
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
 </details>
 
-<a id="expire"></a>
+<a id="lpop-rpop"></a>
 <details>
-<summary><b style="font-size:18px;">EXPIRE</b></summary>
+<summary><b style="font-size:18px;">LPOP & RPOP</b></summary>
 
-The `EXPIRE` command sets a time-to-live (TTL) for a key.
-
-- **Both** Jedis and Glide support this **in the same way**.
+The `LPOP` command removes and returns the first element of a list, while `RPOP` removes and returns the last element.
+- Both **Jedis** and **Glide** support these commands in the same way.
+- Returns null if the list doesn't exist or is empty.
 
 **Jedis**
 ```java
-jedis.expire("key", 2);
+jedis.rpush("list", "a", "b", "c");
+String first = jedis.lpop("list"); // "a"
+String last = jedis.rpop("list"); // "c"
 ```
 
 **Glide**
 ```java
-glideClient.expire("key", 2).get();
+client.rpush("list", new String[]{"a", "b", "c"});
+String first = client.lpop("list").get(); // "a"
+String last = client.rpop("list").get(); // "c"
 ```
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
 </details>
 
-<a id="transaction"></a>
+<a id="lrange"></a>
 <details>
-<summary><b style="font-size:18px;">Transactions (MULTI & EXEC)</b></summary>
+<summary><b style="font-size:18px;">LRANGE</b></summary>
 
-The `MULTI` command starts a Valkey transaction.  
-The `EXEC` command executes all queued commands in the transaction.
+The `LRANGE` command retrieves a range of elements from a list.
+- Both **Jedis** and **Glide** support this command in the same way.
+- The range is specified by start and stop indices, where 0 is the first element, -1 is the last element.
 
+**Jedis**
+```java
+jedis.rpush("list", "a", "b", "c", "d", "e");
+List<String> elements = jedis.lrange("list", 0, 2); // ["a", "b", "c"]
+```
+
+**Glide**
+```java
+client.rpush("list", new String[]{"a", "b", "c", "d", "e"});
+String[] elements = client.lrange("list", 0, 2).get(); // ["a", "b", "c"]
+```
+</details>
+
+### Set Operations
+
+<a id="sadd-smembers"></a>
+<details>
+<summary><b style="font-size:18px;">SADD & SMEMBERS</b></summary>
+
+The `SADD` command adds one or more members to a set, while `SMEMBERS` returns all members of a set.
+- In **Jedis**, `sadd()` accepts multiple members as separate arguments.
+- In **Glide**, `sadd()` requires an array of members.
+- Both return the number of members that were added to the set (excluding members that were already present).
+
+**Jedis**
+```java
+Long added = jedis.sadd("set", "a", "b", "c"); // 3 (members added)
+Set<String> members = jedis.smembers("set"); // ["a", "b", "c"]
+```
+
+**Glide**
+```java
+Long added = client.sadd("set", new String[]{"a", "b", "c"}).get(); // 3 (members added)
+String[] members = client.smembers("set").get(); // ["a", "b", "c"]
+```
+</details>
+
+<a id="srem-sismember"></a>
+<details>
+<summary><b style="font-size:18px;">SREM & SISMEMBER</b></summary>
+
+The `SREM` command removes one or more members from a set, while `SISMEMBER` checks if a value is a member of a set.
+- In **Jedis**, `srem()` accepts multiple members as separate arguments and returns the number of members removed.
+- In **Glide**, `srem()` requires an array of members.
+- For `sismember()`, **Jedis** returns true if the member exists, false if it doesn't, while **Glide** returns 1 or 0.
+
+**Jedis**
+```java
+jedis.sadd("set", "a", "b", "c");
+Long removed = jedis.srem("set", "a", "b"); // 2 (members removed)
+
+Boolean isMember = jedis.sismember("set", "c"); // true (is member)
+Boolean notMember = jedis.sismember("set", "a"); // false (not member)
+```
+
+**Glide**
+```java
+client.sadd("set", new String[]{"a", "b", "c"});
+Long removed = client.srem("set", new String[]{"a", "b"}).get(); // 2 (members removed)
+
+Long isMember = client.sismember("set", "c").get(); // 1 (is member)
+Long notMember = client.sismember("set", "a").get(); // 0 (not member)
+```
+</details>
+
+### Sorted Set Operations
+
+<a id="zadd-zrange"></a>
+<details>
+<summary><b style="font-size:18px;">ZADD & ZRANGE</b></summary>
+
+The `ZADD` command adds one or more members with scores to a sorted set, while `ZRANGE` retrieves members from a sorted set by index range.
+- In **Jedis**, `zadd()` accepts score-member pairs as separate arguments.
+- In **Glide**, `zadd()` requires an array of objects with score and member properties.
+- For `zrange()` with scores, **Jedis** uses a boolean parameter, while **Glide** uses a string parameter.
+
+**Jedis**
+```java
+// Add members with scores
+jedis.zadd("sortedSet", 1, "one", 2, "two", 3, "three"); // 3 (members added)
+
+// Get range of members
+List<String> members = jedis.zrange("sortedSet", 0, -1); // ["one", "two", "three"]
+
+// With scores
+Map<String, Double> withScores = jedis.zrangeWithScores("sortedSet", 0, -1)
+    .stream()
+    .collect(Collectors.toMap(
+        Tuple::getElement,
+        Tuple::getScore
+    )); // {one=1.0, two=2.0, three=3.0}
+```
+
+**Glide**
+```java
+// Add members with scores
+Object[] scoreMembers = new Object[] {
+    new Object[] { 1.0, "one" },
+    new Object[] { 2.0, "two" },
+    new Object[] { 3.0, "three" }
+};
+Long added = client.zadd("sortedSet", scoreMembers).get(); // 3 (members added)
+
+// Get range of members
+String[] members = client.zrange("sortedSet", 0, -1).get(); // ["one", "two", "three"]
+
+// With scores
+Object[] withScores = client.zrange("sortedSet", 0, -1, "WITHSCORES").get();
+// ["one", "1", "two", "2", "three", "3"]
+```
+</details>
+
+<a id="zrem-zscore"></a>
+<details>
+<summary><b style="font-size:18px;">ZREM & ZSCORE</b></summary>
+
+The `ZREM` command removes one or more members from a sorted set, while `ZSCORE` returns the score of a member in a sorted set.
+- In **Jedis**, `zrem()` accepts multiple members as separate arguments.
+- In **Glide**, `zrem()` requires an array of members.
+- Both return the number of members that were removed from the sorted set.
+
+**Jedis**
+```java
+jedis.zadd("sortedSet", 1, "one", 2, "two", 3, "three");
+Long removed = jedis.zrem("sortedSet", "one", "two"); // 2 (members removed)
+
+Double score = jedis.zscore("sortedSet", "three"); // 3.0
+```
+
+**Glide**
+```java
+Object[] scoreMembers = new Object[] {
+    new Object[] { 1.0, "one" },
+    new Object[] { 2.0, "two" },
+    new Object[] { 3.0, "three" }
+};
+client.zadd("sortedSet", scoreMembers);
+
+Long removed = client.zrem("sortedSet", new String[]{"one", "two"}).get(); // 2 (members removed)
+
+String score = client.zscore("sortedSet", "three").get(); // "3"
+```
+</details>
+
+<a id="zrank-zrevrank"></a>
+<details>
+<summary><b style="font-size:18px;">ZRANK & ZREVRANK</b></summary>
+
+The `ZRANK` command returns the rank (position) of a member in a sorted set, while `ZREVRANK` returns the rank in reverse order.
+- Both **Jedis** and **Glide** support these commands in the same way.
+- Ranks are 0-based, meaning the member with the lowest score has rank 0.
+- `ZREVRANK` returns the rank in descending order, where the member with the highest score has rank 0.
+
+**Jedis**
+```java
+jedis.zadd("sortedSet", 1, "one", 2, "two", 3, "three");
+Long rank = jedis.zrank("sortedSet", "two"); // 1 (0-based index)
+Long revRank = jedis.zrevrank("sortedSet", "two"); // 1 (0-based index from end)
+```
+
+**Glide**
+```java
+Object[] scoreMembers = new Object[] {
+    new Object[] { 1.0, "one" },
+    new Object[] { 2.0, "two" },
+    new Object[] { 3.0, "three" }
+};
+client.zadd("sortedSet", scoreMembers);
+
+Long rank = client.zrank("sortedSet", "two").get(); // 1 (0-based index)
+Long revRank = client.zrevrank("sortedSet", "two").get(); // 1 (0-based index from end)
+```
+</details>
+
+### Transactions
+
+<a id="transactions-multi-exec"></a>
+<details>
+<summary><b style="font-size:18px;">Transactions (MULTI / EXEC)</b></summary>
+
+The `MULTI` command starts a transaction block, while `EXEC` executes all commands issued after MULTI.
 - In **Jedis**, transactions are started using `jedis.multi()`.
 - In **Glide**, transactions are represented as a `Transaction` object.
-
-**Standalone Mode**
+- The result format differs: **Jedis** returns a list of results, while **Glide** returns an array of results.
 
 **Jedis**
 ```java
@@ -613,13 +1037,13 @@ The `EXEC` command executes all queued commands in the transaction.
 Transaction transaction = jedis.multi();
 
 // Add commands to the transaction
-transaction.set("key", "1");
-transaction.incr("key");
+transaction.set("key", "value");
+transaction.incr("counter");
 transaction.get("key");
 
 // Execute the transaction
 List<Object> result = transaction.exec();
-System.out.println(result); // Output: [OK, 2, 2]
+System.out.println(result); // [OK, 1, value]
 ```
 
 **Glide**
@@ -630,322 +1054,179 @@ import glide.api.models.Transaction;
 Transaction transaction = new Transaction();
 
 // Add commands to the transaction
-transaction.set("key", "1");
-transaction.incr("key");
-transaction.get("key");
-
-// Execute the transaction
-Object[] result = glideClient.exec(transaction).get();
-System.out.println(Arrays.toString(result)); // Output: [OK, 2, 2]
-```
-
----
-
-**Cluster Mode**
-
-**Jedis**
-
-```java
-import redis.clients.jedis.AbstractTransaction;
-
-// Initialize a cluster transaction object
-AbstractTransaction transaction = jedisCluster.multi();
-
-// Add commands to the transaction
 transaction.set("key", "value");
+transaction.incr("counter");
 transaction.get("key");
-
-// Execute the transaction
-List<Object> result = transaction.exec();
-System.out.println(result); // Output: [OK, "value"]
-```
-
-**Glide**
-
-```java
-import glide.api.models.ClusterTransaction;
-
-// Initialize a cluster transaction object
-ClusterTransaction transaction = new ClusterTransaction();
-
-// Chain commands
-transaction.set("key", "value").get("key");
 
 // Execute the transaction
 Object[] result = client.exec(transaction).get();
-System.out.println(Arrays.toString(result)); // Output: [OK, "value"]
+System.out.println(Arrays.toString(result)); // [OK, 1, value]
 ```
-
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
 </details>
 
-<a id="eval"></a>
+### Lua Scripts
+
+<a id="eval-evalsha"></a>
 <details>
-<summary><b style="font-size:18px;">EVAL</b></summary>
+<summary><b style="font-size:18px;">EVAL / EVALSHA</b></summary>
 
-The `EVAL` command executes Lua scripts in Valkey.
-
-- In **Jedis**, Lua scripts are executed using `eval()`.
-- In **Glide**, Lua scripts are executed via `invokeScript()` using a `Script` object.  
-The `Script` class wraps the Lua script, and the second parameter (`boolean binaryOutput`) controls the output format:  
-`false` returns a **String**, while `true` returns **binary data**.
+The `EVAL` command executes a Lua script on the server, while `EVALSHA` executes a script cached on the server using its SHA1 hash.
+- In **Jedis**, these commands require specifying the number of keys and passing keys and arguments separately.
+- In **Glide**, scripts are created using the `Script` class and executed with `invokeScript()`, with keys and arguments passed in a single options object.
+- **Glide** automatically handles script caching, so there's no need for separate `EVALSHA` handling.
 
 **Jedis**
 ```java
+// EVAL
 String script = "return 'Hello, Lua!'";
 Object result = jedis.eval(script);
-System.out.println(result); // Output: Hello, Lua!
+System.out.println(result); // Hello, Lua!
+
+// With keys and arguments
+String scriptWithArgs = "return {KEYS[1], ARGV[1]}";
+Object resultWithArgs = jedis.eval(scriptWithArgs, 1, "key", "value");
+System.out.println(resultWithArgs); // [key, value]
+
+// EVALSHA
+String sha1 = jedis.scriptLoad(scriptWithArgs);
+Object shaResult = jedis.evalsha(sha1, 1, "key", "value");
+System.out.println(shaResult); // [key, value]
 ```
 
 **Glide**
 ```java
-Script luaScript = new Script("return 'Hello, Lua!'", false);
-String result = (String) glideClient.invokeScript(luaScript).get();
-System.out.println(result); // Output: Hello, Lua!
-```
+import glide.api.models.Script;
+import glide.api.models.ScriptOptions;
 
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
-</details>
-
-<a id="evalsha"></a>
-<details>
-<summary><b style="font-size:18px;">EVALSHA</b></summary>
-
-The `EVALSHA` command is similar to `EVAL`, but instead of passing the Lua script directly, it uses a **SHA1 hash** of a pre-loaded script.
-
-- In **Jedis**, the script must be preloaded using `scriptLoad()`.
-- In **Glide**, `invokeScript()` is used with `ScriptOptions`.
-
-**Jedis**
-```java
-String script = "return redis.call('set', KEYS[1], ARGV[1]);";
-String sha1 = jedis.scriptLoad(script);
-Object result = jedis.evalsha(sha1, Arrays.asList("myKey"), Arrays.asList("10"));
-System.out.println(result); // Output: OK
-```
-
-**Glide**
-```java
-String script = "return server.call('set', KEYS[1], ARGV[1]);";
+// EVAL
+String script = "return 'Hello, Lua!'";
 Script luaScript = new Script(script, false);
-ScriptOptions scriptOptions = ScriptOptions.builder().key("myKey").arg("10").build();
-String result = (String) glideClient.invokeScript(luaScript, scriptOptions).get();
-System.out.println(result); // Output: OK
+String result = (String) client.invokeScript(luaScript).get();
+System.out.println(result); // Hello, Lua!
+
+// With keys and arguments
+String scriptWithArgs = "return {KEYS[1], ARGV[1]}";
+Script luaScriptWithArgs = new Script(scriptWithArgs, false);
+ScriptOptions options = ScriptOptions.builder()
+    .key("key")
+    .arg("value")
+    .build();
+Object[] resultWithArgs = (Object[]) client.invokeScript(luaScriptWithArgs, options).get();
+System.out.println(Arrays.toString(resultWithArgs)); // [key, value]
 ```
-
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
 </details>
 
-<a id="scan"></a>
-<details>
-<summary><b style="font-size:18px;">SCAN</b></summary>
-
-The `SCAN` command iterates through **keys in the Valkey database** without blocking the server.  
-- Both **Jedis** and **Glide** support scanning with or without `ScanParams`.  
-- **Glide** supports **cluster mode scanning** to scan the entire cluster. [For more](https://github.com/valkey-io/valkey-glide/wiki/General-Concepts#cluster-scan).
-
-**Jedis**
-```java
-String cursor = ScanParams.SCAN_POINTER_START;
-ScanResult<String> scanResult;
-
-do {
-    scanResult = jedis.scan(cursor);
-    cursor = scanResult.getCursor();
-
-    List<String> keys = scanResult.getResult();
-    String keyList = String.join(", ", keys);
-
-    System.out.println("\nSCAN iteration: " + keyList);
-} while (!cursor.equals(ScanParams.SCAN_POINTER_START));
-```
-
-**Glide**
-```java
-String cursor = "0";
-Object[] result;
-
-do {
-    result = glideClient.scan(cursor).get();
-    cursor = result[0].toString();
-
-    Object[] stringResults = (Object[]) result[1];
-    String keyList = Arrays.stream(stringResults)
-        .map(obj -> (String) obj)
-        .collect(Collectors.joining(", "));
-
-    System.out.println("\nSCAN iteration: " + keyList);
-} while (!cursor.equals("0"));
-```
-
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
-</details>
+### Authentication
 
 <a id="auth"></a>
 <details>
-<summary><b style="font-size:18px;">Authentication (AUTH)</b></summary>
+<summary><b style="font-size:18px;">AUTH</b></summary>
 
-The `AUTH` command is used to authenticate a Valkey connection with a password.
-
-- In **Jedis**, authentication is done via `auth()`.
+The `AUTH` command authenticates a client connection to the Valkey server.
+- In **Jedis**, authentication is done using the `auth()` method.
 - In **Glide**, authentication is handled using `updateConnectionPassword()`.
 
 **Jedis**
 ```java
-// Returns OK if the password is correct, otherwise returns an error
-String res = jedis.auth("111");
+String result = jedis.auth("mypass"); // OK
 ```
 
 **Glide**
 ```java
-// Returns OK if the password is correct, otherwise returns an error
-glideClient.updateConnectionPassword("newPassword", true).get();
+String result = client.updateConnectionPassword("mypass", true).get(); // OK
 ```
-
-**Note:** Setting `immediateAuth = false` allows the client to use the new password for future connections without re-authentication.
-
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
 </details>
 
-<a id="info"></a>
+### Custom Commands
+
+<a id="custom-commands"></a>
 <details>
-<summary><b style="font-size:18px;">INFO</b></summary>
+<summary><b style="font-size:18px;">Custom Commands</b></summary>
 
-The `INFO` command retrieves detailed information about the Valkey server, including memory usage, connected clients, and database statistics.
-
-- **Both** Jedis and Glide support this command **in the same way**.
+Both Jedis and Glide provide ways to execute custom commands.
+- In **Jedis**, you can execute raw commands using the `sendCommand()` method.
+- In **Glide**, you can execute raw commands using `customCommand()`.
 
 **Jedis**
 ```java
-String info = jedis.info();
+// Execute a raw command
+Object rawResult = jedis.sendCommand(Protocol.Command.SET, "key", "value");
+System.out.println(rawResult); // OK
 ```
 
 **Glide**
 ```java
-String info = glideClient.info().get();
+// Execute a raw command
+String rawResult = client.customCommand(new String[]{"SET", "key", "value"}).get();
+System.out.println(rawResult); // OK
 ```
-
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
 </details>
 
-<a id="select"></a>
-<details>
-<summary><b style="font-size:18px;">Change Database (SELECT)</b></summary>
+## Command Comparison Chart
 
-The `SELECT` command switches between Valkey databases.
+Below is a comprehensive chart comparing common Redis commands between Jedis and Valkey Glide:
 
-- **Both** Jedis and Glide support this **in the same way**.
-
-**Jedis**
-```java
-String res = jedis.select(1); // Output: OK
-```
-
-**Glide**
-```java
-String res = glideClient.select(1).get(); // Output: OK
-```
-
-<div style="font-size:14px; margin-top: 10px;">
-  <a href="#commands-table">⬆ Back to commands table</a>
-</div>
-
----
-
-</details>
-
----
-
-### Custom Command
-
-The `customCommand` function lets you execute any Valkey command as a raw list of arguments, **without input validation**. It's a flexible option when the standard Glide API doesn't cover a specific command.
-
-You can use it whenever you're unsure of the dedicated method or want to quickly run a command directly.
-
-**Example:**
-
-```java
-String[] command = { "SET", "key", "value" };
-glideClient.customCommand(command).get();
-```
-
-This sends the raw `SET key value` command to Valkey.
-
----
-
-### Routing in Cluster Mode
-
-Routing allows you to manually control which node(s) in the cluster a command is sent to.
-
-**Note**: Routing key-based commands is generally not necessary or recommended, as Glide already routes them automatically based on the key’s hash slot.
-
-There are two types of routing:
-- Single-node routing: targets one specific node (e.g., a random node, replica, or node by address).
-- Multi-node routing: broadcasts the command to multiple nodes (e.g., all nodes or all primaries).
-
-**Available Routing Options**:
-
-```java
-// Multi-Node Routes
-import static glide.api.models.configuration.RequestRoutingConfiguration.SimpleMultiNodeRoute.ALL_NODES;
-import static glide.api.models.configuration.RequestRoutingConfiguration.SimpleMultiNodeRoute.ALL_PRIMARIES;
-
-// Single-Node Routes
-import static glide.api.models.configuration.RequestRoutingConfiguration.SimpleSingleNodeRoute.RANDOM;
-
-// Slot-based Routing
-import glide.api.models.configuration.RequestRoutingConfiguration.SlotIdRoute;    // by slot number + SlotType (PRIMARY / REPLICA)
-import glide.api.models.configuration.RequestRoutingConfiguration.SlotKeyRoute;   // by key + SlotType
-import glide.api.models.configuration.RequestRoutingConfiguration.ByAddressRoute; // by host + port
-
-// SlotType Enum
-import static glide.api.models.configuration.RequestRoutingConfiguration.SlotType.PRIMARY;
-import static glide.api.models.configuration.RequestRoutingConfiguration.SlotType.REPLICA;
-```
-
-**Reading Routing Results**
-
-The way you access the response depends on the routing type you used:
-
-```java
-String message = "GLIDE";
-
-// Route to a single random node
-String singlePayload = clusterClient.echo(message, RANDOM).get().getSingleValue();
-assertEquals(message, singlePayload);
-
-// Route to all nodes
-Map<String, String> multiPayload = clusterClient.echo(message, ALL_NODES).get().getMultiValue();
-multiPayload.forEach((key, value) -> assertEquals(message, value));
-
-```
+| Command | Jedis | Valkey Glide |
+|---------|---------|--------------|
+| **Connection** |
+| Connect | `new Jedis("host", port)` | `GlideClient.createClient(config).get()` |
+| Cluster | `new JedisCluster(jedisClusterNodes)` | `GlideClusterClient.createClient(config).get()` |
+| Auth | `jedis.auth("pass")` | `client.updateConnectionPassword("pass", true).get()` |
+| Select DB | `jedis.select(1)` | `client.select(1).get()` |
+| **Strings** |
+| SET | `jedis.set("key", "val")` | `client.set("key", "val")` |
+| GET | `jedis.get("key")` | `client.get("key").get()` |
+| SETEX | `jedis.setex("key", 10, "val")` | `client.set("key", "val", 10)` |
+| SETNX | `jedis.setnx("key", "val")` | `client.set("key", "val", "NX").get()` |
+| MSET | `jedis.mset(map)` | `client.mset(map)` |
+| MGET | `jedis.mget("key1", "key2")` | `client.mget(new String[]{"key1", "key2"}).get()` |
+| INCR | `jedis.incr("counter")` | `client.incr("counter").get()` |
+| DECR | `jedis.decr("counter")` | `client.decr("counter").get()` |
+| INCRBY | `jedis.incrBy("counter", 5)` | `client.incrBy("counter", 5).get()` |
+| DECRBY | `jedis.decrBy("counter", 5)` | `client.decrBy("counter", 5).get()` |
+| APPEND | `jedis.append("key", "val")` | `client.append("key", "val").get()` |
+| GETRANGE | `jedis.getrange("key", 0, 3)` | `client.getRange("key", 0, 3).get()` |
+| SETRANGE | `jedis.setrange("key", 0, "val")` | `client.setRange("key", 0, "val").get()` |
+| **Keys** |
+| DEL | `jedis.del("key1", "key2")` | `client.del(new String[]{"key1", "key2"}).get()` |
+| EXISTS | `jedis.exists("key1", "key2")` | `client.exists(new String[]{"key1", "key2"}).get()` |
+| EXPIRE | `jedis.expire("key", 10)` | `client.expire("key", 10).get()` |
+| TTL | `jedis.ttl("key")` | `client.ttl("key").get()` |
+| KEYS | `jedis.keys("pattern")` | `client.keys("pattern").get()` |
+| SCAN | `jedis.scan(cursor)` | `client.scan(cursor).get()` |
+| RENAME | `jedis.rename("old", "new")` | `client.rename("old", "new").get()` |
+| RENAMENX | `jedis.renamenx("old", "new")` | `client.renameNx("old", "new").get()` |
+| **Hashes** |
+| HSET | `jedis.hset("hash", map)` | `client.hset("hash", map).get()` |
+| HGET | `jedis.hget("hash", "field")` | `client.hget("hash", "field").get()` |
+| HMSET | `jedis.hmset("hash", map)` | `client.hset("hash", map).get()` |
+| HMGET | `jedis.hmget("hash", "f1", "f2")` | `client.hmget("hash", new String[]{"f1", "f2"}).get()` |
+| HGETALL | `jedis.hgetAll("hash")` | `client.hgetall("hash").get()` |
+| HDEL | `jedis.hdel("hash", "f1", "f2")` | `client.hdel("hash", new String[]{"f1", "f2"}).get()` |
+| HEXISTS | `jedis.hexists("hash", "field")` | `client.hexists("hash", "field").get()` |
+| **Lists** |
+| LPUSH | `jedis.lpush("list", "a", "b")` | `client.lpush("list", new String[]{"a", "b"}).get()` |
+| RPUSH | `jedis.rpush("list", "a", "b")` | `client.rpush("list", new String[]{"a", "b"}).get()` |
+| LPOP | `jedis.lpop("list")` | `client.lpop("list").get()` |
+| RPOP | `jedis.rpop("list")` | `client.rpop("list").get()` |
+| LRANGE | `jedis.lrange("list", 0, -1)` | `client.lrange("list", 0, -1).get()` |
+| **Sets** |
+| SADD | `jedis.sadd("set", "a", "b")` | `client.sadd("set", new String[]{"a", "b"}).get()` |
+| SMEMBERS | `jedis.smembers("set")` | `client.smembers("set").get()` |
+| SREM | `jedis.srem("set", "a", "b")` | `client.srem("set", new String[]{"a", "b"}).get()` |
+| SISMEMBER | `jedis.sismember("set", "a")` | `client.sismember("set", "a").get()` |
+| **Sorted Sets** |
+| ZADD | `jedis.zadd("zset", 1, "a", 2, "b")` | `client.zadd("zset", scoreMembers).get()` |
+| ZRANGE | `jedis.zrange("zset", 0, -1)` | `client.zrange("zset", 0, -1).get()` |
+| ZRANGE with scores | `jedis.zrangeWithScores("zset", 0, -1)` | `client.zrange("zset", 0, -1, "WITHSCORES").get()` |
+| ZREM | `jedis.zrem("zset", "a", "b")` | `client.zrem("zset", new String[]{"a", "b"}).get()` |
+| ZSCORE | `jedis.zscore("zset", "a")` | `client.zscore("zset", "a").get()` |
+| ZRANK | `jedis.zrank("zset", "a")` | `client.zrank("zset", "a").get()` |
+| ZREVRANK | `jedis.zrevrank("zset", "a")` | `client.zrevrank("zset", "a").get()` |
+| **Transactions** |
+| MULTI/EXEC | `jedis.multi().set("k", "v").exec()` | `client.exec(new Transaction().set("k", "v")).get()` |
+| **Lua Scripts** |
+| EVAL | `jedis.eval(script, numKeys, keys, args)` | `client.invokeScript(new Script(script), options).get()` |
+| EVALSHA | `jedis.evalsha(sha, numKeys, keys, args)` | `client.invokeScript(new Script(script), options).get()` |
+| **Custom Commands** |
+| Raw Command | `jedis.sendCommand(Command.SET, "key", "value")` | `client.customCommand(new String[]{"SET", "key", "value"}).get()` |
