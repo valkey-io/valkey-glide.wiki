@@ -23,10 +23,10 @@
 | mget                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | get                      | Done             | Done             | Done             | Done             | Done             | Not started      |
 | hset                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| sadd                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| srem                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| smembers                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| scard                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| sadd                     | Done             | Done             | Done             | Done             | Done             | Not started      |
+| srem                     | Done             | Done             | Done             | Done             | Done             | Not started      |
+| smembers                 | Done             | Done             | Done             | Done             | Done             | Not started      |
+| scard                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | hmset                    | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | exists                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | command                  | N/A              | N/A              | N/A              | N/A              | N/A              | N/A              |
@@ -119,10 +119,10 @@
 | zpopmin                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pfcount                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | wait                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| spop                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| spop                     | Done             | Done             | Done             | Done             | Done             | Not started      |
 | restore                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | hvals                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| sinter                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| sinter                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | xtrim                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrank                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zinterstore              | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -139,7 +139,7 @@
 | pubsub numsub            | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pubsub shardchannels     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pubsub shardnumsub       | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| sunion                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| sunion                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | zunionstore              | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | lset                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xclaim                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -159,7 +159,7 @@
 | xlen                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xpending                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | discard                  | API not required | API not required | API not required | API not required | API not required | API not required      |
-| sunionstore              | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| sunionstore              | Done             | Done             | Done             | Done             | Done             | Not started      |
 | xrevrange                | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | bzpopmin                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | rpushx                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -168,15 +168,15 @@
 | zrangebylex              | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | getbit                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | msetnx                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| sdiff                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| sdiff                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | setrange                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| sinterstore              | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| sinterstore              | Done             | Done             | Done             | Done             | Done             | Not started      |
 | zpopmax                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | georadius_ro             | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
 | georadius                | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
 | pfmerge                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | bitcount                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| sdiffstore               | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| sdiffstore               | Done             | Done             | Done             | Done             | Done             | Not started      |
 | touch                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | smismember               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zremrangebylex           | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -235,7 +235,7 @@
 | blmpop                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | brpoplpush               | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | lmove                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| sintercard               | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| sintercard               | Done             | Done             | Done             | Done             | Done             | Not started      |
 | getdel                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | getex                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | quit                     | API not required | API not required | API not required | API not required | API not required | API not required |
