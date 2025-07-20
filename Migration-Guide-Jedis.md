@@ -166,7 +166,6 @@ GlideClientConfiguration configWithOptions = GlideClientConfiguration.builder()
     .credentials(ServerCredentials.builder()
         .password("password")
         .build())
-    .database(0)
     .build();
 
 GlideClient clientWithOptions = GlideClient.createClient(configWithOptions).get();
@@ -228,6 +227,7 @@ GlideClusterClientConfiguration configWithOptions = GlideClusterClientConfigurat
         .host("127.0.0.1")
         .port(7001)
         .build())
+    .useTLS(True)
     .credentials(ServerCredentials.builder()
         .password("password")
         .build())
@@ -250,14 +250,12 @@ The table below compares **Jedis constructors** with **Glide configuration param
 | `timeout: int` | `requestTimeout(timeout)` |
 | `password: String` | `credentials(ServerCredentials.builder().password(password).build())` |
 | `user: String` | `credentials(ServerCredentials.builder().username(user).build())` |
-| `db: int` | `database(db)` |
+| `db: int` | Use `client.select(db)` after connection |
 | `ssl: boolean` | `useTLS(true)` |
-| `JedisPoolConfig poolConfig` | Not needed, handled internally |
-| `maxAttempts: int` | `advancedConfiguration.maxRetries(maxAttempts)` |
-| `clientName: String` | Not directly supported |
-| `Set<HostAndPort> clusterNodes` | Multiple `.address()` calls |
-| `Duration topologyRefreshPeriod` | Not directly supported, handled internally |
-| `Duration maxTotalRetriesDuration` | Not directly supported, handled internally |
+| `maxAttempts: int` | `connectionBackoff(ConnectionBackoffStrategy.builder().numberOfRetries(maxAttempts).build())` |
+| `clientName: String` | `clientName(String)` |
+| `readFrom: ReadFrom` | `readFrom(ReadFrom.REPLICA)` / `readFrom(ReadFrom.PREFER_REPLICA)` / `readFrom(ReadFrom.AZ_AFFINITY)` / `readFrom(ReadFrom.AZ_AFFINITY_REPLICAS_AND_PRIMARY)` [Read about AZ affinity](https://valkey.io/blog/az-affinity-strategy/) |
+| `lazyConnect: boolean` | Not supported yet |
 
 **Advanced configuration**
 
@@ -296,18 +294,20 @@ Below is a [comprehensive list](#command-comparison-chart) of common Redis comma
 **NOTE**: **Glide** uses asynchronous execution, so most commands return a `CompletableFuture<T>`. Use `.get()` to retrieve the result.
 
 ### Alphabetical Command Reference
-||||||
+
+|  |  |  | | |
 |-------------------|----------------------------------|------------------------|----------------------------|--------------------------|
 | [APPEND](#append) | [GETRANGE](#getrange-setrange) | [LPUSH](#lpush-rpush) | [RENAME](#rename-renamenx) | [SREM](#srem-sismember) |
 | [AUTH](#auth) | [HDEL](#hdel-hexists) | [LRANGE](#lrange) | [RENAMENX](#rename-renamenx) | [TTL](#expire-ttl) |
-| [Custom Commands](#custom-commands) | [HEXISTS](#hdel-hexists) | [MGET](#mset-mget-multiple-setget) | [RPOP](#lpop-rpop) | [ZADD](#zadd-zrange) |
-| [DECR](#incr-decr) | [HGET](#hset-hget) | [MSET](#mset-mget-multiple-setget) | [RPUSH](#lpush-rpush) | [ZRANGE](#zadd-zrange) |
-| [DECRBY](#incrby-decrby) | [HGETALL](#hgetall) | [MULTI/EXEC](#transactions-multi-exec) | [SADD](#sadd-smembers) | [ZRANK](#zrank-zrevrank) |
-| [DEL](#del-delete) | [HMGET](#hmset-hmget) | [SCAN](#keys-scan) | [SETEX](#setex-set-with-expiry) | [ZREM](#zrem-zscore) |
-| [EVAL / EVALSHA](#eval-evalsha) | [HMSET](#hmset-hmget) | [SET](#set-get) | [SETRANGE](#getrange-setrange) | [ZREVRANK](#zrank-zrevrank) |
-| [EXISTS](#exists) | [HSET](#hset-hget) | [SETNX](#setnx-set-if-not-exists) | [SISMEMBER](#srem-sismember) | [ZSCORE](#zrem-zscore) |
-| [EXPIRE & TTL](#expire-ttl) | [INCR](#incr-decr) | [KEYS](#keys-scan) | [SMEMBERS](#sadd-smembers) | |
-| [GET](#set-get) | [INCRBY](#incrby-decrby) | | [LPOP](#lpop-rpop) | |
+| [CLOSE](#close-disconnect) | [HEXISTS](#hdel-hexists) | [MGET](#mset-mget-multiple-setget) | [RPOP](#lpop-rpop) | [ZADD](#zadd-zrange) |
+| [Custom Commands](#custom-commands) | [HGET](#hset-hget) | [MSET](#mset-mget-multiple-setget) | [RPUSH](#lpush-rpush) | [ZRANGE](#zadd-zrange) |
+| [DECR](#incr-decr) | [HGETALL](#hgetall) | [MULTI/EXEC](#transactions-multi-exec) | [SADD](#sadd-smembers) | [ZRANK](#zrank-zrevrank) |
+| [DECRBY](#incrby-decrby) | [HMGET](#hmset-hmget) | [SCAN](#keys-scan) | [SETEX](#setex-set-with-expiry) | [ZREM](#zrem-zscore) |
+| [DEL](#del-delete) | [HMSET](#hmset-hmget) | [SET](#set-get) | [SETRANGE](#getrange-setrange) | [ZREVRANK](#zrank-zrevrank) |
+| [EVAL / EVALSHA](#eval-evalsha) | [HSET](#hset-hget) | [SETNX](#setnx-set-if-not-exists) | [SISMEMBER](#srem-sismember) | [ZSCORE](#zrem-zscore) |
+| [EXISTS](#exists) | [INCR](#incr-decr) | [KEYS](#keys-scan) | [SMEMBERS](#sadd-smembers) | |
+| [EXPIRE & TTL](#expire-ttl) | [INCRBY](#incrby-decrby) | | [LPOP](#lpop-rpop) | |
+| [GET](#set-get) | | | | |
 
 ### String Operations
 
@@ -1167,6 +1167,35 @@ System.out.println(rawResult); // OK
 ```
 </details>
 
+### Connection Management
+
+<a id="close-disconnect"></a>
+<details>
+<summary><b style="font-size:18px;">Close / Disconnect</b></summary>
+
+Properly closing connections is important to free up resources and avoid connection leaks.
+- In **Jedis**, you need to close both standalone and cluster clients separately.
+- In **Glide**, you only need to call `close()` on the client.
+
+**Jedis**
+```java
+// Close standalone connection
+jedis.close();
+
+// Close cluster connection
+cluster.close();
+
+// For connection pools
+jedisPool.close();
+```
+
+**Glide**
+```java
+// Close client (works for both standalone and cluster)
+client.close();
+```
+</details>
+
 ## Command Comparison Chart
 
 Below is a comprehensive chart comparing common Redis commands between Jedis and Valkey Glide:
@@ -1235,3 +1264,5 @@ Below is a comprehensive chart comparing common Redis commands between Jedis and
 | EVALSHA | `jedis.evalsha(sha, numKeys, keys, args)` | `client.invokeScript(new Script(script), options).get()` |
 | **Custom Commands** |
 | Raw Command | `jedis.sendCommand(Command.SET, "key", "value")` | `client.customCommand(new String[]{"SET", "key", "value"}).get()` |
+| **Connection Management** |
+| Close | `jedis.close(); cluster.close();` | `client.close()` |
