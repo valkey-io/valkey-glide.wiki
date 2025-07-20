@@ -144,8 +144,12 @@ jedisWithOptions.select(0);
 ```java
 import glide.api.GlideClient;
 import glide.api.models.configuration.GlideClientConfiguration;
+import glide.api.models.configuration.AdvancedGlideClientConfiguration;
 import glide.api.models.configuration.NodeAddress;
 import glide.api.models.configuration.ServerCredentials;
+import glide.api.models.configuration.ReadFrom;
+import glide.api.models.configuration.BackoffStrategy;
+import glide.api.models.configuration.TlsAdvancedConfiguration;
 
 // Simple connection
 GlideClientConfiguration config = GlideClientConfiguration.builder()
@@ -163,8 +167,24 @@ GlideClientConfiguration configWithOptions = GlideClientConfiguration.builder()
         .host("localhost")
         .port(6379)
         .build())
+    .useTLS(true)
     .credentials(ServerCredentials.builder()
+        .username("user")
         .password("password")
+        .build())
+    .readFrom(ReadFrom.AZ_AFFINITY) 
+    .requestTimeout(2000)
+    .reconnectStrategy(BackoffStrategy.builder()
+        .numOfRetries(5)
+        .factor(2)
+        .exponentBase(2)
+        .jitterPercent(10)
+        .build())
+    .advancedConfiguration(AdvancedGlideClientConfiguration.builder()
+        .connectionTimeout(5000)
+        .tlsAdvancedConfiguration(TlsAdvancedConfiguration.builder()
+            .useInsecureTLS(false)
+            .build())
         .build())
     .build();
 
@@ -200,8 +220,12 @@ JedisCluster clusterWithOptions = new JedisCluster(jedisClusterNodes, 2000, 2000
 ```java
 import glide.api.GlideClusterClient;
 import glide.api.models.configuration.GlideClusterClientConfiguration;
+import glide.api.models.configuration.AdvancedGlideClusterClientConfiguration;
 import glide.api.models.configuration.NodeAddress;
 import glide.api.models.configuration.ServerCredentials;
+import glide.api.models.configuration.ReadFrom;
+import glide.api.models.configuration.BackoffStrategy;
+import glide.api.models.configuration.TlsAdvancedConfiguration;
 
 // Simple cluster connection
 GlideClusterClientConfiguration config = GlideClusterClientConfiguration.builder()
@@ -227,9 +251,24 @@ GlideClusterClientConfiguration configWithOptions = GlideClusterClientConfigurat
         .host("127.0.0.1")
         .port(7001)
         .build())
-    .useTLS(True)
+    .useTLS(true)
     .credentials(ServerCredentials.builder()
+        .username("user")
         .password("password")
+        .build())
+    .readFrom(ReadFrom.AZ_AFFINITY) 
+    .requestTimeout(2000)
+    .reconnectStrategy(BackoffStrategy.builder()
+        .numOfRetries(5)
+        .factor(2)
+        .exponentBase(2)
+        .jitterPercent(10)
+        .build())
+    .advancedConfiguration(AdvancedGlideClientConfiguration.builder()
+        .connectionTimeout(5000)
+        .tlsAdvancedConfiguration(TlsAdvancedConfiguration.builder()
+            .useInsecureTLS(false)
+            .build())
         .build())
     .build();
 
