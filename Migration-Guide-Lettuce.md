@@ -149,8 +149,12 @@ RedisCommands<String, String> syncCommandsWithOptions = connectionWithOptions.sy
 ```java
 import glide.api.GlideClient;
 import glide.api.models.configuration.GlideClientConfiguration;
+import glide.api.models.configuration.AdvancedGlideClientConfiguration;
 import glide.api.models.configuration.NodeAddress;
 import glide.api.models.configuration.ServerCredentials;
+import glide.api.models.configuration.ReadFrom;
+import glide.api.models.configuration.BackoffStrategy;
+import glide.api.models.configuration.TlsAdvancedConfiguration;
 
 // Simple connection
 GlideClientConfiguration config = GlideClientConfiguration.builder()
@@ -168,10 +172,25 @@ GlideClientConfiguration configWithOptions = GlideClientConfiguration.builder()
         .host("localhost")
         .port(6379)
         .build())
+    .useTLS(true)
     .credentials(ServerCredentials.builder()
+        .username("user")
         .password("password")
         .build())
-    .database(2)
+    .readFrom(ReadFrom.AZ_AFFINITY) 
+    .requestTimeout(2000)
+    .reconnectStrategy(BackoffStrategy.builder()
+        .numOfRetries(5)
+        .factor(2)
+        .exponentBase(2)
+        .jitterPercent(10)
+        .build())
+    .advancedConfiguration(AdvancedGlideClientConfiguration.builder()
+        .connectionTimeout(5000)
+        .tlsAdvancedConfiguration(TlsAdvancedConfiguration.builder()
+            .useInsecureTLS(false)
+            .build())
+        .build())
     .build();
 
 GlideClient clientWithOptions = GlideClient.createClient(configWithOptions).get();
@@ -207,8 +226,12 @@ RedisClusterClient clusterClientWithOptions = RedisClusterClient.create(redisUri
 ```java
 import glide.api.GlideClusterClient;
 import glide.api.models.configuration.GlideClusterClientConfiguration;
+import glide.api.models.configuration.AdvancedGlideClusterClientConfiguration;
 import glide.api.models.configuration.NodeAddress;
 import glide.api.models.configuration.ServerCredentials;
+import glide.api.models.configuration.ReadFrom;
+import glide.api.models.configuration.BackoffStrategy;
+import glide.api.models.configuration.TlsAdvancedConfiguration;
 
 // Simple connection
 GlideClusterClientConfiguration config = GlideClusterClientConfiguration.builder()
@@ -240,8 +263,24 @@ GlideClusterClientConfiguration configWithOptions = GlideClusterClientConfigurat
         .host("localhost")
         .port(7000)
         .build())
+    .useTLS(true)
     .credentials(ServerCredentials.builder()
+        .username("user")
         .password("password")
+        .build())
+    .readFrom(ReadFrom.AZ_AFFINITY) 
+    .requestTimeout(2000)
+    .reconnectStrategy(BackoffStrategy.builder()
+        .numOfRetries(5)
+        .factor(2)
+        .exponentBase(2)
+        .jitterPercent(10)
+        .build())
+    .advancedConfiguration(AdvancedGlideClientConfiguration.builder()
+        .connectionTimeout(5000)
+        .tlsAdvancedConfiguration(TlsAdvancedConfiguration.builder()
+            .useInsecureTLS(false)
+            .build())
         .build())
     .build();
 
@@ -260,13 +299,13 @@ The table below compares **Lettuce constructors** with **Glide configuration par
 | `RedisURI.create("redis://host:port")` | `GlideClientConfiguration.builder().address(NodeAddress.builder().host("host").port(port).build()).build()` |
 | `RedisURI.Builder.redis(host, port)` | `NodeAddress.builder().host(host).port(port).build()` |
 | `withPassword("password")` | `credentials(ServerCredentials.builder().password("password").build())` |
-| `withDatabase(2)` | `database(2)` |
+| `withUsername("username")` | `credentials(ServerCredentials.builder().username("username").build())` |
+| `withDatabase(2)` | - Use `client.select(db)` after connection |
 | `withSsl(true)` | `useTLS(true)` |
 | `withTimeout(Duration.ofMillis(500))` | `requestTimeout(500)` |
-| `setClientName("client-name")` | Not directly supported |
-| `setClientResources(clientResources)` | Not directly supported, handled internally |
-| `ClusterTopologyRefreshOptions` | Not directly supported, handled internally |
-| `ClusterClientOptions` | Not directly supported, handled internally |
+| `ReadFrom.REPLICA` | `readFrom(ReadFrom.REPLICA)` / `readFrom(ReadFrom.PREFER_REPLICA)` / `readFrom(ReadFrom.AZ_AFFINITY)` / `readFrom(ReadFrom.AZ_AFFINITY_REPLICAS_AND_PRIMARY)` [Read about AZ affinity](https://valkey.io/blog/az-affinity-strategy/) |
+| `SocketOptions.builder().connectTimeout()` | `connectionBackoff(ConnectionBackoffStrategy.builder().numberOfRetries(retries).build())` |
+| `lazyConnect: boolean` | Not suppoerted yet |
 
 **Advanced configuration**
 
@@ -308,14 +347,15 @@ Below is a [comprehensive list](#command-comparison-chart) of common Redis comma
 |-------------------|----------------------------------|------------------------|----------------------------|--------------------------|
 | [APPEND](#append) | [GETRANGE](#getrange-setrange) | [LPUSH](#lpush-rpush) | [RENAME](#rename-renamenx) | [SREM](#srem-sismember) |
 | [AUTH](#auth) | [HDEL](#hdel-hexists) | [LRANGE](#lrange) | [RENAMENX](#rename-renamenx) | [TTL](#expire-ttl) |
-| [Custom Commands](#custom-commands) | [HEXISTS](#hdel-hexists) | [MGET](#mset-mget-multiple-setget) | [RPOP](#lpop-rpop) | [ZADD](#zadd-zrange) |
-| [DECR](#incr-decr) | [HGET](#hset-hget) | [MSET](#mset-mget-multiple-setget) | [RPUSH](#lpush-rpush) | [ZRANGE](#zadd-zrange) |
-| [DECRBY](#incrby-decrby) | [HGETALL](#hgetall) | [MULTI/EXEC](#transactions-multi-exec) | [SADD](#sadd-smembers) | [ZRANK](#zrank-zrevrank) |
-| [DEL](#del-delete) | [HMGET](#hmset-hmget) | [SCAN](#keys-scan) | [SETEX](#setex-set-with-expiry) | [ZREM](#zrem-zscore) |
-| [EVAL / EVALSHA](#eval-evalsha) | [HMSET](#hmset-hmget) | [SET](#set-get) | [SETRANGE](#getrange-setrange) | [ZREVRANK](#zrank-zrevrank) |
-| [EXISTS](#exists) | [HSET](#hset-hget) | [SETNX](#setnx-set-if-not-exists) | [SISMEMBER](#srem-sismember) | [ZSCORE](#zrem-zscore) |
-| [EXPIRE & TTL](#expire-ttl) | [INCR](#incr-decr) | [KEYS](#keys-scan) | [SMEMBERS](#sadd-smembers) | |
-| [GET](#set-get) | [INCRBY](#incrby-decrby) | | [LPOP](#lpop-rpop) | |
+| [CLOSE](#close-disconnect) | [HEXISTS](#hdel-hexists) | [MGET](#mset-mget-multiple-setget) | [RPOP](#lpop-rpop) | [ZADD](#zadd-zrange) |
+| [Custom Commands](#custom-commands) | [HGET](#hset-hget) | [MSET](#mset-mget-multiple-setget) | [RPUSH](#lpush-rpush) | [ZRANGE](#zadd-zrange) |
+| [DECR](#incr-decr) | [HGETALL](#hgetall) | [MULTI/EXEC](#transactions-multi-exec) | [SADD](#sadd-smembers) | [ZRANK](#zrank-zrevrank) |
+| [DECRBY](#incrby-decrby) | [HMGET](#hmset-hmget) | [SCAN](#keys-scan) | [SETEX](#setex-set-with-expiry) | [ZREM](#zrem-zscore) |
+| [DEL](#del-delete) | [HMSET](#hmset-hmget) | [SET](#set-get) | [SETRANGE](#getrange-setrange) | [ZREVRANK](#zrank-zrevrank) |
+| [EVAL / EVALSHA](#eval-evalsha) | [HSET](#hset-hget) | [SETNX](#setnx-set-if-not-exists) | [SISMEMBER](#srem-sismember) | [ZSCORE](#zrem-zscore) |
+| [EXISTS](#exists) | [INCR](#incr-decr) | [KEYS](#keys-scan) | [SMEMBERS](#sadd-smembers) | |
+| [EXPIRE & TTL](#expire-ttl) | [INCRBY](#incrby-decrby) | | [LPOP](#lpop-rpop) | |
+| [GET](#set-get) | | | | |
 
 ### String Operations
 
@@ -1142,6 +1182,34 @@ System.out.println(rawResult); // "OK"
 ```
 </details>
 
+### Connection Management
+
+<a id="close-disconnect"></a>
+<details>
+<summary><b style="font-size:18px;">Close / Disconnect</b></summary>
+
+Properly closing connections is important to free up resources and avoid connection leaks.
+- In **Lettuce**, you need to close both the connection and shut down the client.
+- In **Glide**, you only need to call `close()` on the client.
+
+**Lettuce**
+```java
+// Close connection and shutdown client
+connection.close();
+client.shutdown();
+
+// For cluster connections
+clusterConnection.close();
+clusterClient.shutdown();
+```
+
+**Glide**
+```java
+// Close client (works for both standalone and cluster)
+client.close();
+```
+</details>
+
 ## Command Comparison Chart
 
 Below is a comprehensive chart comparing common Redis commands between Lettuce and Valkey Glide:
@@ -1210,3 +1278,5 @@ Below is a comprehensive chart comparing common Redis commands between Lettuce a
 | EVALSHA | `syncCommands.evalsha(sha, outputType, keys, args)` | `client.invokeScript(new Script(script), options)` |
 | **Custom Commands** |
 | Raw Command | `syncCommands.dispatch(commandType, output, args)` | `client.customCommand(new String[]{"CMD", "arg1", "arg2"})` |
+| **Connection Management** |
+| Close | `connection.close(); client.shutdown();` | `client.close()` |
