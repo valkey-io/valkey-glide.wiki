@@ -558,7 +558,18 @@ Valkey/Redis-OSS supports authentication mechanisms, enabling secure connections
 - **Password Authentication**: Clients authenticate using a predefined password.
 - **Access Control Lists (ACLs)**: Offers granular user permissions with individual passwords. For more information, refer to the [Valkey ACL documentation](https://valkey.io/topics/acl/).
 
-*Note: ACLs provide extensive control over permissions. For detailed insights, please visit the [Valkey ACL documentation](https://valkey.io/topics/acl/).*
+### ACL Permissions Requirements
+Valkey GLIDE's [connection](https://github.com/valkey-io/valkey-glide/blob/d3c7513026d0abf05d5d1951b05dba8a550e9b85/glide-core/redis-rs/redis/src/aio/mod.rs#L143) setup process automatically executes several Valkey commands that require specific ACL permissions.
+#### Commands Executed During Connection Setup:
+- SELECT (database selection, if db != 0) - `+select` or `+@keyspace`
+- CLIENT SETNAME (connection identification) - `+client|setname`
+- INFO (availability zone discovery, if enabled) - `+info`
+- CLIENT SETINFO (library metadata) - `+client|setinfo`
+- PubSub Resubscription (existing subscriptions) - `+@pubsub`
+
+*Note: Missing any of the required permissions above (when the associated feature is used) will result in a connection error.
+
+ACLs provide extensive control over permissions. For detailed insights, please visit the [Valkey ACL documentation](https://valkey.io/topics/acl/).*
 
 ### Integration with AWS and GCP Services
 
