@@ -561,11 +561,13 @@ Valkey/Redis-OSS supports authentication mechanisms, enabling secure connections
 ### ACL Permissions Requirements
 Valkey GLIDE's [connection](https://github.com/valkey-io/valkey-glide/blob/d3c7513026d0abf05d5d1951b05dba8a550e9b85/glide-core/redis-rs/redis/src/aio/mod.rs#L143) setup process automatically executes several Valkey commands that require specific ACL permissions.
 #### Commands Executed During Connection Setup:
-- SELECT (database selection, if db != 0) - `+select` or `+@keyspace`
-- CLIENT SETNAME (connection identification) - `+client|setname`
-- INFO (availability zone discovery, if enabled) - `+info`
+- HELLO (RESP3 protocol negotiation) - Basic auth permissions
+- AUTH (if credentials provided) - Valid username/password
 - CLIENT SETINFO (library metadata) - `+client|setinfo`
-- PubSub Resubscription (existing subscriptions) - `+@pubsub`
+- CLIENT SETNAME (connection identification, if client name set) - `+client|setname`
+- INFO (availability zone discovery, if AZ-aware replicas enabled) - `+info`
+- SELECT (database selection, if db != 0) - `+select` or `+@keyspace`
+- PubSub Resubscription (RESP3 and existing subscriptions) - `+@pubsub`
 
 *Note: Missing any of the required permissions above (when the associated feature is used) will result in a connection error.
 
