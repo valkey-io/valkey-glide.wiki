@@ -164,6 +164,26 @@ After completing the migration steps:
 ## Compatible Commands
 The following Commands are currently supported and are fully compatible[^1]
 
+| Method Name | Method Name | Method Name | Method Name |
+|-------------|-------------|-------------|-------------|
+| ExecuteAsync | CustomCommand | Exec | KeyMoveAsync |
+| KeyCopyAsync | KeyDeleteAsync | KeyUnlinkAsync | KeyExistsAsync |
+| KeyExpireAsync | KeyTimeToLiveAsync | KeyTypeAsync | KeyRenameAsync |
+| KeyRenameNXAsync | KeyPersistAsync | KeyDumpAsync | KeyRestoreAsync |
+| KeyRestoreDateTimeAsync | KeyTouchAsync | HashGetAsync | HashGetAllAsync |
+| HashSetAsync | HashDeleteAsync | HashExistsAsync | HashLengthAsync |
+| HashStringLengthAsync | HashValuesAsync | HashRandomFieldAsync | HashRandomFieldsAsync |
+| HashRandomFieldsWithValuesAsync | ListLeftPopAsync | ListLeftPushAsync | ListRightPushAsync |
+| ListRightPopAsync | ListLengthAsync | ListRemoveAsync | ListTrimAsync |
+| ListRangeAsync | Info | EchoAsync | PingAsync |
+| SetAddAsync | SetRemoveAsync | SetMembersAsync | SetLengthAsync |
+| SetIntersectionLengthAsync | SetPopAsync | SetUnionAsync | SetIntersectAsync |
+| SetDifferenceAsync | SetUnionStoreAsync | SetIntersectStoreAsync | SetDifferenceStoreAsync |
+| SortedSetAddAsync | SortedSetRemoveAsync | SortedSetLengthAsync | SortedSetCardAsync |
+| SortedSetCountAsync | SortedSetRangeByRankAsync | SortedSetRangeByRankWithScoresAsync | SortedSetRangeByScoreAsync |
+| SortedSetRangeByScoreWithScoresAsync | SortedSetRangeByValueAsync | StringSetAsync | StringGetAsync |
+| StringGetRangeAsync | StringSetRangeAsync | StringLengthAsync | StringAppendAsync |
+| StringDecrementAsync | StringIncrementAsync | | |
 
 ## Troubleshooting
 
