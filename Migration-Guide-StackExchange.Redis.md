@@ -211,4 +211,13 @@ Migrating from StackExchange.Redis to Valkey.Glide is designed to be a straightf
 
 The two-step migration process (package update + namespace change) should handle the majority of use cases with minimal code changes required.
 
+---
+## TODO:
+* Describe which parameters are removed from configuration options and from connection string. List which new parameters added.
+
+* SER automatically pipelines all async API, while GLIDE - don’t.
+
+* Exception handling - exception mapping SER <-> GLIDE. TBD - do we need to rename our exceptions and/or change namespace?
+
+---
 [^1]: `CommandFlags` values other than `CommandFlags.None` are not currently supported and will throw an error if used.
