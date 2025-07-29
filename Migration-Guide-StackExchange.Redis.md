@@ -1,12 +1,15 @@
-# Valkey Glide C# Migration Guide
+# Migration Guide: StackExchange.Redis to Valkey Glide C# Migration Guide
+
+# DRAFT
 
 ## Overview
 
 The Valkey.Glide C# library is designed to be generally compatible with the popular StackExchange.Redis library v2.8.58, making migration straightforward for developers. This guide will help you quickly transition your existing Redis applications to use Valkey with minimal code changes.
 
-Valkey.Glide maintains similar APIs and patterns to StackExchange.Redis, ensuring that your existing Redis knowledge and code patterns remain largely applicable. The primary differences lie in the namespace and package references rather than fundamental API changes.
+Valkey.Glide maintains similar APIs and patterns to StackExchange.Redis, ensuring that your existing Redis knowledge and code patterns remain largely applicable. The primary differences lie in the namespace and package references rather than fundamental API changes. There will be a small set of differences in the final GA release which will be documented.
 
-**Note:** Valkey.Glide C# wrapper is in a preview state and still has many features that remain to be implemented before GA. 
+> [!IMPORTANT]
+> Valkey.Glide C# wrapper is in a preview state and still has many features that remain to be implemented before GA. The guide currently references our anticipated state for the Preview release and will be updated again after the Preview release is officially out, and again after the GA release later this year.
 
 ## Migration Steps
 
@@ -14,7 +17,7 @@ Migrating from StackExchange.Redis to Valkey.Glide requires just two main steps:
 
 ### Step 1: Update Package References
 
-Remove the StackExchange.Redis NuGet package and add the Valkey.Glide package to your project.
+Remove the `StackExchange.Redis` NuGet package and add the `Valkey.Glide` package to your project.
 
 #### Using Package Manager Console:
 ```powershell
@@ -158,6 +161,10 @@ After completing the migration steps:
 3. **Test key application flows** to ensure Redis operations work as expected
 4. **Monitor performance** to confirm there are no unexpected changes
 
+## Compatible Commands
+The following Commands are currently supported and are fully compatible[^1]
+
+
 ## Troubleshooting
 
 ### Common Issues
@@ -177,3 +184,5 @@ After completing the migration steps:
 Migrating from StackExchange.Redis to Valkey.Glide is designed to be a straightforward process. The compatibility-focused design means you can leverage your existing Redis knowledge while benefiting from Valkey's improvements and features.
 
 The two-step migration process (package update + namespace change) should handle the majority of use cases with minimal code changes required.
+
+[^1]: `CommandFlags` values other than `CommandFlags.None` are not currently supported and will throw an error if used.
