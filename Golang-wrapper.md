@@ -600,6 +600,8 @@ In authenticated mode, you have the following options:
 
 To provide the necessary authentication credentials to the client, you can use the `ServerCredentials` struct.
 
+See the [General Concepts](https://github.com/valkey-io/valkey-glide/wiki/General-Concepts#acl-permissions-requirements) section for a detailed explanation about using ACLs with GLIDE.
+
 #### Example - Connecting with Username and Password to a Cluster
 
 ```go
