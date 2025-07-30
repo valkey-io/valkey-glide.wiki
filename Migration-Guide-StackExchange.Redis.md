@@ -1,4 +1,4 @@
-# Migration Guide: StackExchange.Redis to Valkey Glide C# Migration Guide
+# Migration Guide: StackExchange.Redis to Valkey Glide 
 
 # DRAFT
 
