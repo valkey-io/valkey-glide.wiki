@@ -6,11 +6,11 @@
 | Config set               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | Config rewrite           | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | Config resetstat         | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| incrby                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| incr                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| incrbyfloat              | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| decr                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| decrby                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| incrby                   | Done             | Done             | Done             | Done             | Done             | Not started      |
+| incr                     | Done             | Done             | Done             | Done             | Done             | Not started      |
+| incrbyfloat              | Done             | Done             | Done             | Done             | Done             | Not started      |
+| decr                     | Done             | Done             | Done             | Done             | Done             | Not started      |
+| decrby                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | del                      | Done             | Done             | Done             | Done             | Done             | Not started      |
 | select                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | client ID                | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -98,7 +98,7 @@
 | readwrite                | API not required | API not required | API not required | API not required | API not required | API not required |
 | zcount                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | time                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| append                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| append                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | rename                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | lindex                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | punsubscribe             | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -167,7 +167,7 @@
 | geoadd                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrangebylex              | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | getbit                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| msetnx                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| msetnx                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | sdiff                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | setrange                 | Done             | Done             | Done             | Done             | Done             | Not started      |
 | sinterstore              | Done             | Done             | Done             | Done             | Done             | Not started      |
@@ -226,7 +226,7 @@
 | zintercard               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zmpop                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | bzmpop                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| lcs                      | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| lcs                      | Done             | Done             | Done             | Done             | Done             | Not started      |
 | lolwut                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | expiretime               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pexpiretime              | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -236,8 +236,8 @@
 | brpoplpush               | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | lmove                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | sintercard               | Done             | Done             | Done             | Done             | Done             | Not started      |
-| getdel                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| getex                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| getdel                   | Done             | Done             | Done             | Done             | Done             | Not started      |
+| getex                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | quit                     | API not required | API not required | API not required | API not required | API not required | API not required |
 
 ### JSON Module
