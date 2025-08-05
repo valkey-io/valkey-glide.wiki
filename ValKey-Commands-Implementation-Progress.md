@@ -79,14 +79,14 @@
 | zremrangebyrank          | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | psetex                   | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | flushall                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| sscan                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| sscan                    | Done             | Done             | Done             | In Progress      | Done             | Not started      |
 | flushdb                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xadd                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | hlen                     | Done             | Done             | Done             | Done             | Done             | Not started      |
 | hsetnx                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrevrangebyscore         | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | watch                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| sismember                | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| sismember                | Done             | Done             | Done             | In Progress      | Done             | Not started      |
 | pttl                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zscore                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | dbsize                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -146,13 +146,13 @@
 | bitfield                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | getrange                 | Done             | Done             | Done             | Done             | Done             | Not started      |
 | randomkey                | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| srandmember              | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| srandmember              | Done             | Done             | Done             | In Progress      | Done             | Not started      |
 | dump                     | Done             | Done             | Done             | Done             | Done             | Not started      |
 | xinfo consumers          | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xinfo groups             | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xinfo stream             | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | setbit                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| smove                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| smove                    | Done             | Done             | Done             | In Progress      | Done             | Not started      |
 | xrange                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xdel                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | linsert                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -178,7 +178,7 @@
 | bitcount                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | sdiffstore               | Done             | Done             | Done             | Done             | Done             | Not started      |
 | touch                    | Done             | Done             | Done             | Done             | Done             | Not started      |
-| smismember               | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| smismember               | Done             | Done             | Done             | In Progress      | Done             | Not started      |
 | zremrangebylex           | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrevrangebylex           | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated        |
 | lpushx                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
