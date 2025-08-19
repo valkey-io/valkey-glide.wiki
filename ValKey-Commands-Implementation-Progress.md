@@ -63,7 +63,7 @@
 | script kill              | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | scan                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrangebyscore            | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
-| zremrangebyscore         | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zremrangebyscore         | Done             | Done             | Done             | Done             | Done             | Not started      |
 | setnx                    | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | bgsave                   | Not needed       | Not needed       | Not needed       | Not needed       | Not needed       | Not needed       |
 | setex                    | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
@@ -75,20 +75,20 @@
 | zcard                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | type                     | Done             | Done             | Done             | Done             | Done             | Not started      |
 | echo                     | Done             | Done             | Done             | Done             | Done             | Not started      |
-| brpop                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zremrangebyrank          | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| brpop                    | Done             | Done             | Done             | Done             | Done             | Not started      |
+| zremrangebyrank          | Done             | Done             | Done             | Done             | Done             | Not started      |
 | psetex                   | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | flushall                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| sscan                    | Done             | Done             | Done             | In Progress      | Done             | Not started      |
+| sscan                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | flushdb                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xadd                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | hlen                     | Done             | Done             | Done             | Done             | Done             | Not started      |
 | hsetnx                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrevrangebyscore         | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | watch                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| sismember                | Done             | Done             | Done             | In Progress      | Done             | Not started      |
+| sismember                | Done             | Done             | Done             | Done             | Done             | Not started      |
 | pttl                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zscore                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zscore                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | dbsize                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrevrange                | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | hscan                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -100,23 +100,23 @@
 | time                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | append                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | rename                   | Done             | Done             | Done             | Done             | Done             | Not started      |
-| lindex                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| lindex                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | punsubscribe             | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | persist                  | Done             | Done             | Done             | Done             | Done             | Not started      |
 | strlen                   | Done             | Done             | Done             | Done             | Done             | Not started      |
-| zincrby                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zincrby                  | Done             | Done             | Done             | Done             | Done             | Not started      |
 | xgroup create            | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xgroup createconsumer    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xgroup delconsumer       | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xgroup destroy           | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xgroup setid             | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | getset                   | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
-| blpop                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zscan                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| blpop                    | Done             | Done             | Done             | Done             | Done             | Not started      |
+| zscan                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | xreadgroup               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pfadd                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | renamenx                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zpopmin                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zpopmin                  | Done             | Done             | Done             | Done             | Done             | Not started      |
 | pfcount                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | wait                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | spop                     | Done             | Done             | Done             | Done             | Done             | Not started      |
@@ -124,8 +124,8 @@
 | hvals                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | sinter                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | xtrim                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zrank                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zinterstore              | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zrank                    | Done             | Done             | Done             | Done             | Done             | Not started      |
+| zinterstore              | Done             | Done             | Done             | Done             | Done             | Not started      |
 | xack                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | object encoding          | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | object freq              | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -133,36 +133,36 @@
 | object refcount          | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | spublish                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | ssubscribe               | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zrevrank                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zrevrank                 | Done             | Done             | Done             | Done             | Done             | Not started      |
 | pubsub channels          | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pubsub numpat            | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pubsub numsub            | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pubsub shardchannels     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pubsub shardnumsub       | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | sunion                   | Done             | Done             | Done             | Done             | Done             | Not started      |
-| zunionstore              | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| lset                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zunionstore              | Done             | Done             | Done             | Done             | Done             | Not started      |
+| lset                     | Done             | Done             | Done             | Done             | Done             | Not started      |
 | xclaim                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | bitfield                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | getrange                 | Done             | Done             | Done             | Done             | Done             | Not started      |
 | randomkey                | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| srandmember              | Done             | Done             | Done             | In Progress      | Done             | Not started      |
+| srandmember              | Done             | Done             | Done             | Done             | Done             | Not started      |
 | dump                     | Done             | Done             | Done             | Done             | Done             | Not started      |
 | xinfo consumers          | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xinfo groups             | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xinfo stream             | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | setbit                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| smove                    | Done             | Done             | Done             | In Progress      | Done             | Not started      |
+| smove                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | xrange                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xdel                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| linsert                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| linsert                  | Done             | Done             | Done             | Done             | Done             | Not started      |
 | xlen                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xpending                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | discard                  | API not required | API not required | API not required | API not required | API not required | API not required      |
 | sunionstore              | Done             | Done             | Done             | Done             | Done             | Not started      |
 | xrevrange                | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| bzpopmin                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| rpushx                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| bzpopmin                 | Done             | Done             | Done             | Done             | Done             | Not started      |
+| rpushx                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | sort                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | geoadd                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrangebylex              | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
@@ -171,23 +171,23 @@
 | sdiff                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | setrange                 | Done             | Done             | Done             | Done             | Done             | Not started      |
 | sinterstore              | Done             | Done             | Done             | Done             | Done             | Not started      |
-| zpopmax                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zpopmax                  | Done             | Done             | Done             | Done             | Done             | Not started      |
 | georadius_ro             | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
 | georadius                | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
 | pfmerge                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | bitcount                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | sdiffstore               | Done             | Done             | Done             | Done             | Done             | Not started      |
 | touch                    | Done             | Done             | Done             | Done             | Done             | Not started      |
-| smismember               | Done             | Done             | Done             | In Progress      | Done             | Not started      |
-| zremrangebylex           | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| smismember               | Done             | Done             | Done             | Done             | Done             | Not started      |
+| zremrangebylex           | Done             | Done             | Done             | Done             | Done             | Not started      |
 | zrevrangebylex           | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated        |
-| lpushx                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| lpushx                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | copy                     | Done             | Done             | Done             | Done             | Done             | Not started      |
 | hrandfield               | Done             | Done             | Done             | Done             | Done             | Not started      |
-| lpos                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| lpos                     | Done             | Done             | Done             | Done             | Done             | Not started      |
 | geopos                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xautoclaim               | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zmscore                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zmscore                  | Done             | Done             | Done             | Done             | Done             | Not started      |
 | bitop                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | lastsave                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | geosearch                | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -199,42 +199,42 @@
 | function load            | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | function restore         | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | function stats           | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zlexcount                | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zrandmember              | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zlexcount                | Done             | Done             | Done             | Done             | Done             | Not started      |
+| zrandmember              | Done             | Done             | Done             | Done             | Done             | Not started      |
 | replicaof                | API not required | API not required | API not required | API not required | API not required | API not required |
 | bitfield_ro              | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | fcall                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zdiffstore               | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zdiffstore               | Done             | Done             | Done             | Done             | Done             | Not started      |
 | move                     | Done             | Done             | Done             | Done             | Done             | Not started      |
 | geohash                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | bitpos                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | substr                   | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
-| zdiff                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zrangestore              | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zdiff                    | Done             | Done             | Done             | Done             | Done             | Not started      |
+| zrangestore              | Done             | Done             | Done             | Done             | Done             | Not started      |
 | geodist                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | georadiusbymember        | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
-| bzpopmax                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zinter                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| bzpopmax                 | Done             | Done             | Done             | Done             | Done             | Not started      |
+| zinter                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | georadiusbymember_ro     | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
 | sunsubscribe             | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zunion                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zunion                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | sortstore                | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | sort_ro                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | fcall_ro                 | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| lmpop                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| lmpop                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | geosearchstore           | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zintercard               | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| zmpop                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| bzmpop                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| zintercard               | Done             | Done             | Done             | Done             | Done             | Not started      |
+| zmpop                    | Done             | Done             | Done             | Done             | Done             | Not started      |
+| bzmpop                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | lcs                      | Done             | Done             | Done             | Done             | Done             | Not started      |
 | lolwut                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | expiretime               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pexpiretime              | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | hstrlen                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| blmove                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| blmpop                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| blmove                   | Done             | Done             | Done             | Done             | Done             | Not started      |
+| blmpop                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | brpoplpush               | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
-| lmove                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| lmove                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | sintercard               | Done             | Done             | Done             | Done             | Done             | Not started      |
 | getdel                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | getex                    | Done             | Done             | Done             | Done             | Done             | Not started      |
