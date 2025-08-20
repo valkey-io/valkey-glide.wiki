@@ -34,10 +34,10 @@
 | hget                     | Done             | Done             | Done             | Done             | Done             | Not started      |
 | hgetall                  | Done             | Done             | Done             | Done             | Done             | Not started      |
 | hdel                     | Done             | Done             | Done             | Done             | Done             | Not started      |
-| hmget                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| hmget                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | hexists                  | Done             | Done             | Done             | Done             | Done             | Not started      |
-| hincrby                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| hincrbyfloat             | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| hincrby                  | Done             | Done             | Done             | Done             | Done             | Not started      |
+| hincrbyfloat             | Done             | Done             | Done             | Done             | Done             | Not started      |
 | expire                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | pexpireat                | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pexpire                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
@@ -83,7 +83,7 @@
 | flushdb                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | xadd                     | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | hlen                     | Done             | Done             | Done             | Done             | Done             | Not started      |
-| hsetnx                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| hsetnx                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | zrevrangebyscore         | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
 | watch                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | sismember                | Done             | Done             | Done             | Done             | Done             | Not started      |
@@ -91,9 +91,9 @@
 | zscore                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | dbsize                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | zrevrange                | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
-| hscan                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| hscan                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | unwatch                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| hkeys                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| hkeys                    | Done             | Done             | Done             | Done             | Done             | Not started      |
 | xread                    | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | readwrite                | API not required | API not required | API not required | API not required | API not required | API not required |
 | zcount                   | Done             | Done             | Done             | Done             | Done             | Not started      |
@@ -230,7 +230,7 @@
 | lolwut                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | expiretime               | Done             | Done             | Done             | Not started      | Done             | Not started      |
 | pexpiretime              | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| hstrlen                  | Done             | Done             | Done             | Not started      | Done             | Not started      |
+| hstrlen                  | Done             | Done             | Done             | Done             | Done             | Not started      |
 | blmove                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | blmpop                   | Done             | Done             | Done             | Done             | Done             | Not started      |
 | brpoplpush               | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       | deprecated       |
