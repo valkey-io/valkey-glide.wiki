@@ -5,8 +5,12 @@ The schedule will be updated and can be followed here:
 ### Next meeting:
 Tuesday 26-08-2025 (15:00 UTC)
 ### Next agenda:
--
--
+- Rel 2.1 & Repository update (Yi-Pin, Meital)
+- C# client status (Joe)
+- Jedis compatibility layer (Prateek)
+- Enhanced documentation pilot site (Alex)
+- Valkey-Go, Valkey-Java discussions
+- Valkey-Glide-Ruby
 
 ## Past meetings:
 ### Tuesday 22-07-20025 (15:00 UTC)
