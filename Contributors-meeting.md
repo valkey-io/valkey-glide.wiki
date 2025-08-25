@@ -3,18 +3,32 @@
 Since the community is largely distributed, each round will take a different time to fit better to the different time-zones.
 The schedule will be updated and can be followed here:
 ### Next meeting:
-Tuesday 01-07-2025 (08:00 UTC)
+Tuesday 26-08-2025 (15:00 UTC)
 ### Next agenda:
+-
+-
+
+## Past meetings:
+### Tuesday 22-07-20025 (15:00 UTC)
+- GEM status 
+- C++ status and guidance on setting up a new repo with git submodules (Mort)
+- C# client status (Yi-Pin)
+- 2.1 planning (Asaf, Meital)
+- JNI FFI PoC results and repo split plans (Avi)
+- Go adoption and ideas to increase visibility (Joe)
+- PHP status (Asaf)
+
+### Tuesday 01-07-20025 (08:00 UTC)
 - Breaking the repository - (Avi)
 - C# APIs updates - align with StackExchange.Redis
 - Ruby client architectures - (Mohsen)
 
-## Past meetings:
 ### Tuesday 27-05-2025 (15:00 UTC)
 - CPP updates — (Mort)
 - Glide updates — (Meital)
 - Go updates — (Yi-Pin)
 - PHP demo — (Asaf)
+
 ### Tuesday 29-04-2025 (09:00 UTC).
 - Go updates — heading GA
 - C# updates — Easy migration API
