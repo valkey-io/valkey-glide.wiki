@@ -7,10 +7,9 @@ Tuesday 26-08-2025 (15:00 UTC)
 ### Next agenda:
 - Rel 2.1 & Repository update (Yi-Pin)
 - C# client status (Joe)
-- Jedis compatibility layer
-- Enhanced documentation pilot site (Alex)
+- Jedis compatibility layer 
+- New pilot Valkey-GLIDE documentation site (Alex)
 - Valkey-Go, Valkey-Java discussions
-- Ruby status
 
 ## Past meetings:
 ### Tuesday 22-07-20025 (15:00 UTC)
