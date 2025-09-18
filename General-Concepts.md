@@ -922,7 +922,7 @@ By leveraging GLIDE's dynamic password update capability, you ensure that your a
 ## AWS IAM Authentication with GLIDE (Coming in 2.2)
 GLIDE provides built-in support for AWS Identity and Access Management (IAM) authentication when connecting to Amazon ElastiCache and MemoryDB clusters. This feature automatically handles token generation and rotation, making it simple to maintain secure connections.
 
-### How It Works
+#### How It Works
 
 - GLIDE automatically generates temporary authentication tokens that are valid for 15 minutes
 - GLIDE refreshes the token every 5 minutes. On failure, it retries with exponential backoff and keeps using the last valid token until refreshed.
@@ -930,7 +930,7 @@ GLIDE provides built-in support for AWS Identity and Access Management (IAM) aut
 - GLIDE handles all token management and refresh operations behind the scenes
 - Have a manual option to refresh using `refreshIamToken` if needed.
 
-## Required Setup
+#### Required Setup
 1. AWS Credentials: Your application must run in an environment with AWS credentials available (such as an EC2 instance with an IAM role, or ECS task with a task role).
 
 2. Required Information:
@@ -940,7 +940,7 @@ GLIDE provides built-in support for AWS Identity and Access Management (IAM) aut
 - **region**: The AWS region where your cluster runs
 - **refreshIntervalSeconds (Optional)**: How often to refresh the token. Default is 300 seconds (5 minutes).
 
-### Node Example
+#### Node Example
 
 ```ts
 const client = await GlideClusterClient.createClient({
