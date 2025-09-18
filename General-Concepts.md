@@ -943,6 +943,7 @@ GLIDE provides built-in support for AWS Identity and Access Management (IAM) aut
 #### Node Example
 
 ```ts
+// Automatically regenerates the token every 5 mins
 const client = await GlideClusterClient.createClient({
   addresses: [{ host: "enpoint.example.com", port: 6379 }],
   credentials: {
@@ -951,10 +952,13 @@ const client = await GlideClusterClient.createClient({
       cluster_name: "clustername",
       service: ServiceType.Elasticache, // or ServiceType.MemoryDB
       region: "us-east-1",
-    //   refreshIntervalSeconds: 1000, // Optional, default is 300 seconds
+    //   refreshIntervalSeconds: 100, // Optional, default is 300 seconds
     }
   }
 });
+
+// You can manually refresh the token too
+await client.refreshIamToken();
 ```
 
 ## Using IAM Authentication with GLIDE for ElastiCache and MemoryDB
