@@ -162,34 +162,83 @@ After completing the migration steps:
 4. **Monitor performance** to confirm there are no unexpected changes
 
 ## Compatible Commands
-The following Commands are currently supported and are fully compatible[^1]
 
-| | | |
+The following commands are currently supported and grouped by command category <sup>#footnote-1</sup>.
+
+
+| Connection Management | | |
 |---|---|---|
-| ExecuteAsync | CustomCommand | Exec |
-| KeyMoveAsync | KeyCopyAsync | KeyDeleteAsync |
-| KeyUnlinkAsync | KeyExistsAsync | KeyExpireAsync |
-| KeyTimeToLiveAsync | KeyTypeAsync | KeyRenameAsync |
-| KeyRenameNXAsync | KeyPersistAsync | KeyDumpAsync |
-| KeyRestoreAsync | KeyRestoreDateTimeAsync | KeyTouchAsync |
+| ClientGetNameAsync | ClientIdAsync | |
+
+| Generic Commands — Base | | |
+|---|---|---|
+| KeyDeleteAsync | KeyUnlinkAsync | KeyExistsAsync |
+| KeyExpireAsync | KeyTimeToLiveAsync | KeyTypeAsync |
+| KeyRenameAsync | KeyRenameNXAsync | KeyPersistAsync |
+| KeyDumpAsync | KeyRestoreAsync | KeyRestoreDateTimeAsync |
+| KeyTouchAsync | KeyCopyAsync | |
+
+| Generic Commands — Standalone | | |
+|---|---|---|
+| CustomCommand | Exec | KeyMoveAsync |
+| KeyCopyAsync | | |
+
+| Generic Commands — Cluster | | |
+|---|---|---|
+| CustomCommand | Exec | |
+
+| Hash Commands | | |
+|---|---|---|
 | HashGetAsync | HashGetAllAsync | HashSetAsync |
-| HashDeleteAsync | HashExistsAsync | HashLengthAsync |
-| HashStringLengthAsync | HashValuesAsync | HashRandomFieldAsync |
-| HashRandomFieldsAsync | HashRandomFieldsWithValuesAsync | ListLeftPopAsync |
-| ListLeftPushAsync | ListRightPushAsync | ListRightPopAsync |
-| ListLengthAsync | ListRemoveAsync | ListTrimAsync |
-| ListRangeAsync | Info | EchoAsync |
-| PingAsync | SetAddAsync | SetRemoveAsync |
-| SetMembersAsync | SetLengthAsync | SetIntersectionLengthAsync |
-| SetPopAsync | SetUnionAsync | SetIntersectAsync |
-| SetDifferenceAsync | SetUnionStoreAsync | SetIntersectStoreAsync |
-| SetDifferenceStoreAsync | SortedSetAddAsync | SortedSetRemoveAsync |
-| SortedSetLengthAsync | SortedSetCardAsync | SortedSetCountAsync |
-| SortedSetRangeByRankAsync | SortedSetRangeByRankWithScoresAsync | SortedSetRangeByScoreAsync |
-| SortedSetRangeByScoreWithScoresAsync | SortedSetRangeByValueAsync | StringSetAsync |
-| StringGetAsync | StringGetRangeAsync | StringSetRangeAsync |
-| StringLengthAsync | StringAppendAsync | StringDecrementAsync |
-| StringIncrementAsync | | |
+| HashDeleteAsync | HashExistsAsync | HashIncrementAsync |
+| HashKeysAsync | HashLengthAsync | HashScanAsync |
+| HashScanNoValuesAsync | HashStringLengthAsync | HashValuesAsync |
+| HashRandomFieldAsync | HashRandomFieldsAsync | HashRandomFieldsWithValuesAsync |
+
+| List Commands | | |
+|---|---|---|
+| ListLeftPopAsync | ListLeftPushAsync | ListRightPushAsync |
+| ListRightPopAsync | ListLengthAsync | ListRemoveAsync |
+| ListTrimAsync | ListRangeAsync | ListGetByIndexAsync |
+| ListInsertAfterAsync | ListInsertBeforeAsync | ListMoveAsync |
+| ListPositionAsync | ListPositionsAsync | ListSetByIndexAsync |
+| ListBlockingLeftPopAsync | ListBlockingRightPopAsync | ListBlockingMoveAsync |
+| ListBlockingPopAsync | | |
+
+| Server Management | | |
+|---|---|---|
+| Info | EchoAsync | PingAsync |
+| SelectAsync | | |
+
+| Set Commands | | |
+|---|---|---|
+| SetAddAsync | SetRemoveAsync | SetMembersAsync |
+| SetLengthAsync | SetIntersectionLengthAsync | SetPopAsync |
+| SetUnionAsync | SetIntersectAsync | SetDifferenceAsync |
+| SetUnionStoreAsync | SetIntersectStoreAsync | SetDifferenceStoreAsync |
+| SetContainsAsync | SetRandomMemberAsync | SetRandomMembersAsync |
+| SetMoveAsync | SetScanAsync | |
+
+| Sorted Set Commands | | |
+|---|---|---|
+| SortedSetAddAsync | SortedSetRemoveAsync | SortedSetLengthAsync |
+| SortedSetCardAsync | SortedSetCountAsync | SortedSetRangeByRankAsync |
+| SortedSetRangeByRankWithScoresAsync | SortedSetRangeByScoreAsync | SortedSetRangeByScoreWithScoresAsync |
+| SortedSetRangeByValueAsync | SortedSetBlockingPopAsync | SortedSetCombineAsync |
+| SortedSetCombineWithScoresAsync | SortedSetCombineAndStoreAsync | SortedSetIncrementAsync |
+| SortedSetIntersectionLengthAsync | SortedSetLengthByValueAsync | SortedSetPopAsync |
+| SortedSetRandomMemberAsync | SortedSetRandomMembersAsync | SortedSetRandomMembersWithScoresAsync |
+| SortedSetRangeAndStoreAsync | SortedSetRankAsync | SortedSetRemoveRangeByValueAsync |
+| SortedSetRemoveRangeByRankAsync | SortedSetRemoveRangeByScoreAsync | SortedSetScanAsync |
+| SortedSetScoreAsync | SortedSetScoresAsync | |
+
+| String Commands | | |
+|---|---|---|
+| StringSetAsync | StringGetAsync | StringGetRangeAsync |
+| StringSetRangeAsync | StringLengthAsync | StringAppendAsync |
+| StringDecrementAsync | StringIncrementAsync | StringGetDeleteAsync |
+| StringGetSetExpiryAsync | StringLongestCommonSubsequenceAsync | StringLongestCommonSubsequenceLengthAsync |
+| StringLongestCommonSubsequenceWithMatchesAsync | | |
 
 ## Troubleshooting
 
@@ -220,4 +269,4 @@ The two-step migration process (package update + namespace change) should handle
 * Exception handling - exception mapping SER <-> GLIDE. TBD - do we need to rename our exceptions and/or change namespace?
 
 ---
-[^1]: `CommandFlags` values other than `CommandFlags.None` are not currently supported and will throw an error if used.
+<a name="footnote-1">1</a>: `CommandFlags` values other than `CommandFlags.None` are not currently supported and will throw an error if used.
