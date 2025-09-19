@@ -919,40 +919,43 @@ credentials = ServerCredentials(
 
 By leveraging GLIDE's dynamic password update capability, you ensure that your applications maintain secure and uninterrupted connections to Valkey, adhering to both internal security policies and best practices recommended by cloud service providers like AWS and GCP.
 
-## AWS IAM Authentication with GLIDE (Coming in 2.2)
-GLIDE provides built-in support for AWS Identity and Access Management (IAM) authentication when connecting to Amazon ElastiCache and MemoryDB clusters. This feature automatically handles token generation and rotation, making it simple to maintain secure connections.
+## **AWS IAM Authentication with GLIDE** (Coming in 2.2)
 
-#### How It Works
+GLIDE provides built-in support for **AWS Identity and Access Management (IAM) authentication** when connecting to **Amazon ElastiCache** and **MemoryDB** clusters. This feature automatically handles **token generation** and **rotation**, making it simple to maintain **secure connections**.
 
-- GLIDE automatically generates temporary authentication tokens that are valid for 15 minutes
-- GLIDE refreshes the token every 5 minutes. On failure, it retries with exponential backoff and keeps using the last valid token until refreshed.
-- Each connection remains valid for up to 12 hours before requiring re-authentication
-- GLIDE handles all token management and refresh operations behind the scenes
-- Have a manual option to refresh using `refreshIamToken` if needed.
+#### **How It Works**
 
-#### Required Setup
-1. AWS Credentials: Your application must run in an environment with AWS credentials available (such as an EC2 instance with an IAM role, or ECS task with a task role).
+* GLIDE automatically generates **temporary authentication tokens** that are valid for **15 minutes**
+* GLIDE **refreshes the token every 5 minutes**. On failure, it retries with **exponential backoff** and keeps using the **last valid token** until refreshed
+* Each connection remains valid for up to **12 hours** before requiring **re-authentication**
+* GLIDE handles all **token management** and **refresh operations** behind the scenes
+* Manual option available via **`refreshIamToken`**
 
-2. Required Information:
-- **username**: Your ElastiCache/MemoryDB username
-- **cluster_name**: Your cluster's name
-- **service**: Either Elasticache or MemoryDB
-- **region**: The AWS region where your cluster runs
-- **refreshIntervalSeconds (Optional)**: How often to refresh the token. Default is 300 seconds (5 minutes).
+#### **Required Setup**
 
-#### Node Example
+1. **AWS Credentials**: Your application must run in an environment with AWS credentials available (such as an **EC2 instance with an IAM role**, or **ECS task with a task role**).
+
+2. **Required Information**:
+
+* **username**: Your ElastiCache/MemoryDB username
+* **cluster\_name**: Your cluster's name
+* **service**: Either **ElastiCache** or **MemoryDB**
+* **region**: The AWS region where your cluster runs
+* **refreshIntervalSeconds (Optional)**: How often to refresh the token. Default is **300 seconds (5 minutes)**
+
+#### **Node Example**
 
 ```ts
 // Automatically regenerates the token every 5 mins
 const client = await GlideClusterClient.createClient({
-  addresses: [{ host: "enpoint.example.com", port: 6379 }],
+  addresses: [{ host: "endpoint.example.com", port: 6379 }],
   credentials: {
     username: "username",
     iamConfig: {
       cluster_name: "clustername",
       service: ServiceType.Elasticache, // or ServiceType.MemoryDB
       region: "us-east-1",
-    //   refreshIntervalSeconds: 100, // Optional, default is 300 seconds
+      // refreshIntervalSeconds: 100, // Optional, default is 300 seconds
     }
   }
 });
