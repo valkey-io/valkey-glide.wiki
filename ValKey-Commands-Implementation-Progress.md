@@ -12,11 +12,11 @@
 | decr                     | Done             | Done             | Done             | Done             | Done             | Done      |
 | decrby                   | Done             | Done             | Done             | Done             | Done             | Done      |
 | del                      | Done             | Done             | Done             | Done             | Done             | Done      |
-| select                   | Done             | Done             | Done             | Not started      | Done             | Not started      |
-| client ID                | Done             | Done             | Done             | Not started      | Done             | Done      |
+| select                   | Done             | Done             | Done             | Done             | Done             | Not started      |
+| client ID                | Done             | Done             | Done             | Done             | Done             | Done      |
 | multi                    | Done             | Done             | Done             | Not started      | Done             | Done      |
 | exec                     | Done             | Done             | Done             | Not started      | Done             | Done      |
-| client getname           | Done             | Done             | Done             | Not started      | Done             | Done      |
+| client getname           | Done             | Done             | Done             | Done             | Done             | Done      |
 | auth                     | API not required | API not required | API not required | API not required | API not required | API not required |
 | set                      | Done             | Done             | Done             | Done (no opts)   | Done             | Done      |
 | mset                     | Done             | Done             | Done             | Done             | Done             | Done      |
