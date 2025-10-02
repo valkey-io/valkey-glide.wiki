@@ -2,7 +2,7 @@
 
 ## Overview
 
-The `cluster_manager.py` script is a utility for creating and managing Redis/Valkey clusters and standalone instances. It supports both standalone Redis configurations with replication and cluster mode configurations with multiple shards and replicas.
+The `cluster_manager.py` script is a utility for creating and managing Redis/Valkey clusters and standalone instances. It supports both standalone Redis configurations with replication and cluster mode configurations with multiple shards and replicas. The script is used primarily for development, testing, and performance evaluation purposes.
 
 ## Prerequisites
 
