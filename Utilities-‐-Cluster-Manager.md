@@ -13,7 +13,7 @@ The `cluster_manager.py` script is a utility for creating and managing Redis/Val
 ## Command Structure
 
 ```bash
-python valkey-glide/utils/cluster_manager.py [global_options] <action> [action_options]
+python utils/cluster_manager.py [global_options] <action> [action_options]
 ```
 
 ## Global Options
@@ -64,13 +64,13 @@ Shuts down running Redis/Valkey clusters or instances.
 
 #### Example 1: Basic Standalone Redis
 ```bash
-python valkey-glide/utils/cluster_manager.py start
+python utils/cluster_manager.py start
 ```
 Creates a standalone Redis instance with 1 replica on default host (127.0.0.1).
 
 #### Example 2: Standalone Redis with Custom Configuration
 ```bash
-python valkey-glide/utils/cluster_manager.py -H 192.168.1.100 --loglevel debug start \
+python utils/cluster_manager.py -H 192.168.1.100 --loglevel debug start \
   --replica-count 2 \
   --prefix my-redis \
   --folder-path /opt/redis-clusters
@@ -79,7 +79,7 @@ Creates a standalone Redis with 2 replicas, custom host, debug logging, and cust
 
 #### Example 3: Standalone Redis with Specific Ports
 ```bash
-python valkey-glide/utils/cluster_manager.py start \
+python utils/cluster_manager.py start \
   --replica-count 1 \
   --ports 6379 6380
 ```
@@ -87,13 +87,13 @@ Creates a standalone Redis with 1 replica using specific ports 6379 (primary) an
 
 #### Example 4: Basic Redis Cluster
 ```bash
-python valkey-glide/utils/cluster_manager.py start --cluster-mode
+python utils/cluster_manager.py start --cluster-mode
 ```
 Creates a Redis cluster with 3 shards, 1 replica per shard (6 total nodes).
 
 #### Example 5: Large Redis Cluster with Custom Configuration
 ```bash
-python valkey-glide/utils/cluster_manager.py start \
+python utils/cluster_manager.py start \
   --cluster-mode \
   --shard-count 5 \
   --replica-count 2 \
@@ -104,7 +104,7 @@ Creates a Redis cluster with 5 shards, 2 replicas per shard (15 total nodes).
 
 #### Example 6: Redis Cluster with Specific Ports
 ```bash
-python valkey-glide/utils/cluster_manager.py start \
+python utils/cluster_manager.py start \
   --cluster-mode \
   --shard-count 2 \
   --replica-count 1 \
@@ -114,7 +114,7 @@ Creates a Redis cluster with 2 shards, 1 replica each, using ports 7000-7003.
 
 #### Example 7: TLS-Enabled Cluster
 ```bash
-python valkey-glide/utils/cluster_manager.py --tls start \
+python utils/cluster_manager.py --tls start \
   --cluster-mode \
   --shard-count 3 \
   --replica-count 1
@@ -123,7 +123,7 @@ Creates a TLS-enabled Redis cluster with automatic certificate generation.
 
 #### Example 8: Redis with Custom Module
 ```bash
-python valkey-glide/utils/cluster_manager.py start \
+python utils/cluster_manager.py start \
   --load-module /path/to/module1.so \
   --load-module /path/to/module2.so \
   --replica-count 0
@@ -132,7 +132,7 @@ Creates a standalone Redis instance (no replicas) with custom modules loaded.
 
 #### Example 9: Authenticated Redis Cluster
 ```bash
-python valkey-glide/utils/cluster_manager.py --auth mypassword start \
+python utils/cluster_manager.py --auth mypassword start \
   --cluster-mode \
   --shard-count 2 \
   --replica-count 1
@@ -143,13 +143,13 @@ Creates an authenticated Redis cluster.
 
 #### Example 1: Stop Specific Cluster
 ```bash
-python valkey-glide/utils/cluster_manager.py stop --cluster-folder /path/to/cluster-2024-01-15T10-30-45Z-abc123
+python utils/cluster_manager.py stop --cluster-folder /path/to/cluster-2024-01-15T10-30-45Z-abc123
 ```
 Stops a specific cluster by its folder path.
 
 #### Example 2: Stop All Clusters with Prefix
 ```bash
-python valkey-glide/utils/cluster_manager.py stop \
+python utils/cluster_manager.py stop \
   --prefix production-cluster \
   --folder-path /var/redis-clusters
 ```
@@ -157,7 +157,7 @@ Stops all clusters starting with "production-cluster" in the specified folder.
 
 #### Example 3: Stop Cluster and Keep Files
 ```bash
-python valkey-glide/utils/cluster_manager.py stop \
+python utils/cluster_manager.py stop \
   --cluster-folder /path/to/my-cluster \
   --keep-folder
 ```
@@ -165,27 +165,27 @@ Stops the cluster but preserves the cluster folder and log files.
 
 #### Example 4: Stop with Authentication
 ```bash
-python valkey-glide/utils/cluster_manager.py --auth mypassword stop \
+python utils/cluster_manager.py --auth mypassword stop \
   --cluster-folder /path/to/authenticated-cluster
 ```
 Stops an authenticated cluster.
 
 #### Example 5: Stop TLS Cluster
 ```bash
-python valkey-glide/utils/cluster_manager.py --tls stop \
+python utils/cluster_manager.py --tls stop \
   --cluster-folder /path/to/tls-cluster
 ```
 Stops a TLS-enabled cluster.
 
 #### Example 6: Stop by Process IDs
 ```bash
-python valkey-glide/utils/cluster_manager.py stop --pids 12345,12346,12347
+python utils/cluster_manager.py stop --pids 12345,12346,12347
 ```
 Stops Redis processes by their process IDs.
 
 #### Example 7: Stop All Test Clusters
 ```bash
-python valkey-glide/utils/cluster_manager.py stop \
+python utils/cluster_manager.py stop \
   --prefix test \
   --folder-path /tmp/test-clusters
 ```
@@ -238,14 +238,14 @@ For development and testing purposes, you can use shorter-lived clusters:
 
 ```bash
 # Start a test cluster
-python valkey-glide/utils/cluster_manager.py start \
+python utils/cluster_manager.py start \
   --prefix test \
   --cluster-mode \
   --shard-count 2 \
   --replica-count 0
 
 # Stop all test clusters
-python valkey-glide/utils/cluster_manager.py stop --prefix test
+python utils/cluster_manager.py stop --prefix test
 ```
 
 ## Common Use Cases
@@ -253,20 +253,20 @@ python valkey-glide/utils/cluster_manager.py stop --prefix test
 ### Integration Testing
 ```bash
 # Start cluster for tests
-CLUSTER_OUTPUT=$(python valkey-glide/utils/cluster_manager.py start --cluster-mode)
+CLUSTER_OUTPUT=$(python utils/cluster_manager.py start --cluster-mode)
 CLUSTER_FOLDER=$(echo "$CLUSTER_OUTPUT" | grep "CLUSTER_FOLDER=" | cut -d'=' -f2)
 
 # Run your tests here
 # ...
 
 # Clean up
-python valkey-glide/utils/cluster_manager.py stop --cluster-folder "$CLUSTER_FOLDER"
+python utils/cluster_manager.py stop --cluster-folder "$CLUSTER_FOLDER"
 ```
 
 ### Performance Testing
 ```bash
 # Large cluster for performance testing
-python valkey-glide/utils/cluster_manager.py start \
+python utils/cluster_manager.py start \
   --cluster-mode \
   --shard-count 10 \
   --replica-count 1 \
@@ -291,7 +291,7 @@ python valkey-glide/utils/cluster_manager.py start \
 
 Use debug logging for detailed information:
 ```bash
-python valkey-glide/utils/cluster_manager.py --loglevel debug start --cluster-mode
+python utils/cluster_manager.py --loglevel debug start --cluster-mode
 ```
 
 ## Notes
