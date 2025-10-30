@@ -935,7 +935,11 @@ GLIDE provides built-in support for **AWS Identity and Access Management (IAM) a
 
 1. **AWS Credentials**: Your application must run in an environment with AWS credentials available (such as an **EC2 instance with an IAM role**, or **ECS task with a task role**).
 
-2. **Required Information**:
+2. **IAM Permissions**: Your IAM role or user must have the appropriate permissions to connect to ElastiCache or MemoryDB. For detailed information about required IAM policies and permissions, see:
+   * [ElastiCache IAM Authentication](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth-iam.html)
+   * [MemoryDB IAM Authentication](https://docs.aws.amazon.com/memorydb/latest/devguide/auth-iam.html)
+
+3. **Required Information**:
 
 * **username**: Your ElastiCache/MemoryDB username
 * **cluster\_name**: Your cluster's name
