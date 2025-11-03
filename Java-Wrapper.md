@@ -1126,9 +1126,11 @@ public class Main {
 
 Valkey GLIDE supports secure TLS connections to a data store.
 
-It's important to note that TLS support in Valkey GLIDE relies on [rusttls](https://github.com/rustls/rustls). Currently, Valkey GLIDE employs the default rustls settings with no option for customization.
+It's important to note that TLS support in Valkey GLIDE relies on [rustls](https://github.com/rustls/rustls). Currently, Valkey GLIDE employs the default rustls settings with no option for customization.
 
-#### Example - Connecting with TLS Mode Enabled to a Cluster
+#### Basic TLS Connection
+
+##### Example - Connecting with TLS Mode Enabled to a Cluster
 
 ```java
 import glide.api.GlideClusterClient;
@@ -1137,7 +1139,7 @@ import glide.api.models.configuration.NodeAddress;
 
 GlideClusterClientConfiguration config = GlideClusterClientConfiguration.builder()
     .address(NodeAddress.builder()
-        .host("adress.example.com")
+        .host("address.example.com")
         .port(6379)
         .build())
     .useTLS(true)
@@ -1146,7 +1148,7 @@ GlideClusterClientConfiguration config = GlideClusterClientConfiguration.builder
 GlideClusterClient client = GlideClusterClient.createClient(config).get();
 ```
 
-#### Example - Connecting with TLS Mode Enabled to a Standalone server
+##### Example - Connecting with TLS Mode Enabled to a Standalone server
 
 ```java
 import glide.api.GlideClient;
@@ -1163,6 +1165,199 @@ GlideClientConfiguration config = GlideClientConfiguration.builder()
 
 GlideClient client = GlideClient.createClient(config).get();
 ```
+
+#### TLS Advanced Configuration
+
+The `TlsAdvancedConfiguration` class provides advanced TLS settings for both standalone and cluster clients.
+
+##### Insecure TLS Mode
+
+Insecure TLS mode bypasses certificate verification. This is useful when connecting to servers using self-signed certificates or when DNS entries don't match certificate hostnames.
+
+**⚠️ Warning**: This setting is typically used in development or testing environments. **It is strongly discouraged in production**, as it introduces security risks such as man-in-the-middle attacks.
+
+###### Example - Connecting with Insecure TLS Mode
+
+```java
+import glide.api.GlideClusterClient;
+import glide.api.models.configuration.GlideClusterClientConfiguration;
+import glide.api.models.configuration.NodeAddress;
+import glide.api.models.configuration.TlsAdvancedConfiguration;
+import glide.api.models.configuration.AdvancedGlideClusterClientConfiguration;
+
+TlsAdvancedConfiguration tlsConfig = TlsAdvancedConfiguration.builder()
+    .useInsecureTLS(true)
+    .build();
+
+AdvancedGlideClusterClientConfiguration advancedConfig = 
+    AdvancedGlideClusterClientConfiguration.builder()
+        .tlsAdvancedConfiguration(tlsConfig)
+        .build();
+
+GlideClusterClientConfiguration config = GlideClusterClientConfiguration.builder()
+    .address(NodeAddress.builder()
+        .host("address.example.com")
+        .port(6379)
+        .build())
+    .useTLS(true)
+    .advancedConfiguration(advancedConfig)
+    .build();
+
+GlideClusterClient client = GlideClusterClient.createClient(config).get();
+```
+
+##### Custom Root Certificates
+
+You can provide custom root certificates for TLS connections. This is useful when connecting to servers with self-signed certificates or corporate certificate authorities.
+
+**Certificate Behavior:**
+- If `rootCertificates` is `null` (default), the system's default certificate trust store is used
+- If `rootCertificates` is an empty byte array, an error will be returned
+- Certificates must be in PEM format
+- Multiple certificates can be provided by concatenating them in PEM format
+
+###### Example - Connecting with Custom Root Certificate from File
+
+```java
+import glide.api.GlideClusterClient;
+import glide.api.models.configuration.GlideClusterClientConfiguration;
+import glide.api.models.configuration.NodeAddress;
+import glide.api.models.configuration.TlsAdvancedConfiguration;
+import glide.api.models.configuration.AdvancedGlideClusterClientConfiguration;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+// Read certificate file
+byte[] rootCert = Files.readAllBytes(Paths.get("/path/to/ca-cert.pem"));
+
+TlsAdvancedConfiguration tlsConfig = TlsAdvancedConfiguration.builder()
+    .rootCertificates(rootCert)
+    .build();
+
+AdvancedGlideClusterClientConfiguration advancedConfig = 
+    AdvancedGlideClusterClientConfiguration.builder()
+        .tlsAdvancedConfiguration(tlsConfig)
+        .build();
+
+GlideClusterClientConfiguration config = GlideClusterClientConfiguration.builder()
+    .address(NodeAddress.builder()
+        .host("address.example.com")
+        .port(6379)
+        .build())
+    .useTLS(true)
+    .advancedConfiguration(advancedConfig)
+    .build();
+
+GlideClusterClient client = GlideClusterClient.createClient(config).get();
+```
+
+###### Example - Using Java KeyStore
+
+Java GLIDE provides a convenient method to load certificates from a Java KeyStore:
+
+```java
+import glide.api.GlideClient;
+import glide.api.models.configuration.GlideClientConfiguration;
+import glide.api.models.configuration.NodeAddress;
+import glide.api.models.configuration.TlsAdvancedConfiguration;
+import glide.api.models.configuration.AdvancedGlideClientConfiguration;
+
+// Load certificates from KeyStore
+TlsAdvancedConfiguration tlsConfig = TlsAdvancedConfiguration.fromKeyStore(
+    "/path/to/keystore.jks",
+    "keystorePassword".toCharArray(),
+    "JKS"  // or "PKCS12"
+);
+
+AdvancedGlideClientConfiguration advancedConfig = 
+    AdvancedGlideClientConfiguration.builder()
+        .tlsAdvancedConfiguration(tlsConfig)
+        .build();
+
+GlideClientConfiguration config = GlideClientConfiguration.builder()
+    .address(NodeAddress.builder()
+        .host("primary.example.com")
+        .port(6379)
+        .build())
+    .useTLS(true)
+    .advancedConfiguration(advancedConfig)
+    .build();
+
+GlideClient client = GlideClient.createClient(config).get();
+```
+
+###### Example - Multiple Certificates (Certificate Chain)
+
+```java
+import java.io.ByteArrayOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+// Read multiple certificate files
+byte[] cert1 = Files.readAllBytes(Paths.get("/path/to/cert1.pem"));
+byte[] cert2 = Files.readAllBytes(Paths.get("/path/to/cert2.pem"));
+byte[] cert3 = Files.readAllBytes(Paths.get("/path/to/cert3.pem"));
+
+// Concatenate certificates
+ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+outputStream.write(cert1);
+outputStream.write(cert2);
+outputStream.write(cert3);
+byte[] combinedCerts = outputStream.toByteArray();
+
+TlsAdvancedConfiguration tlsConfig = TlsAdvancedConfiguration.builder()
+    .rootCertificates(combinedCerts)
+    .build();
+
+AdvancedGlideClusterClientConfiguration advancedConfig = 
+    AdvancedGlideClusterClientConfiguration.builder()
+        .tlsAdvancedConfiguration(tlsConfig)
+        .build();
+
+GlideClusterClientConfiguration config = GlideClusterClientConfiguration.builder()
+    .address(NodeAddress.builder()
+        .host("address.example.com")
+        .port(6379)
+        .build())
+    .useTLS(true)
+    .advancedConfiguration(advancedConfig)
+    .build();
+
+GlideClusterClient client = GlideClusterClient.createClient(config).get();
+```
+
+#### TLS Certificate Format
+
+All certificates must be in PEM format. A PEM certificate looks like this:
+
+```
+-----BEGIN CERTIFICATE-----
+MIIDXTCCAkWgAwIBAgIJAKL0UG+mRKmzMA0GCSqGSIb3DQEBCwUAMEUxCzAJBgNV
+...
+-----END CERTIFICATE-----
+```
+
+#### Troubleshooting TLS Connections
+
+**Common Issues:**
+
+1. **Certificate Verification Failed**
+   - Ensure the certificate is valid and not expired
+   - Verify the hostname matches the certificate's Common Name (CN) or Subject Alternative Name (SAN)
+   - Check that the certificate chain is complete
+
+2. **Connection Refused**
+   - Verify the server is configured to accept TLS connections
+   - Ensure the port number is correct (typically 6379 for TLS)
+
+3. **Empty Certificate Error**
+   - Do not provide an empty byte array for `rootCertificates`
+   - Either provide valid certificates or leave it as `null` to use system certificates
+
+4. **KeyStore Issues**
+   - Verify the KeyStore password is correct
+   - Ensure the KeyStore type matches the file format (JKS, PKCS12, etc.)
+   - Check that the KeyStore file is accessible and not corrupted
 
 ### Read Strategy
 

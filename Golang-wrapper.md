@@ -643,7 +643,9 @@ Valkey GLIDE supports secure TLS connections to a data store.
 
 It's important to note that TLS support in Valkey GLIDE relies on [rustls](https://github.com/rustls/rustls). Currently, Valkey GLIDE employs the default rustls settings with no option for customization.
 
-#### Example - Connecting with TLS Mode Enabled to a Cluster
+#### Basic TLS Connection
+
+##### Example - Connecting with TLS Mode Enabled to a Cluster
 
 ```go
 import (
@@ -657,10 +659,13 @@ func ConnectClusterWithTLS() {
         WithUseTLS(true)
 
     client, err := glide.NewClusterClient(myConfig)
+    if err != nil {
+        // Handle error
+    }
 }
 ```
 
-#### Example - Connecting with TLS Mode Enabled to a Standalone server
+##### Example - Connecting with TLS Mode Enabled to a Standalone server
 
 ```go
 import (
@@ -674,8 +679,281 @@ func ConnectStandaloneWithTLS() {
         WithUseTLS(true)
 
     client, err := glide.NewClient(myConfig)
+    if err != nil {
+        // Handle error
+    }
 }
 ```
+
+#### TLS Advanced Configuration
+
+The `TlsConfiguration` provides advanced TLS settings for both standalone and cluster clients.
+
+##### Insecure TLS Mode
+
+Insecure TLS mode bypasses certificate verification. This is useful when connecting to servers using self-signed certificates or when DNS entries don't match certificate hostnames.
+
+**⚠️ Warning**: This setting is typically used in development or testing environments. **It is strongly discouraged in production**, as it introduces security risks such as man-in-the-middle attacks.
+
+###### Example - Connecting with Insecure TLS Mode to a Cluster
+
+```go
+import (
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
+)
+
+func ConnectClusterWithInsecureTLS() {
+    tlsConfig := config.NewTlsConfiguration().
+        WithInsecureTLS(true)
+
+    myConfig := config.NewClusterClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "address.example.com", Port: 6379}).
+        WithUseTLS(true).
+        WithTlsConfiguration(tlsConfig)
+
+    client, err := glide.NewClusterClient(myConfig)
+    if err != nil {
+        // Handle error
+    }
+}
+```
+
+###### Example - Connecting with Insecure TLS Mode to a Standalone server
+
+```go
+import (
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
+)
+
+func ConnectStandaloneWithInsecureTLS() {
+    tlsConfig := config.NewTlsConfiguration().
+        WithInsecureTLS(true)
+
+    myConfig := config.NewClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "primary.example.com", Port: 6379}).
+        WithUseTLS(true).
+        WithTlsConfiguration(tlsConfig)
+
+    client, err := glide.NewClient(myConfig)
+    if err != nil {
+        // Handle error
+    }
+}
+```
+
+##### Custom Root Certificates
+
+You can provide custom root certificates for TLS connections. This is useful when connecting to servers with self-signed certificates or corporate certificate authorities.
+
+**Certificate Behavior:**
+- If `RootCertificates` is `nil` (default), the system's default certificate trust store is used
+- If `RootCertificates` is an empty byte slice, an error will be returned
+- Certificates must be in PEM format
+- Multiple certificates can be provided by concatenating them in PEM format
+
+###### Example - Connecting with Custom Root Certificate from File to a Cluster
+
+```go
+import (
+    "os"
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
+)
+
+func ConnectClusterWithCustomCert() {
+    // Read certificate file
+    rootCert, err := os.ReadFile("/path/to/ca-cert.pem")
+    if err != nil {
+        // Handle error
+    }
+
+    tlsConfig := config.NewTlsConfiguration().
+        WithRootCertificates(rootCert)
+
+    myConfig := config.NewClusterClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "address.example.com", Port: 6379}).
+        WithUseTLS(true).
+        WithTlsConfiguration(tlsConfig)
+
+    client, err := glide.NewClusterClient(myConfig)
+    if err != nil {
+        // Handle error
+    }
+}
+```
+
+###### Example - Connecting with Custom Root Certificate to a Standalone server
+
+```go
+import (
+    "os"
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
+)
+
+func ConnectStandaloneWithCustomCert() {
+    // Read certificate file
+    rootCert, err := os.ReadFile("/path/to/ca-cert.pem")
+    if err != nil {
+        // Handle error
+    }
+
+    tlsConfig := config.NewTlsConfiguration().
+        WithRootCertificates(rootCert)
+
+    myConfig := config.NewClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "primary.example.com", Port: 6379}).
+        WithUseTLS(true).
+        WithTlsConfiguration(tlsConfig)
+
+    client, err := glide.NewClient(myConfig)
+    if err != nil {
+        // Handle error
+    }
+}
+```
+
+###### Example - Using Certificate as Byte Slice
+
+```go
+import (
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
+)
+
+func ConnectWithInlineCert() {
+    certData := []byte(`-----BEGIN CERTIFICATE-----
+MIIDXTCCAkWgAwIBAgIJAKL0UG+mRKmzMA0GCSqGSIb3DQEBCwUAMEUxCzAJBgNV
+...
+-----END CERTIFICATE-----`)
+
+    tlsConfig := config.NewTlsConfiguration().
+        WithRootCertificates(certData)
+
+    myConfig := config.NewClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "primary.example.com", Port: 6379}).
+        WithUseTLS(true).
+        WithTlsConfiguration(tlsConfig)
+
+    client, err := glide.NewClient(myConfig)
+    if err != nil {
+        // Handle error
+    }
+}
+```
+
+###### Example - Multiple Certificates (Certificate Chain)
+
+```go
+import (
+    "os"
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
+)
+
+func ConnectWithMultipleCerts() {
+    // Read multiple certificate files
+    cert1, err := os.ReadFile("/path/to/cert1.pem")
+    if err != nil {
+        // Handle error
+    }
+    cert2, err := os.ReadFile("/path/to/cert2.pem")
+    if err != nil {
+        // Handle error
+    }
+    cert3, err := os.ReadFile("/path/to/cert3.pem")
+    if err != nil {
+        // Handle error
+    }
+
+    // Concatenate certificates
+    combinedCerts := append(append(cert1, cert2...), cert3...)
+
+    tlsConfig := config.NewTlsConfiguration().
+        WithRootCertificates(combinedCerts)
+
+    myConfig := config.NewClusterClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "address.example.com", Port: 6379}).
+        WithUseTLS(true).
+        WithTlsConfiguration(tlsConfig)
+
+    client, err := glide.NewClusterClient(myConfig)
+    if err != nil {
+        // Handle error
+    }
+}
+```
+
+###### Example - Combining Insecure Mode with Custom Certificates
+
+```go
+import (
+    "os"
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
+)
+
+func ConnectWithInsecureAndCustomCert() {
+    rootCert, err := os.ReadFile("/path/to/ca-cert.pem")
+    if err != nil {
+        // Handle error
+    }
+
+    tlsConfig := config.NewTlsConfiguration().
+        WithInsecureTLS(true).
+        WithRootCertificates(rootCert)
+
+    myConfig := config.NewClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "primary.example.com", Port: 6379}).
+        WithUseTLS(true).
+        WithTlsConfiguration(tlsConfig)
+
+    client, err := glide.NewClient(myConfig)
+    if err != nil {
+        // Handle error
+    }
+}
+```
+
+#### TLS Certificate Format
+
+All certificates must be in PEM format. A PEM certificate looks like this:
+
+```
+-----BEGIN CERTIFICATE-----
+MIIDXTCCAkWgAwIBAgIJAKL0UG+mRKmzMA0GCSqGSIb3DQEBCwUAMEUxCzAJBgNV
+...
+-----END CERTIFICATE-----
+```
+
+#### Troubleshooting TLS Connections
+
+**Common Issues:**
+
+1. **Certificate Verification Failed**
+   - Ensure the certificate is valid and not expired
+   - Verify the hostname matches the certificate's Common Name (CN) or Subject Alternative Name (SAN)
+   - Check that the certificate chain is complete
+
+2. **Connection Refused**
+   - Verify the server is configured to accept TLS connections
+   - Ensure the port number is correct (typically 6379 for TLS)
+   - Check firewall rules and network connectivity
+
+3. **Empty Certificate Error**
+   - Do not provide an empty byte slice for `RootCertificates`
+   - Either provide valid certificates or leave it as `nil` to use system certificates
+
+4. **File Not Found**
+   - Verify the certificate file path is correct
+   - Ensure the file is accessible with proper read permissions
+
+5. **System Certificate Store**
+   - On Linux: Certificates are typically in `/etc/ssl/certs/`
+   - On macOS: Use Keychain Access to manage certificates
+   - On Windows: Use Certificate Manager (certmgr.msc)
 
 ### Read Strategy
 

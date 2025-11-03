@@ -844,9 +844,11 @@ async function main() {
 
 Valkey GLIDE supports secure TLS connections to a data store.
 
-It's important to note that TLS support in Valkey GLIDE relies on [rusttls](https://github.com/rustls/rustls). Currently, Valkey GLIDE employs the default rustls settings with no option for customization.
+It's important to note that TLS support in Valkey GLIDE relies on [rustls](https://github.com/rustls/rustls). Currently, Valkey GLIDE employs the default rustls settings with no option for customization.
 
-#### Example - Connecting with TLS Mode Enabled to a Cluster
+#### Basic TLS Connection
+
+##### Example - Connecting with TLS Mode Enabled to a Cluster
 
 ```typescript
 import {GlideClusterClient} from "@valkey/valkey-glide";
@@ -863,7 +865,8 @@ const client = await GlideClusterClient.createClient({
     useTLS: true
 });
 ```
-#### Example - Connecting with TLS Mode Enabled to a Standalone
+
+##### Example - Connecting with TLS Mode Enabled to a Standalone
 
 ```typescript
 import {GlideClient} from "@valkey/valkey-glide";
@@ -880,6 +883,196 @@ const client = await GlideClient.createClient({
     useTLS: true
 });
 ```
+
+#### TLS Advanced Configuration
+
+The `tlsAdvancedConfiguration` option provides advanced TLS settings for both standalone and cluster clients.
+
+##### Insecure TLS Mode
+
+Insecure TLS mode bypasses certificate verification. This is useful when connecting to servers using self-signed certificates or when DNS entries don't match certificate hostnames.
+
+**⚠️ Warning**: This setting is typically used in development or testing environments. **It is strongly discouraged in production**, as it introduces security risks such as man-in-the-middle attacks.
+
+###### Example - Connecting with Insecure TLS Mode
+
+```typescript
+import {GlideClusterClient} from "@valkey/valkey-glide";
+
+const addresses = [
+    {
+        host: "address.example.com",
+        port: 6379
+    }
+];
+
+const client = await GlideClusterClient.createClient({
+    addresses: addresses,
+    useTLS: true,
+    advancedConfiguration: {
+        tlsAdvancedConfiguration: {
+            insecure: true
+        }
+    }
+});
+```
+
+##### Custom Root Certificates
+
+You can provide custom root certificates for TLS connections. This is useful when connecting to servers with self-signed certificates or corporate certificate authorities.
+
+**Certificate Behavior:**
+- If `rootCertificates` is not provided (undefined), the system's default certificate trust store is used
+- If `rootCertificates` is an empty Buffer or string, an error will be returned
+- Certificates must be in PEM format
+- Can be provided as a `string` or `Buffer`
+- Multiple certificates can be provided by concatenating them in PEM format
+
+###### Example - Connecting with Custom Root Certificate from File
+
+```typescript
+import {GlideClusterClient} from "@valkey/valkey-glide";
+import * as fs from "fs";
+
+// Read certificate file
+const rootCert = fs.readFileSync("/path/to/ca-cert.pem");
+
+const addresses = [
+    {
+        host: "address.example.com",
+        port: 6379
+    }
+];
+
+const client = await GlideClusterClient.createClient({
+    addresses: addresses,
+    useTLS: true,
+    advancedConfiguration: {
+        tlsAdvancedConfiguration: {
+            rootCertificates: rootCert
+        }
+    }
+});
+```
+
+###### Example - Using Certificate as String
+
+```typescript
+import {GlideClient} from "@valkey/valkey-glide";
+
+const certString = `-----BEGIN CERTIFICATE-----
+MIIDXTCCAkWgAwIBAgIJAKL0UG+mRKmzMA0GCSqGSIb3DQEBCwUAMEUxCzAJBgNV
+...
+-----END CERTIFICATE-----`;
+
+const addresses = [
+    {
+        host: "primary.example.com",
+        port: 6379
+    }
+];
+
+const client = await GlideClient.createClient({
+    addresses: addresses,
+    useTLS: true,
+    advancedConfiguration: {
+        tlsAdvancedConfiguration: {
+            rootCertificates: certString
+        }
+    }
+});
+```
+
+###### Example - Multiple Certificates (Certificate Chain)
+
+```typescript
+import {GlideClusterClient} from "@valkey/valkey-glide";
+import * as fs from "fs";
+
+// Read multiple certificate files
+const cert1 = fs.readFileSync("/path/to/cert1.pem");
+const cert2 = fs.readFileSync("/path/to/cert2.pem");
+const cert3 = fs.readFileSync("/path/to/cert3.pem");
+
+// Concatenate certificates
+const combinedCerts = Buffer.concat([cert1, cert2, cert3]);
+
+const addresses = [
+    {
+        host: "address.example.com",
+        port: 6379
+    }
+];
+
+const client = await GlideClusterClient.createClient({
+    addresses: addresses,
+    useTLS: true,
+    advancedConfiguration: {
+        tlsAdvancedConfiguration: {
+            rootCertificates: combinedCerts
+        }
+    }
+});
+```
+
+###### Example - Combining Insecure Mode with Custom Certificates
+
+```typescript
+import {GlideClient} from "@valkey/valkey-glide";
+import * as fs from "fs";
+
+const rootCert = fs.readFileSync("/path/to/ca-cert.pem");
+
+const addresses = [
+    {
+        host: "primary.example.com",
+        port: 6379
+    }
+];
+
+const client = await GlideClient.createClient({
+    addresses: addresses,
+    useTLS: true,
+    advancedConfiguration: {
+        tlsAdvancedConfiguration: {
+            insecure: true,
+            rootCertificates: rootCert
+        }
+    }
+});
+```
+
+#### TLS Certificate Format
+
+All certificates must be in PEM format. A PEM certificate looks like this:
+
+```
+-----BEGIN CERTIFICATE-----
+MIIDXTCCAkWgAwIBAgIJAKL0UG+mRKmzMA0GCSqGSIb3DQEBCwUAMEUxCzAJBgNV
+...
+-----END CERTIFICATE-----
+```
+
+#### Troubleshooting TLS Connections
+
+**Common Issues:**
+
+1. **Certificate Verification Failed**
+   - Ensure the certificate is valid and not expired
+   - Verify the hostname matches the certificate's Common Name (CN) or Subject Alternative Name (SAN)
+   - Check that the certificate chain is complete
+
+2. **Connection Refused**
+   - Verify the server is configured to accept TLS connections
+   - Ensure the port number is correct (typically 6379 for TLS)
+
+3. **Empty Certificate Error**
+   - Do not provide an empty Buffer or string for `rootCertificates`
+   - Either provide valid certificates or leave it undefined to use system certificates
+
+4. **File Not Found**
+   - Verify the certificate file path is correct
+   - Ensure the file is accessible with proper permissions
 
 ### Read Strategy
 
