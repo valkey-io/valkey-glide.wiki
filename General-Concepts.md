@@ -1,3 +1,5 @@
+This wiki will be replaced by the official GLIDE documentation [site](https://glide.valkey.io). 
+
 ## Custom Command
 
 The `custom_command` function is designed to execute a single command without checking inputs. It serves as a flexible tool for scenarios where the standard client API does not provide a suitable interface for a specific command.
