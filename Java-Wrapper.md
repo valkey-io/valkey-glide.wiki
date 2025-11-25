@@ -1,6 +1,6 @@
 This wiki will be replaced by the official GLIDE documentation [site](https://glide.valkey.io). 
 
-Go client documentations can be found [here](https://glide.valkey.io/languages/go/)
+Java client documentations can be found [here](https://glide.valkey.io/languages/java/)
 
 ## Java Wrapper Examples
 
