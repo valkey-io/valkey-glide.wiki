@@ -1,3 +1,7 @@
+This wiki will be replaced by the official GLIDE documentation [site](https://glide.valkey.io). 
+
+Go client documentations can be found [here](https://glide.valkey.io/languages/go/)
+
 ## Java Wrapper Examples
 
 Please refer to the [README](https://github.com/valkey-io/valkey-glide/blob/main/examples/java/README.md#README) of the Java examples for the instructions on how to run [StandaloneExample](https://github.com/valkey-io/valkey-glide/blob/main/examples/java/src/main/java/glide/examples/StandaloneExample.java#StandaloneExample) and [ClusterExample](https://github.com/valkey-io/valkey-glide/blob/main/examples/java/src/main/java/glide/examples/ClusterExample.java#ClusterExample).
