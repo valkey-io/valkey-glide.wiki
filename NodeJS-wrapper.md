@@ -1,3 +1,7 @@
+This wiki will be replaced by the official GLIDE documentation [site](https://glide.valkey.io). 
+
+Go client documentations can be found [here](https://glide.valkey.io/languages/nodejs/)
+
 ## Client Initialization
 
 Valkey GLIDE provides support for both [Cluster](https://github.com/valkey-io/valkey-glide/wiki/NodeJS-wrapper#cluster) and [Standalone](https://github.com/valkey-io/valkey-glide/wiki/NodeJS-wrapper#standalone) and configurations. Please refer to the relevant section based on your specific setup.
