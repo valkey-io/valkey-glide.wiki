@@ -1,3 +1,8 @@
+## Documentations
+This wiki will be replaced by the official GLIDE documentation [site](https://glide.valkey.io). 
+
+Go client documentations can be found [here](https://glide.valkey.io/languages/go/)
+
 ## Go Wrapper Examples
 
 Please refer to the [README](https://github.com/valkey-io/valkey-glide/blob/main/go/README.md#installation-and-setup) of the Go examples for the instructions on how to run [Standalone Example](https://github.com/valkey-io/valkey-glide/blob/main/go/README.md#standalone-example) and [Cluster Example](https://github.com/valkey-io/valkey-glide/blob/main/go/README.md#cluster-example).
