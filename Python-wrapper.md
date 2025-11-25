@@ -1,3 +1,7 @@
+This wiki will be replaced by the official GLIDE documentation [site](https://glide.valkey.io). 
+
+Python client documentations can be found [here](https://glide.valkey.io/languages/python/).
+
 ## Client Initialization
 
 Valkey GLIDE provides support for both [Cluster](https://github.com/valkey-io/valkey-glide/wiki/Python-wrapper#cluster) and [Standalone](https://github.com/valkey-io/valkey-glide/wiki/Python-wrapper#standalone) configurations. Please refer to the relevant section based on your specific setup.
