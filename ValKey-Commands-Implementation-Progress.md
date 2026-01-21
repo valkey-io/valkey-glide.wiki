@@ -12,7 +12,7 @@
 | decr                     | Done             | Done             | Done             | Done             | Done             | Done      |
 | decrby                   | Done             | Done             | Done             | Done             | Done             | Done      |
 | del                      | Done             | Done             | Done             | Done             | Done             | Done      |
-| select                   | Done             | Done             | Done             | Done             | Done             | Not started      |
+| select                   | Done             | Done             | Done             | Done             | Done             | Done      |
 | client ID                | Done             | Done             | Done             | Done             | Done             | Done      |
 | multi                    | Done             | Done             | Done             | Not started      | Done             | Done      |
 | exec                     | Done             | Done             | Done             | Not started      | Done             | Done      |
@@ -53,8 +53,8 @@
 | lrange                   | Done             | Done             | Done             | Done             | Done             | Done      |
 | unlink                   | Done             | Done             | Done             | Not started      | Done             | Done      |
 | ttl                      | Done             | Done             | Done             | Done             | Done             | Done      |
-| publish                  | Done             | Done             | Done             | Not started      | Done             | In progress      |
-| subscribe                | Done             | Done             | Done             | Not started      | Done             | In progress      |
+| publish                  | Done             | Done             | Done             | Not started      | Done             | Done      |
+| subscribe                | Done             | Done             | Done             | Not started      | Done             | Done      |
 | eval                     | Done             | Done             | Done             | Not started      | Done             | Done      |
 | evalsha                  | Done             | Done             | Done             | Not started      | Done             | Done      |
 | script API (load + eval) | Done             | Done             | Done             | Not started      | Done             | Done      |
@@ -70,8 +70,8 @@
 | zadd                     | Done             | Done             | Done             | Done             | Done             | Done      |
 | zrem                     | Done             | Done             | Done             | Done             | Done             | Done      |
 | zrange                   | Done             | Done             | Done             | Done             | Done             | Done      |
-| unsubscribe              | Done             | Done             | Done             | Not started      | Done             | In progress      |
-| psubscribe               | Done             | Done             | Done             | Not started      | Done             | In progress      |
+| unsubscribe              | Done             | Done             | Done             | Not started      | Done             | Done      |
+| psubscribe               | Done             | Done             | Done             | Not started      | Done             | Done      |
 | zcard                    | Done             | Done             | Done             | Done             | Done             | Done      |
 | type                     | Done             | Done             | Done             | Done             | Done             | Done      |
 | echo                     | Done             | Done             | Done             | Done             | Done             | Done      |
@@ -101,7 +101,7 @@
 | append                   | Done             | Done             | Done             | Done             | Done             | Done      |
 | rename                   | Done             | Done             | Done             | Done             | Done             | Done      |
 | lindex                   | Done             | Done             | Done             | Done             | Done             | Done      |
-| punsubscribe             | Done             | Done             | Done             | Not started      | Done             | In progress      |
+| punsubscribe             | Done             | Done             | Done             | Not started      | Done             | Done      |
 | persist                  | Done             | Done             | Done             | Done             | Done             | Done      |
 | strlen                   | Done             | Done             | Done             | Done             | Done             | Done      |
 | zincrby                  | Done             | Done             | Done             | Done             | Done             | Done      |
@@ -131,14 +131,14 @@
 | object freq              | Done             | Done             | Done             | Not started      | Done             | Done      |
 | object idletime          | Done             | Done             | Done             | Not started      | Done             | Done      |
 | object refcount          | Done             | Done             | Done             | Not started      | Done             | Done      |
-| spublish                 | Done             | Done             | Done             | Not started      | Done             | In progress      |
-| ssubscribe               | Done             | Done             | Done             | Not started      | Done             | In progress      |
+| spublish                 | Done             | Done             | Done             | Not started      | Done             | Done      |
+| ssubscribe               | Done             | Done             | Done             | Not started      | Done             | Done      |
 | zrevrank                 | Done             | Done             | Done             | Done             | Done             | Done      |
-| pubsub channels          | Done             | Done             | Done             | Not started      | Done             | In progress      |
-| pubsub numpat            | Done             | Done             | Done             | Not started      | Done             | In progress      |
-| pubsub numsub            | Done             | Done             | Done             | Not started      | Done             | In progress      |
-| pubsub shardchannels     | Done             | Done             | Done             | Not started      | Done             | In progress      |
-| pubsub shardnumsub       | Done             | Done             | Done             | Not started      | Done             | In progress      |
+| pubsub channels          | Done             | Done             | Done             | Not started      | Done             | Done      |
+| pubsub numpat            | Done             | Done             | Done             | Not started      | Done             | Done      |
+| pubsub numsub            | Done             | Done             | Done             | Not started      | Done             | Done      |
+| pubsub shardchannels     | Done             | Done             | Done             | Not started      | Done             | Done      |
+| pubsub shardnumsub       | Done             | Done             | Done             | Not started      | Done             | Done      |
 | sunion                   | Done             | Done             | Done             | Done             | Done             | Done      |
 | zunionstore              | Done             | Done             | Done             | Done             | Done             | Done      |
 | lset                     | Done             | Done             | Done             | Done             | Done             | Done      |
@@ -216,7 +216,7 @@
 | bzpopmax                 | Done             | Done             | Done             | Done             | Done             | Done      |
 | zinter                   | Done             | Done             | Done             | Done             | Done             | Done      |
 | georadiusbymember_ro     | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       | Deprecated       |
-| sunsubscribe             | Done             | Done             | Done             | Not started      | Done             | In progress      |
+| sunsubscribe             | Done             | Done             | Done             | Not started      | Done             | Done      |
 | zunion                   | Done             | Done             | Done             | Done             | Done             | Done      |
 | sortstore                | Done             | Done             | Done             | Not started      | Done             | Done      |
 | sort_ro                  | Done             | Done             | Done             | Not started      | Done             | Done      |
