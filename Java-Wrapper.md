@@ -803,6 +803,59 @@ GlideClientConfiguration config = GlideClientConfiguration.builder()
 GlideClient client = GlideClient.createClient(config).get();
 ```
 
+#### Example - Using Built-in IAM Authentication with GLIDE 
+See the [General Concepts](https://github.com/valkey-io/valkey-glide/wiki/General-Concepts/_edit#aws-iam-authentication-with-glide) section for a detailed explanation about using IAM authentication with GLIDE.
+
+With the new IAM configuration, GLIDE generates and refreshes the IAM auth token internally (using the default AWS credentials provider chain), so you don’t need to implement SigV4 token generation yourself.
+
+**Usage example -**
+
+```java
+import glide.api.GlideClusterClient;
+import glide.api.models.configuration.GlideClusterClientConfiguration;
+import glide.api.models.configuration.IamAuthConfig;
+import glide.api.models.configuration.NodeAddress;
+import glide.api.models.configuration.ServerCredentials;
+import glide.api.models.configuration.ServiceType;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        String endpoint = "your-cluster-name.example.amazonaws.com"; // or MemoryDB endpoint
+        int port = 6379;
+
+        String username = "your-username";
+        String clusterName = "your-cluster-name";
+        String region = "us-east-1";
+
+        GlideClusterClientConfiguration config =
+                GlideClusterClientConfiguration.builder()
+                        .address(NodeAddress.builder()
+                                .host(endpoint)
+                                .port(port)
+                                .build())
+                        .useTLS(true)
+                        .clientName("my-client")
+                        .credentials(ServerCredentials.builder()
+                                .username(username)
+                                .iamConfig(IamAuthConfig.builder()
+                                        .clusterName(clusterName)
+                                        .service(ServiceType.ELASTICACHE) // or ServiceType.MEMORYDB
+                                        .region(region)
+                                        // .refreshIntervalSeconds(300) // Optional, default is 300 seconds (5 minutes)
+                                        .build())
+                                .build())
+                        .build();
+
+        // Automatically regenerates the IAM token periodically (default: every 5 minutes)
+        GlideClusterClient client = GlideClusterClient.createClient(config).get();
+
+        // You can manually refresh the token too (optional)
+        client.refreshIamToken().get();
+    }
+}
+```
+
+
 #### Example - Using IAM Authentication with GLIDE for ElastiCache and MemoryDB
 See the [General Concepts](https://github.com/valkey-io/valkey-glide/wiki/General-Concepts#using-iam-authentication-with-glide-for-elasticache-and-memorydb) section for a detailed explanation about using IAM authentication with GLIDE.
 
