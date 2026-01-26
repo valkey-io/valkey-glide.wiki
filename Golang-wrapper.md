@@ -641,6 +641,22 @@ func ConnectStandaloneWithCredentials() {
 }
 ```
 
+#### Example - Using Built-in IAM Authentication with GLIDE 
+See the [General Concepts](https://github.com/valkey-io/valkey-glide/wiki/General-Concepts/_edit#aws-iam-authentication-with-glide) section for a detailed explanation about using IAM authentication with GLIDE.
+
+With the new IAM configuration, GLIDE generates and refreshes the IAM auth token internally (using the default AWS credentials provider chain), so you don’t need to implement SigV4 token generation yourself.
+
+**Usage example -**
+
+```go
+iamConfig := NewIamAuthConfig("clustername", config.ElastiCache, "us-east-1")
+myConfig := config.NewClientConfiguration().
+    WithAddress(&config.NodeAddress{Host: "clustername.example.com", Port: 6379}).
+    WithCredentials(config.NewServerCredentialsWithIam("username", iamConfig))
+
+client, _ := glide.NewClient(myConfig)
+```
+
 ### TLS
 
 Valkey GLIDE supports secure TLS connections to a data store.
