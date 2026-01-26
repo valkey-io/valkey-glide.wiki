@@ -820,7 +820,7 @@ import glide.api.models.configuration.ServiceType;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        String endpoint = "your-cluster-name.example.amazonaws.com"; // or MemoryDB endpoint
+        String endpoint = "your-cluster-name.example.amazonaws.com";
         int port = 6379;
 
         String username = "your-username";
@@ -846,7 +846,7 @@ public class Main {
                                 .build())
                         .build();
 
-        // Automatically regenerates the IAM token periodically (default: every 5 minutes)
+        // Automatically regenerates the IAM token periodically
         GlideClusterClient client = GlideClusterClient.createClient(config).get();
 
         // You can manually refresh the token too (optional)
