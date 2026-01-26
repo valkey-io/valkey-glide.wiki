@@ -749,13 +749,15 @@ With the new IAM configuration, GLIDE generates and refreshes the IAM auth token
 **Usage example -**
 
 ```typescript
+import { GlideClusterClient, ServiceType } from "@valkey/valkey-glide";
+
 // Automatically regenerates the token every 5 mins
 const client = await GlideClusterClient.createClient({
   addresses: [{ host: "clustername.example.com", port: 6379 }],
   credentials: {
     username: "username",
     iamConfig: {
-      cluster_name: "clustername",
+      clusterName: "clustername",
       service: ServiceType.Elasticache, // or ServiceType.MemoryDB
       region: "us-east-1",
       // refreshIntervalSeconds: 100, // Optional, default is 300 seconds
