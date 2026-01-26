@@ -675,7 +675,7 @@ With the new IAM configuration, GLIDE generates and refreshes the IAM auth token
 **Usage example -**
 
 ```python
-from glide import IamAuthConfig, GlideClusterClient, ServerCredentials, ServiceType
+from glide import GlideClusterClient, IamAuthConfig, ServerCredentials, ServiceType
 
 config = GlideClusterClientConfiguration(
     addresses=[NodeAddress("clustername.example.com", 6379)], 
