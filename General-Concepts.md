@@ -958,7 +958,7 @@ const client = await GlideClusterClient.createClient({
   credentials: {
     username: "username",
     iamConfig: {
-      cluster_name: "clustername",
+      clusterName: "clustername",
       service: ServiceType.Elasticache, // or ServiceType.MemoryDB
       region: "us-east-1",
       // refreshIntervalSeconds: 100, // Optional, default is 300 seconds
