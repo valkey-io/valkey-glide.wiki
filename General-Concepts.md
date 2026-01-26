@@ -921,7 +921,7 @@ credentials = ServerCredentials(
 
 By leveraging GLIDE's dynamic password update capability, you ensure that your applications maintain secure and uninterrupted connections to Valkey, adhering to both internal security policies and best practices recommended by cloud service providers like AWS and GCP.
 
-## **AWS IAM Authentication with GLIDE** (Coming in 2.2)
+## **AWS IAM Authentication with GLIDE** 
 
 GLIDE provides built-in support for **AWS Identity and Access Management (IAM) authentication** when connecting to **Amazon ElastiCache** and **MemoryDB** clusters. This feature automatically handles **token generation** and **rotation**, making it simple to maintain **secure connections**.
 
