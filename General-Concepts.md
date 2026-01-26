@@ -949,7 +949,12 @@ GLIDE provides built-in support for **AWS Identity and Access Management (IAM) a
 * **region**: The AWS region where your cluster runs
 * **refreshIntervalSeconds (Optional)**: How often to refresh the token. Default is **300 seconds (5 minutes)**
 
-#### **Node Example**
+
+#### **Language Examples**
+
+See how to use GLIDE with IAM authentication in [Python](https://github.com/valkey-io/valkey-glide/wiki/Python-wrapper#example---using-built-in-iam-authentication-with-glide), [Java](https://github.com/valkey-io/valkey-glide/wiki/Java-Wrapper#example---using-built-in-iam-authentication-with-glide), [Node](https://github.com/valkey-io/valkey-glide/wiki/NodeJS-wrapper#example---using-built-in-iam-authentication-with-glide), [Go](https://github.com/valkey-io/valkey-glide/wiki/Golang-wrapper#example---using-built-in-iam-authentication-with-glide).
+
+**Node Example**
 
 ```ts
 import { GlideClusterClient, ServiceType } from "@valkey/valkey-glide";
@@ -995,7 +1000,7 @@ To efficiently manage this, GLIDE provides the ability to update short-lived tok
 * Refresh the IAM token every 10 minutes using `updateConnectionPassword` without triggering immediate re-authentication.
 * Perform an immediate re-authentication every 10 hours to prolong the connection for another 12-hour window.
 
-This approach ensures seamless token management and connection stability when using IAM authentication with GLIDE. 
+This approach ensures seamless tofken management and connection stability when using IAM authentication with GLIDE. 
 
 
 ## Modules API
