@@ -952,6 +952,8 @@ GLIDE provides built-in support for **AWS Identity and Access Management (IAM) a
 #### **Node Example**
 
 ```ts
+import { GlideClusterClient, ServiceType } from "@valkey/valkey-glide";
+
 // Automatically regenerates the token every 5 mins
 const client = await GlideClusterClient.createClient({
   addresses: [{ host: "endpoint.example.com", port: 6379 }],
