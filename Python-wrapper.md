@@ -666,6 +666,35 @@ client_config = GlideClientConfiguration(addresses, credentials=credentials)
 
 client = await GlideClient.create(client_config)
 ```
+
+#### Example - Using Built-in IAM Authentication with GLIDE 
+See the [General Concepts](https://github.com/valkey-io/valkey-glide/wiki/General-Concepts/_edit#aws-iam-authentication-with-glide) section for a detailed explanation about using IAM authentication with GLIDE.
+
+With the new IAM configuration, GLIDE generates and refreshes the IAM auth token internally (using the default AWS credentials provider chain), so you don’t need to implement SigV4 token generation yourself.
+
+**Usage example -**
+
+```python
+from glide import IamAuthConfig, GlideClusterClient, ServerCredentials, ServiceType
+
+config = GlideClusterClientConfiguration(
+    addresses=[NodeAddress("clustername.example.com", 6379)], 
+    use_tls=True, 
+    credentials=ServerCredentials(
+        username="username",
+        iam_config=IamAuthConfig(
+            cluster_name="clustername",
+            service=ServiceType.ELASTICACHE,
+            region="us-east-1",
+            )
+        )
+    )
+
+client = await GlideClusterClient.create(config)
+```
+
+
+
 #### Example - Using IAM Authentication with GLIDE for ElastiCache and MemoryDB
 See the [General Concepts](https://github.com/valkey-io/valkey-glide/wiki/General-Concepts#using-iam-authentication-with-glide-for-elasticache-and-memorydb) section for a detailed explanation about using IAM authentication with GLIDE.
 
