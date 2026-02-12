@@ -1,3 +1,6 @@
+⚠️ ATTENTION: This wiki is being deprecated. For the latest version, please visit our new site at [glide.valkey.io](https://glide.valkey.io/).
+To maintainers, please make contribution the new site.
+
 Starting with version 2.1, Glide introduces a new synchronous Python client, alongside the existing default asynchronous client.
 Currently the sync client does not yet support the following features:
 
