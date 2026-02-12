@@ -1,3 +1,6 @@
+⚠️ ATTENTION: This wiki is being deprecated. For the latest version, please visit our new site at [glide.valkey.io](https://glide.valkey.io/).
+To maintainers, please make contribution the new site.
+
 # Migration Guide: go-redis to Valkey Glide
 
 This guide provides a **comprehensive comparison** of how to migrate from **go-redis to Valkey Glide**, with side-by-side code examples to make the transition as smooth as possible.
