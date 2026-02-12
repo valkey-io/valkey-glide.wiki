@@ -1,3 +1,6 @@
+⚠️ ATTENTION: This wiki is being deprecated. For the latest version, please visit our new site at [glide.valkey.io](https://glide.valkey.io/).
+To maintainers, please make contribution the new site.
+
 # Migration Guide: StackExchange.Redis to Valkey Glide 
 
 # DRAFT
