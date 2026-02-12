@@ -1,6 +1,5 @@
-This wiki will be replaced by the official GLIDE documentation [site](https://glide.valkey.io). 
-
-Node.js client documentations can be found [here](https://glide.valkey.io/languages/nodejs/).
+⚠️ ATTENTION: This wiki is being deprecated. For the latest version, please visit our new site at [glide.valkey.io](https://glide.valkey.io/).
+To maintainers, please make contribution the new site.
 
 ## Client Initialization
 
